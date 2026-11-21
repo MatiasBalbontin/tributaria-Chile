@@ -1,69 +1,92 @@
 {
-  "version": "1.0",
-  "fecha_generacion": "2026-09-01",
+  "version": "2.0.0",
+  "fecha_generacion": "2026-11-21 16:09:54",
   "total_documentos": 4,
+  "fuente_primaria": "Biblioteca del Congreso Nacional de Chile (BCN Ley Chile) y SII",
   "documentos": [
     {
-      "id": "ley-17063",
-      "nombre": "Ley N°17.063 - Estatuto Tributario",
-      "tributo": "impuesto-renta",
-      "tipo": "ley",
-      "año_vigencia": 1980,
-      "path": "normativa/impuesto-renta/leyes/ley-17063-estatuto-tributario/"
-    },
-    {
-      "id": "codigo-tributario-18038",
-      "nombre": "Ley N°18.038 - Código Tributario",
-      "tributo": "cumplimiento",
-      "tipo": "ley",
-      "año_vigencia": 1982,
-      "path": "normativa/cumplimiento/leyes/codigo-tributario-ley-18038/"
-    },
-    {
-      "id": "dl-825-iva",
-      "nombre": "DL N°825 - IVA",
-      "tributo": "iva",
+      "id": "dl-830-codigo-tributario",
+      "nombre": "Decreto Ley N° 830 de 1974 - Código Tributario",
       "tipo": "decreto-ley",
+      "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
       "año_vigencia": 1974,
-      "path": "normativa/iva/leyes/dl-825-iva/"
+      "fecha_ultima_revision": "2026-11-21",
+      "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario",
+      "vigente_md": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md",
+      "url_canonica_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+      "total_articulos_clave": 9
     },
     {
-      "id": "leyes-18045-18046",
-      "nombre": "Leyes N°18.045-18.046 - Sociedades",
-      "tributo": "cumplimiento",
+      "id": "ley-18046-sociedades-anonimas",
+      "nombre": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
       "tipo": "ley",
+      "organismo_emisor": "Ministerio de Hacienda / Comisión para el Mercado Financiero (CMF)",
       "año_vigencia": 1981,
-      "path": "normativa/cumplimiento/leyes/leyes-18045-18046-sociedades/"
+      "fecha_ultima_revision": "2026-11-21",
+      "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas",
+      "vigente_md": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md",
+      "url_canonica_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=29460",
+      "total_articulos_clave": 7
+    },
+    {
+      "id": "dl-824-ley-impuesto-renta",
+      "nombre": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+      "tipo": "decreto-ley",
+      "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
+      "año_vigencia": 1974,
+      "fecha_ultima_revision": "2026-11-21",
+      "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta",
+      "vigente_md": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md",
+      "url_canonica_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "total_articulos_clave": 10
+    },
+    {
+      "id": "dl-825-ley-impuesto-ventas-servicios",
+      "nombre": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+      "tipo": "decreto-ley",
+      "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
+      "año_vigencia": 1974,
+      "fecha_ultima_revision": "2026-11-21",
+      "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios",
+      "vigente_md": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md",
+      "url_canonica_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+      "total_articulos_clave": 8
     }
   ],
   "estadisticas": {
     "por_tributo": {
-      "impuesto-renta": 2,
-      "deducciones-beneficios": 0,
-      "iva": 1,
-      "impuestos-especificos": 0,
       "cumplimiento": 2,
-      "normativa-laboral": 0
+      "procedimiento-tributario": 1,
+      "fiscalizacion": 1,
+      "infracciones-y-sanciones": 1,
+      "reclamaciones-tta": 1,
+      "gobierno-corporativo": 1,
+      "sociedades-anonimas": 1,
+      "dividendos": 1,
+      "responsabilidad-directores": 1,
+      "impuesto-renta": 1,
+      "impuesto-primera-categoria": 1,
+      "impuesto-global-complementario": 1,
+      "impuesto-adicional": 1,
+      "impuesto-segunda-categoria": 1,
+      "iva": 1,
+      "impuesto-ventas-servicios": 1,
+      "credito-fiscal": 1,
+      "debito-fiscal": 1,
+      "servicios-digitales": 1
     },
     "por_tipo": {
-      "leyes": 3,
-      "decreto-ley": 1,
-      "circulares": 0,
-      "sentencias": 0,
-      "doctrina": 0
+      "decreto-ley": 3,
+      "ley": 1
     },
     "por_año": {
-      "1974": 1,
-      "1980": 1,
-      "1981": 1,
-      "1982": 1
+      "1974": 3,
+      "1981": 1
     }
   },
-  "proximas_vigencias": [
-    {
-      "año": 2026,
-      "descripcion": "Reforma tributaria beneficios PYME",
-      "estado": "En preparación"
-    }
-  ]
+  "monitoreo_vigencias": {
+    "vigencias_2024": "monitoring/vigencias-2024.md",
+    "vigencias_2025": "monitoring/vigencias-2025.md",
+    "proximas_vigencias": "monitoring/vigencias-proximas-2026-2027.md"
+  }
 }

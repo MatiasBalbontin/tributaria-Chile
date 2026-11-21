@@ -1,59 +1,125 @@
 {
   "impuesto-renta": [
     {
-      "id": "ley-17063",
-      "nombre": "Estatuto Tributario",
-      "descripcion": "Ley que contiene normas tributarias de alcance general",
-      "fuente": "SII",
-      "vigencia": "1980+ (múltiples modificaciones)",
-      "fecha_ultima_actualizacion": "2024-09-01",
-      "articulos": ["1", "2", "4", "17", "21", "32", "84"],
-      "tributos": ["impuesto-renta", "deducciones"],
-      "path": "normativa/impuesto-renta/leyes/ley-17063-estatuto-tributario/vigente.md",
-      "url_oficial": "https://www.sii.cl"
+      "id": "dl-824-ley-impuesto-renta",
+      "nombre": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+      "descripcion": "Texto refundido, coordinado y sistematizado con modificaciones hasta Ley N° 21.713",
+      "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
+      "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
+      "vigencia": "1974 (modificada)",
+      "fecha_ultima_actualizacion": "2026-11-21",
+      "articulos": [
+        "1",
+        "2",
+        "3",
+        "14",
+        "17",
+        "20",
+        "21",
+        "31",
+        "42",
+        "84"
+      ],
+      "tributos": [
+        "impuesto-renta",
+        "impuesto-primera-categoria",
+        "impuesto-global-complementario",
+        "impuesto-adicional",
+        "impuesto-segunda-categoria"
+      ],
+      "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md",
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+    }
+  ],
+  "iva": [
+    {
+      "id": "dl-825-ley-impuesto-ventas-servicios",
+      "nombre": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+      "descripcion": "Texto refundido, coordinado y sistematizado con modificaciones hasta Ley N° 21.713",
+      "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
+      "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
+      "vigencia": "1974 (modificada)",
+      "fecha_ultima_actualizacion": "2026-11-21",
+      "articulos": [
+        "1",
+        "2",
+        "8",
+        "12",
+        "14",
+        "23",
+        "27bis",
+        "35A"
+      ],
+      "tributos": [
+        "iva",
+        "impuesto-ventas-servicios",
+        "credito-fiscal",
+        "debito-fiscal",
+        "servicios-digitales"
+      ],
+      "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md",
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+    }
+  ],
+  "cumplimiento": [
+    {
+      "id": "dl-830-codigo-tributario",
+      "nombre": "Decreto Ley N° 830 de 1974 - Código Tributario",
+      "descripcion": "Texto refundido, coordinado y sistematizado con modificaciones hasta Ley N° 21.713",
+      "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
+      "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
+      "vigencia": "1974 (modificada)",
+      "fecha_ultima_actualizacion": "2026-11-21",
+      "articulos": [
+        "1",
+        "4bis",
+        "8",
+        "21",
+        "59",
+        "63",
+        "64",
+        "97",
+        "115"
+      ],
+      "tributos": [
+        "cumplimiento",
+        "procedimiento-tributario",
+        "fiscalizacion",
+        "infracciones-y-sanciones",
+        "reclamaciones-tta"
+      ],
+      "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md",
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
     },
     {
-      "id": "leyes-18045-18046",
-      "nombre": "Leyes N°18.045 y N°18.046 - Sociedades Anónimas",
-      "descripcion": "Régimen de sociedades anónimas y mercado de valores",
-      "fuente": "Diario Oficial",
-      "vigencia": "1981-1982 (múltiples modificaciones)",
-      "fecha_ultima_actualizacion": "2024-09-01",
-      "articulos": ["3", "25", "30", "86"],
-      "tributos": ["impuesto-renta", "cumplimiento"],
-      "path": "normativa/cumplimiento/leyes/leyes-18045-18046-sociedades/vigente.md",
-      "url_oficial": "https://www.bcn.cl"
+      "id": "ley-18046-sociedades-anonimas",
+      "nombre": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
+      "descripcion": "Texto refundido y coordinado con modificaciones hasta Ley N° 21.521 (Ley FinTech) y Ley N° 21.713",
+      "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
+      "organismo_emisor": "Ministerio de Hacienda / Comisión para el Mercado Financiero (CMF)",
+      "vigencia": "1981 (modificada)",
+      "fecha_ultima_actualizacion": "2026-11-21",
+      "articulos": [
+        "1",
+        "2",
+        "41",
+        "44",
+        "51",
+        "79",
+        "146"
+      ],
+      "tributos": [
+        "cumplimiento",
+        "gobierno-corporativo",
+        "sociedades-anonimas",
+        "dividendos",
+        "responsabilidad-directores"
+      ],
+      "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md",
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
     }
   ],
   "deducciones-beneficios": [],
-  "iva": [
-    {
-      "id": "dl-825-iva",
-      "nombre": "Decreto Ley N°825 - Impuesto a Ventas y Servicios (IVA)",
-      "descripcion": "Impuesto indirecto que grava valor agregado en ventas y servicios",
-      "fuente": "Diario Oficial",
-      "vigencia": "1974 (múltiples modificaciones)",
-      "fecha_ultima_actualizacion": "2024-09-01",
-      "articulos": ["1", "8", "18", "24"],
-      "tributos": ["iva"],
-      "path": "normativa/iva/leyes/dl-825-iva/vigente.md",
-      "url_oficial": "https://www.bcn.cl"
-    }
-  ],
   "impuestos-especificos": [],
-  "cumplimiento": [
-    {
-      "id": "codigo-tributario-18038",
-      "nombre": "Ley N°18.038 - Código Tributario",
-      "descripcion": "Normas procedimentales y de administración tributaria",
-      "fuente": "Diario Oficial",
-      "vigencia": "1982 (múltiples modificaciones)",
-      "fecha_ultima_actualizacion": "2024-09-01",
-      "articulos": ["1", "8", "52", "97"],
-      "tributos": ["cumplimiento", "procedimiento-tributario"],
-      "path": "normativa/cumplimiento/leyes/codigo-tributario-ley-18038/vigente.md",
-      "url_oficial": "https://www.bcn.cl"
-    }
-  ],
   "normativa-laboral": []
 }

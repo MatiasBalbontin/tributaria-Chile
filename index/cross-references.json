@@ -1,71 +1,607 @@
 {
-  "articulo-17-lir": {
-    "nombre": "Renta Líquida Imponible",
-    "descripcion": "Define la renta liquida imponible en el régimen de renta efectiva",
-    "relacionado-con": [
-      "articulo-1-lir",
-      "articulo-21-lir",
-      "circular-sii-2024"
+  "art-1-dl-830-codigo-tributario": {
+    "id_documento": "dl-830-codigo-tributario",
+    "norma": "Decreto Ley N° 830 de 1974 - Código Tributario",
+    "numero_articulo": "1",
+    "titulo": "Ámbito de Aplicación de la Normativa Fiscal Interna",
+    "relevancia": "alta",
+    "descripcion": "Establece que las normas del Código rigen exclusivamente para la tributación fiscal interna encomendada al SII.",
+    "tributos": [
+      "cumplimiento",
+      "procedimiento-tributario",
+      "fiscalizacion",
+      "infracciones-y-sanciones",
+      "reclamaciones-tta"
     ],
-    "tributos": ["impuesto-renta", "deducciones"],
-    "path": "normativa/impuesto-renta/leyes/ley-17063-estatuto-tributario/vigente.md#articulo-17",
-    "fuente": "Ley N°17.063"
+    "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-1",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
   },
-  "articulo-84-lir": {
-    "nombre": "Pagos Provisionales Mensuales (PPM)",
-    "descripcion": "Obligación de efectuar pagos provisionales de impuesto a la renta",
-    "relacionado-con": [
-      "circular-sii-ppm-2024",
-      "articulo-52-codigo-tributario"
+  "art-4bis-dl-830-codigo-tributario": {
+    "id_documento": "dl-830-codigo-tributario",
+    "norma": "Decreto Ley N° 830 de 1974 - Código Tributario",
+    "numero_articulo": "4bis",
+    "titulo": "Norma General Antielusiva (NGA) - Principio de Buena Fe y Sustancia Económica",
+    "relevancia": "alta",
+    "descripcion": "Facultad del SII para desestimar actos que configuren abuso de formas jurídicas o simulación sin legítima razón de negocio.",
+    "tributos": [
+      "cumplimiento",
+      "procedimiento-tributario",
+      "fiscalizacion",
+      "infracciones-y-sanciones",
+      "reclamaciones-tta"
     ],
-    "tributos": ["impuesto-renta", "cumplimiento"],
-    "path": "normativa/impuesto-renta/leyes/ley-17063-estatuto-tributario/vigente.md#articulo-84",
-    "fuente": "Ley N°17.063"
+    "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-4bis",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "relacionado_con": [
+      "art-14-dl-824-ley-impuesto-renta",
+      "art-146-ley-18046-sociedades-anonimas"
+    ]
   },
-  "articulo-52-codigo-tributario": {
-    "nombre": "Facultad de Fiscalización SII",
-    "descripcion": "Potestad del SII para fiscalizar a contribuyentes",
-    "relacionado-con": [
-      "articulo-1-lir",
-      "articulo-84-lir",
-      "articulo-1-dl-825"
+  "art-8-dl-830-codigo-tributario": {
+    "id_documento": "dl-830-codigo-tributario",
+    "norma": "Decreto Ley N° 830 de 1974 - Código Tributario",
+    "numero_articulo": "8",
+    "titulo": "Catálogo de Definiciones Legales del Sistema Tributario",
+    "relevancia": "alta",
+    "descripcion": "Conceptos de contribuyente, representante, residente, devengo, liquidación y giro de tributos.",
+    "tributos": [
+      "cumplimiento",
+      "procedimiento-tributario",
+      "fiscalizacion",
+      "infracciones-y-sanciones",
+      "reclamaciones-tta"
     ],
-    "tributos": ["cumplimiento", "procedimiento-tributario"],
-    "path": "normativa/cumplimiento/leyes/codigo-tributario-ley-18038/vigente.md#articulo-52",
-    "fuente": "Ley N°18.038"
+    "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-8",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
   },
-  "articulo-1-dl-825": {
-    "nombre": "Definición de IVA",
-    "descripcion": "Hecho generador del impuesto a ventas y servicios",
-    "relacionado-con": [
-      "articulo-8-dl-825",
-      "articulo-18-dl-825",
-      "articulo-24-dl-825"
+  "art-21-dl-830-codigo-tributario": {
+    "id_documento": "dl-830-codigo-tributario",
+    "norma": "Decreto Ley N° 830 de 1974 - Código Tributario",
+    "numero_articulo": "21",
+    "titulo": "Carga de la Prueba Tributaria",
+    "relevancia": "alta",
+    "descripcion": "Principio probatorio fundamental: corresponde al contribuyente acreditar con contabilidad fidedigna la veracidad de sus declaraciones.",
+    "tributos": [
+      "cumplimiento",
+      "procedimiento-tributario",
+      "fiscalizacion",
+      "infracciones-y-sanciones",
+      "reclamaciones-tta"
     ],
-    "tributos": ["iva"],
-    "path": "normativa/iva/leyes/dl-825-iva/vigente.md#articulo-1",
-    "fuente": "DL N°825"
+    "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-21",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
   },
-  "articulo-24-dl-825": {
-    "nombre": "Crédito Fiscal",
-    "descripcion": "Derecho a deducir IVA pagado en compras de insumos",
-    "relacionado-con": [
-      "articulo-1-dl-825",
-      "articulo-8-dl-825"
+  "art-59-dl-830-codigo-tributario": {
+    "id_documento": "dl-830-codigo-tributario",
+    "norma": "Decreto Ley N° 830 de 1974 - Código Tributario",
+    "numero_articulo": "59",
+    "titulo": "Plazos de Fiscalización y Caducidad",
+    "relevancia": "alta",
+    "descripcion": "Límites temporales para requerimientos de antecedentes y revisiones de fiscalización del SII (9 meses general, 12 meses especial).",
+    "tributos": [
+      "cumplimiento",
+      "procedimiento-tributario",
+      "fiscalizacion",
+      "infracciones-y-sanciones",
+      "reclamaciones-tta"
     ],
-    "tributos": ["iva", "deducciones"],
-    "path": "normativa/iva/leyes/dl-825-iva/vigente.md#articulo-24",
-    "fuente": "DL N°825"
+    "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-59",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
   },
-  "articulo-86-leyes-18045-18046": {
-    "nombre": "Régimen Tributario SA",
-    "descripcion": "Tratamiento tributario diferenciado para SA abierta y cerrada",
-    "relacionado-con": [
-      "articulo-1-lir",
-      "articulo-17-lir"
+  "art-63-dl-830-codigo-tributario": {
+    "id_documento": "dl-830-codigo-tributario",
+    "norma": "Decreto Ley N° 830 de 1974 - Código Tributario",
+    "numero_articulo": "63",
+    "titulo": "Citación del Contribuyente",
+    "relevancia": "alta",
+    "descripcion": "Trámite administrativo reglado previo a la liquidación para aclarar o subsanar observaciones tributarias.",
+    "tributos": [
+      "cumplimiento",
+      "procedimiento-tributario",
+      "fiscalizacion",
+      "infracciones-y-sanciones",
+      "reclamaciones-tta"
     ],
-    "tributos": ["impuesto-renta", "cumplimiento"],
-    "path": "normativa/cumplimiento/leyes/leyes-18045-18046-sociedades/vigente.md#articulo-86",
-    "fuente": "Leyes N°18.045-18.046"
+    "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-63",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+  },
+  "art-64-dl-830-codigo-tributario": {
+    "id_documento": "dl-830-codigo-tributario",
+    "norma": "Decreto Ley N° 830 de 1974 - Código Tributario",
+    "numero_articulo": "64",
+    "titulo": "Facultad de Tasación de Bases Imponibles",
+    "relevancia": "alta",
+    "descripcion": "Potestad del SII para tasar el valor de enajenaciones o servicios notoriamente inferiores a los de mercado.",
+    "tributos": [
+      "cumplimiento",
+      "procedimiento-tributario",
+      "fiscalizacion",
+      "infracciones-y-sanciones",
+      "reclamaciones-tta"
+    ],
+    "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-64",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+  },
+  "art-97-dl-830-codigo-tributario": {
+    "id_documento": "dl-830-codigo-tributario",
+    "norma": "Decreto Ley N° 830 de 1974 - Código Tributario",
+    "numero_articulo": "97",
+    "titulo": "Catálogo de Infracciones y Sanciones Tributarias",
+    "relevancia": "alta",
+    "descripcion": "Tipificación exhaustiva de infracciones administrativas, comercio informal, facturación ideológicamente falsa y delitos tributarios.",
+    "tributos": [
+      "cumplimiento",
+      "procedimiento-tributario",
+      "fiscalizacion",
+      "infracciones-y-sanciones",
+      "reclamaciones-tta"
+    ],
+    "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-97",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+  },
+  "art-115-dl-830-codigo-tributario": {
+    "id_documento": "dl-830-codigo-tributario",
+    "norma": "Decreto Ley N° 830 de 1974 - Código Tributario",
+    "numero_articulo": "115",
+    "titulo": "Procedimiento General de Reclamaciones Tributarias (TTA)",
+    "relevancia": "alta",
+    "descripcion": "Acción judicial contencioso-tributaria ante los Tribunales Tributarios y Aduaneros independientes (Ley N° 20.322).",
+    "tributos": [
+      "cumplimiento",
+      "procedimiento-tributario",
+      "fiscalizacion",
+      "infracciones-y-sanciones",
+      "reclamaciones-tta"
+    ],
+    "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-115",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+  },
+  "art-1-ley-18046-sociedades-anonimas": {
+    "id_documento": "ley-18046-sociedades-anonimas",
+    "norma": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
+    "numero_articulo": "1",
+    "titulo": "Concepto Legal de Sociedad Anónima y Fondo Común",
+    "relevancia": "alta",
+    "descripcion": "Persona jurídica formada por la reunión de un fondo común suministrado por accionistas responsables sólo por sus aportes.",
+    "tributos": [
+      "cumplimiento",
+      "gobierno-corporativo",
+      "sociedades-anonimas",
+      "dividendos",
+      "responsabilidad-directores"
+    ],
+    "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-1",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+  },
+  "art-2-ley-18046-sociedades-anonimas": {
+    "id_documento": "ley-18046-sociedades-anonimas",
+    "norma": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
+    "numero_articulo": "2",
+    "titulo": "Clasificación de Sociedades Anónimas (Abiertas, Especiales y Cerradas)",
+    "relevancia": "alta",
+    "descripcion": "Criterios cuantitativos y cualitativos de apertura al mercado público de valores y sujeción a la CMF.",
+    "tributos": [
+      "cumplimiento",
+      "gobierno-corporativo",
+      "sociedades-anonimas",
+      "dividendos",
+      "responsabilidad-directores"
+    ],
+    "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-2",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+  },
+  "art-41-ley-18046-sociedades-anonimas": {
+    "id_documento": "ley-18046-sociedades-anonimas",
+    "norma": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
+    "numero_articulo": "41",
+    "titulo": "Deberes Fiduciarios y Responsabilidad de los Directores",
+    "relevancia": "alta",
+    "descripcion": "Deber de cuidado y lealtad: los directores deben emplear en el ejercicio de sus funciones el cuidado y diligencia que los hombres emplean ordinariamente en sus propios negocios.",
+    "tributos": [
+      "cumplimiento",
+      "gobierno-corporativo",
+      "sociedades-anonimas",
+      "dividendos",
+      "responsabilidad-directores"
+    ],
+    "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-41",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+  },
+  "art-44-ley-18046-sociedades-anonimas": {
+    "id_documento": "ley-18046-sociedades-anonimas",
+    "norma": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
+    "numero_articulo": "44",
+    "titulo": "Operaciones con Partes Relacionadas (OPR) en SA Cerradas",
+    "relevancia": "alta",
+    "descripcion": "Requisitos de equidad y aprobación previa del directorio para contratos en que directores o partes vinculadas tengan interés.",
+    "tributos": [
+      "cumplimiento",
+      "gobierno-corporativo",
+      "sociedades-anonimas",
+      "dividendos",
+      "responsabilidad-directores"
+    ],
+    "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-44",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+  },
+  "art-51-ley-18046-sociedades-anonimas": {
+    "id_documento": "ley-18046-sociedades-anonimas",
+    "norma": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
+    "numero_articulo": "51",
+    "titulo": "Auditoría Externa Independiente y Estados Financieros",
+    "relevancia": "alta",
+    "descripcion": "Obligatoriedad de auditores externos inscritos en el Registro de la CMF para el examen de balances y estados financieros.",
+    "tributos": [
+      "cumplimiento",
+      "gobierno-corporativo",
+      "sociedades-anonimas",
+      "dividendos",
+      "responsabilidad-directores"
+    ],
+    "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-51",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+  },
+  "art-79-ley-18046-sociedades-anonimas": {
+    "id_documento": "ley-18046-sociedades-anonimas",
+    "norma": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
+    "numero_articulo": "79",
+    "titulo": "Distribución Obligatoria de Dividendos Líquidos",
+    "relevancia": "alta",
+    "descripcion": "Regla legal imperativa: salvo acuerdo unánime de las acciones con derecho a voto, las SA abiertas deben distribuir anualmente en dinero al menos el 30% de las utilidades líquidas.",
+    "tributos": [
+      "cumplimiento",
+      "gobierno-corporativo",
+      "sociedades-anonimas",
+      "dividendos",
+      "responsabilidad-directores"
+    ],
+    "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-79",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460",
+    "relacionado_con": [
+      "art-14-dl-824-ley-impuesto-renta"
+    ]
+  },
+  "art-146-ley-18046-sociedades-anonimas": {
+    "id_documento": "ley-18046-sociedades-anonimas",
+    "norma": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
+    "numero_articulo": "146",
+    "titulo": "Régimen Especial de Operaciones con Partes Relacionadas en SA Abiertas",
+    "relevancia": "alta",
+    "descripcion": "Normas estrictas del Título XVI sobre transacciones con partes vinculadas, precios de mercado e informe de evaluadores independientes.",
+    "tributos": [
+      "cumplimiento",
+      "gobierno-corporativo",
+      "sociedades-anonimas",
+      "dividendos",
+      "responsabilidad-directores"
+    ],
+    "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-146",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+  },
+  "art-1-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "1",
+    "titulo": "Aprobación del texto de la Ley de la Renta",
+    "relevancia": "alta",
+    "descripcion": "Establece la vigencia del texto legal sobre Impuesto a la Renta.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-1",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+  },
+  "art-2-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "2",
+    "titulo": "Definiciones de Renta, Renta Devengada y Renta Percibida",
+    "relevancia": "alta",
+    "descripcion": "Concepto jurídico tributario de renta bajo la teoría de flujo de riqueza e incremento de patrimonio.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-2",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+  },
+  "art-3-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "3",
+    "titulo": "Principio de Territorialidad y Residencia",
+    "relevancia": "alta",
+    "descripcion": "Tributación por rentas de fuente mundial para domiciliados/residentes y exclusivamente de fuente chilena para no residentes.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-3",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+  },
+  "art-14-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "14",
+    "titulo": "Regímenes Tributarios Empresariales (Régimen General 14 A y Pro Pyme 14 D)",
+    "relevancia": "alta",
+    "descripcion": "Estructura de tributación corporativa de primera categoría y vinculación con los propietarios.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-14",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "relacionado_con": [
+      "art-20-dl-824-ley-impuesto-renta",
+      "art-79-ley-18046-sociedades-anonimas"
+    ]
+  },
+  "art-17-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "17",
+    "titulo": "Ingresos No Constitutivos de Renta (INR)",
+    "relevancia": "alta",
+    "descripcion": "Catálogo exhaustivo de partidas e ingresos liberados del impuesto a la renta.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-17",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+  },
+  "art-20-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "20",
+    "titulo": "Hecho Gravado del Impuesto de Primera Categoría (IDPC)",
+    "relevancia": "alta",
+    "descripcion": "Clasificación de rentas gravadas del capital y de empresas comerciales, industriales, mineras y financieras.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-20",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+  },
+  "art-21-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "21",
+    "titulo": "Tributación de Gastos Rechazados",
+    "relevancia": "alta",
+    "descripcion": "Gravamen especial de 40% o recargos a partidas del art. 33 N° 1 no aceptadas como gasto tributario.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-21",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "relacionado_con": [
+      "art-31-dl-824-ley-impuesto-renta",
+      "art-64-dl-830-codigo-tributario"
+    ]
+  },
+  "art-31-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "31",
+    "titulo": "Requisitos Generales y Especiales del Gasto Deducible",
+    "relevancia": "alta",
+    "descripcion": "Criterios de deducibilidad para producir la renta o vinculados al desarrollo o interés del giro.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-31",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "relacionado_con": [
+      "art-21-dl-824-ley-impuesto-renta",
+      "art-23-dl-825-ley-impuesto-ventas-servicios"
+    ]
+  },
+  "art-42-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "42",
+    "titulo": "Impuesto de Segunda Categoría (Rentas del Trabajo)",
+    "relevancia": "alta",
+    "descripcion": "Tributación progresiva mensual de trabajadores dependientes y honorarios profesionales.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-42",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+  },
+  "art-84-dl-824-ley-impuesto-renta": {
+    "id_documento": "dl-824-ley-impuesto-renta",
+    "norma": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+    "numero_articulo": "84",
+    "titulo": "Pagos Provisionales Mensuales (PPM)",
+    "relevancia": "alta",
+    "descripcion": "Obligación de anticipos mensuales a cuenta de los tributos anuales sobre los ingresos brutos.",
+    "tributos": [
+      "impuesto-renta",
+      "impuesto-primera-categoria",
+      "impuesto-global-complementario",
+      "impuesto-adicional",
+      "impuesto-segunda-categoria"
+    ],
+    "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-84",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "relacionado_con": [
+      "art-1-dl-825-ley-impuesto-ventas-servicios",
+      "art-97-dl-830-codigo-tributario"
+    ]
+  },
+  "art-1-dl-825-ley-impuesto-ventas-servicios": {
+    "id_documento": "dl-825-ley-impuesto-ventas-servicios",
+    "norma": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+    "numero_articulo": "1",
+    "titulo": "Ámbito de Aplicación del Gravamen",
+    "relevancia": "alta",
+    "descripcion": "Establece el impuesto sobre el valor agregado en las ventas de bienes corporales muebles e inmuebles construidos y prestaciones de servicios.",
+    "tributos": [
+      "iva",
+      "impuesto-ventas-servicios",
+      "credito-fiscal",
+      "debito-fiscal",
+      "servicios-digitales"
+    ],
+    "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-1",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+  },
+  "art-2-dl-825-ley-impuesto-ventas-servicios": {
+    "id_documento": "dl-825-ley-impuesto-ventas-servicios",
+    "norma": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+    "numero_articulo": "2",
+    "titulo": "Definiciones Legales Fundamentales (Venta, Servicio, Vendedor, Prestador)",
+    "relevancia": "alta",
+    "descripcion": "Definición general de servicio gravado tras la reforma de la Ley N° 21.420 que universalizó el gravamen a los servicios remunerados.",
+    "tributos": [
+      "iva",
+      "impuesto-ventas-servicios",
+      "credito-fiscal",
+      "debito-fiscal",
+      "servicios-digitales"
+    ],
+    "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-2",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+  },
+  "art-8-dl-825-ley-impuesto-ventas-servicios": {
+    "id_documento": "dl-825-ley-impuesto-ventas-servicios",
+    "norma": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+    "numero_articulo": "8",
+    "titulo": "Hechos Gravados Especiales y Servicios Digitales",
+    "relevancia": "alta",
+    "descripcion": "Gravamen a importaciones, retiros de mercaderías, arriendos con instalaciones y servicios digitales provistos desde el extranjero (letra n).",
+    "tributos": [
+      "iva",
+      "impuesto-ventas-servicios",
+      "credito-fiscal",
+      "debito-fiscal",
+      "servicios-digitales"
+    ],
+    "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-8",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+  },
+  "art-12-dl-825-ley-impuesto-ventas-servicios": {
+    "id_documento": "dl-825-ley-impuesto-ventas-servicios",
+    "norma": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+    "numero_articulo": "12",
+    "titulo": "Exenciones Reales de IVA",
+    "relevancia": "alta",
+    "descripcion": "Exenciones objetivas: exportaciones de bienes y servicios, salud ambulatoria, transporte público de pasajeros y educación.",
+    "tributos": [
+      "iva",
+      "impuesto-ventas-servicios",
+      "credito-fiscal",
+      "debito-fiscal",
+      "servicios-digitales"
+    ],
+    "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-12",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+  },
+  "art-14-dl-825-ley-impuesto-ventas-servicios": {
+    "id_documento": "dl-825-ley-impuesto-ventas-servicios",
+    "norma": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+    "numero_articulo": "14",
+    "titulo": "Tasa General del Impuesto (19%)",
+    "relevancia": "alta",
+    "descripcion": "Fija la tasa impositiva general del 19% aplicable sobre la base imponible de ventas y servicios en Chile.",
+    "tributos": [
+      "iva",
+      "impuesto-ventas-servicios",
+      "credito-fiscal",
+      "debito-fiscal",
+      "servicios-digitales"
+    ],
+    "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-14",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+  },
+  "art-23-dl-825-ley-impuesto-ventas-servicios": {
+    "id_documento": "dl-825-ley-impuesto-ventas-servicios",
+    "norma": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+    "numero_articulo": "23",
+    "titulo": "Requisitos Copulativos del Crédito Fiscal",
+    "relevancia": "alta",
+    "descripcion": "Condiciones estrictas para deducir el IVA recargado en compras, importaciones y contrataciones destinadas al giro gravado.",
+    "tributos": [
+      "iva",
+      "impuesto-ventas-servicios",
+      "credito-fiscal",
+      "debito-fiscal",
+      "servicios-digitales"
+    ],
+    "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-23",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "relacionado_con": [
+      "art-31-dl-824-ley-impuesto-renta",
+      "art-97-dl-830-codigo-tributario"
+    ]
+  },
+  "art-27bis-dl-825-ley-impuesto-ventas-servicios": {
+    "id_documento": "dl-825-ley-impuesto-ventas-servicios",
+    "norma": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+    "numero_articulo": "27bis",
+    "titulo": "Recuperación Anticipada de Remanente de Crédito Fiscal de Activo Fijo",
+    "relevancia": "alta",
+    "descripcion": "Mecanismo especial de devolución para contribuyentes con acumulación de remanente por inversiones en bienes corporales de activo fijo.",
+    "tributos": [
+      "iva",
+      "impuesto-ventas-servicios",
+      "credito-fiscal",
+      "debito-fiscal",
+      "servicios-digitales"
+    ],
+    "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-27bis",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+  },
+  "art-35A-dl-825-ley-impuesto-ventas-servicios": {
+    "id_documento": "dl-825-ley-impuesto-ventas-servicios",
+    "norma": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+    "numero_articulo": "35A",
+    "titulo": "Régimen Simplificado para Servicios Digitales Extranjeros",
+    "relevancia": "alta",
+    "descripcion": "Procedimiento de declaración y pago de IVA para plataformas tecnológicas extranjeras sin domicilio ni residencia en Chile.",
+    "tributos": [
+      "iva",
+      "impuesto-ventas-servicios",
+      "credito-fiscal",
+      "debito-fiscal",
+      "servicios-digitales"
+    ],
+    "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-35A",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
   }
 }

@@ -1,0 +1,86 @@
+{
+  "id": "dl-825-ley-impuesto-ventas-servicios",
+  "nombre": "Decreto Ley N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)",
+  "tipo": "decreto-ley",
+  "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
+  "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
+  "url_canonica_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+  "fecha_publicacion_do": "1974-12-31",
+  "fecha_ultima_revision": "2026-11-21",
+  "version_texto": "Texto refundido, coordinado y sistematizado con modificaciones hasta Ley N° 21.713",
+  "estado_vigencia": "vigente",
+  "tributos": [
+    "iva",
+    "impuesto-ventas-servicios",
+    "credito-fiscal",
+    "debito-fiscal",
+    "servicios-digitales"
+  ],
+  "articulos_clave": [
+    {
+      "numero": "1",
+      "titulo": "Ámbito de Aplicación del Gravamen",
+      "relevancia": "alta",
+      "descripcion": "Establece el impuesto sobre el valor agregado en las ventas de bienes corporales muebles e inmuebles construidos y prestaciones de servicios."
+    },
+    {
+      "numero": "2",
+      "titulo": "Definiciones Legales Fundamentales (Venta, Servicio, Vendedor, Prestador)",
+      "relevancia": "alta",
+      "descripcion": "Definición general de servicio gravado tras la reforma de la Ley N° 21.420 que universalizó el gravamen a los servicios remunerados."
+    },
+    {
+      "numero": "8",
+      "titulo": "Hechos Gravados Especiales y Servicios Digitales",
+      "relevancia": "alta",
+      "descripcion": "Gravamen a importaciones, retiros de mercaderías, arriendos con instalaciones y servicios digitales provistos desde el extranjero (letra n)."
+    },
+    {
+      "numero": "12",
+      "titulo": "Exenciones Reales de IVA",
+      "relevancia": "alta",
+      "descripcion": "Exenciones objetivas: exportaciones de bienes y servicios, salud ambulatoria, transporte público de pasajeros y educación."
+    },
+    {
+      "numero": "14",
+      "titulo": "Tasa General del Impuesto (19%)",
+      "relevancia": "alta",
+      "descripcion": "Fija la tasa impositiva general del 19% aplicable sobre la base imponible de ventas y servicios en Chile."
+    },
+    {
+      "numero": "23",
+      "titulo": "Requisitos Copulativos del Crédito Fiscal",
+      "relevancia": "alta",
+      "descripcion": "Condiciones estrictas para deducir el IVA recargado en compras, importaciones y contrataciones destinadas al giro gravado."
+    },
+    {
+      "numero": "27bis",
+      "titulo": "Recuperación Anticipada de Remanente de Crédito Fiscal de Activo Fijo",
+      "relevancia": "alta",
+      "descripcion": "Mecanismo especial de devolución para contribuyentes con acumulación de remanente por inversiones en bienes corporales de activo fijo."
+    },
+    {
+      "numero": "35A",
+      "titulo": "Régimen Simplificado para Servicios Digitales Extranjeros",
+      "relevancia": "alta",
+      "descripcion": "Procedimiento de declaración y pago de IVA para plataformas tecnológicas extranjeras sin domicilio ni residencia en Chile."
+    }
+  ],
+  "cambios_recientes": [
+    {
+      "year": 2024,
+      "norma": "Ley N° 21.713",
+      "descripcion": "Nuevas exigencias de información a entidades bancarias sobre transferencias reiteradas (50 o más abonos) y medidas contra el comercio informal no registrado en IVA."
+    },
+    {
+      "year": 2022,
+      "norma": "Ley N° 21.420",
+      "descripcion": "Universalización del IVA a las prestaciones de servicios remuneradas a contar del 1 de enero de 2023, con exención para sociedades de profesionales y servicios de salud."
+    },
+    {
+      "year": 2020,
+      "norma": "Ley N° 21.210",
+      "descripcion": "Incorporación del Párrafo 7° bis que grava los servicios digitales provistos desde el exterior con tasa del 19%."
+    }
+  ]
+}

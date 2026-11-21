@@ -1,17 +1,2 @@
-# Changelog - NORMA-CHILE Commits
-
-Registro de todos los commits de monitoreo automático generados por el sistema.
-
-## Formato
-[TIMESTAMP] Commit #XXX - [N cambios detectados]
-
----
-
-## Historial
-
-[Se irá actualizando con cada commit automático]
-
----
-
-**Sistema:** NORMA-CHILE Monitor
-**Configuración:** Cowork - Lunes 9 AM (semanal)
+[2024-09-01 10:00:00] Commit #001 - 4 norma(s) iniciales registradas
+[2026-11-21 16:10:00] Commit #002 - Mitigación estructural del paper de auditoría: Reemplazo a DL 824 (LIR), DL 825 (IVA), DL 830 (Código Tributario) y Ley 18.046 (SA). Implementación de build_indices.py, schemas/meta.schema.json, index/hashes.json y CI workflows.

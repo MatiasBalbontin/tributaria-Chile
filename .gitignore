@@ -1,41 +1,19 @@
-# Sistema operativo
-.DS_Store
-Thumbs.db
-*.swp
-*.swo
-*~
-
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-.Python
-env/
-venv/
-*.egg-info/
-dist/
-build/
-
-# IDE
-.vscode/
-.idea/
-*.sublime-workspace
-*.sublime-project
-
-# Temporales
-*.tmp
-*.bak
-*.log
+*.env
 .env
 
-# Node (si se usa para scripting)
-node_modules/
-npm-debug.log
+# Antigravity CLI
+.antigravitycli/
 
-# OS
-.AppleDouble
-.LSOverride
+# Local cache & temporary sources
+_sources/*
+!_sources/.gitkeep
 
-# Archivos del usuario (local)
-.claude.json.backup
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

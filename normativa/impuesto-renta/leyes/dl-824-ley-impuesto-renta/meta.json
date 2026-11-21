@@ -1,0 +1,98 @@
+{
+  "id": "dl-824-ley-impuesto-renta",
+  "nombre": "Decreto Ley N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)",
+  "tipo": "decreto-ley",
+  "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
+  "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
+  "url_canonica_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+  "fecha_publicacion_do": "1974-12-31",
+  "fecha_ultima_revision": "2026-11-21",
+  "version_texto": "Texto refundido, coordinado y sistematizado con modificaciones hasta Ley N° 21.713",
+  "estado_vigencia": "vigente",
+  "tributos": [
+    "impuesto-renta",
+    "impuesto-primera-categoria",
+    "impuesto-global-complementario",
+    "impuesto-adicional",
+    "impuesto-segunda-categoria"
+  ],
+  "articulos_clave": [
+    {
+      "numero": "1",
+      "titulo": "Aprobación del texto de la Ley de la Renta",
+      "relevancia": "alta",
+      "descripcion": "Establece la vigencia del texto legal sobre Impuesto a la Renta."
+    },
+    {
+      "numero": "2",
+      "titulo": "Definiciones de Renta, Renta Devengada y Renta Percibida",
+      "relevancia": "alta",
+      "descripcion": "Concepto jurídico tributario de renta bajo la teoría de flujo de riqueza e incremento de patrimonio."
+    },
+    {
+      "numero": "3",
+      "titulo": "Principio de Territorialidad y Residencia",
+      "relevancia": "alta",
+      "descripcion": "Tributación por rentas de fuente mundial para domiciliados/residentes y exclusivamente de fuente chilena para no residentes."
+    },
+    {
+      "numero": "14",
+      "titulo": "Regímenes Tributarios Empresariales (Régimen General 14 A y Pro Pyme 14 D)",
+      "relevancia": "alta",
+      "descripcion": "Estructura de tributación corporativa de primera categoría y vinculación con los propietarios."
+    },
+    {
+      "numero": "17",
+      "titulo": "Ingresos No Constitutivos de Renta (INR)",
+      "relevancia": "alta",
+      "descripcion": "Catálogo exhaustivo de partidas e ingresos liberados del impuesto a la renta."
+    },
+    {
+      "numero": "20",
+      "titulo": "Hecho Gravado del Impuesto de Primera Categoría (IDPC)",
+      "relevancia": "alta",
+      "descripcion": "Clasificación de rentas gravadas del capital y de empresas comerciales, industriales, mineras y financieras."
+    },
+    {
+      "numero": "21",
+      "titulo": "Tributación de Gastos Rechazados",
+      "relevancia": "alta",
+      "descripcion": "Gravamen especial de 40% o recargos a partidas del art. 33 N° 1 no aceptadas como gasto tributario."
+    },
+    {
+      "numero": "31",
+      "titulo": "Requisitos Generales y Especiales del Gasto Deducible",
+      "relevancia": "alta",
+      "descripcion": "Criterios de deducibilidad para producir la renta o vinculados al desarrollo o interés del giro."
+    },
+    {
+      "numero": "42",
+      "titulo": "Impuesto de Segunda Categoría (Rentas del Trabajo)",
+      "relevancia": "alta",
+      "descripcion": "Tributación progresiva mensual de trabajadores dependientes y honorarios profesionales."
+    },
+    {
+      "numero": "84",
+      "titulo": "Pagos Provisionales Mensuales (PPM)",
+      "relevancia": "alta",
+      "descripcion": "Obligación de anticipos mensuales a cuenta de los tributos anuales sobre los ingresos brutos."
+    }
+  ],
+  "cambios_recientes": [
+    {
+      "year": 2024,
+      "norma": "Ley N° 21.713",
+      "descripcion": "Modificaciones al régimen de cumplimiento tributario, trazabilidad de operaciones, fiscalización de grupos empresariales y normas contra la informalidad."
+    },
+    {
+      "year": 2022,
+      "norma": "Ley N° 21.420",
+      "descripcion": "Reducción y eliminación de exenciones tributarias e impuesto único a la ganancia de capital en acciones con presencia bursátil (Art. 107)."
+    },
+    {
+      "year": 2020,
+      "norma": "Ley N° 21.210",
+      "descripcion": "Reestructuración integral de regímenes tributarios (Art. 14 A Semi-Integrado y Art. 14 D Pro Pyme)."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+name: Validar Corpus e Índices
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml jsonschema
+
+      - name: Ejecutar validación y reconstrucción de índices
+        run: |
+          python scripts/build_indices.py
+
+      - name: Verificar que no haya cambios sin commitear en los índices
+        run: |
+          git status --porcelain index/
+          if [ -n "$(git status --porcelain index/)" ]; then
+            echo "Error: Los índices JSON no están sincronizados con normativa/. Ejecuta python scripts/build_indices.py y haz commit."
+            exit 1
+          fi

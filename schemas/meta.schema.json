@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MetaNormativaSchema",
+  "description": "Esquema de validación para metadatos de documentos normativos en tributaria-Chile",
+  "type": "object",
+  "required": [
+    "id",
+    "nombre",
+    "tipo",
+    "organismo_emisor",
+    "fuente",
+    "url_canonica_bcn",
+    "fecha_publicacion_do",
+    "fecha_ultima_revision",
+    "version_texto",
+    "estado_vigencia",
+    "tributos",
+    "articulos_clave"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "nombre": {
+      "type": "string",
+      "minLength": 5
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "decreto-ley",
+        "ley",
+        "decreto-con-fuerza-de-ley",
+        "circular",
+        "resolucion",
+        "dictamen"
+      ]
+    },
+    "organismo_emisor": {
+      "type": "string"
+    },
+    "fuente": {
+      "type": "string"
+    },
+    "url_canonica_bcn": {
+      "type": "string",
+      "format": "uri"
+    },
+    "fecha_publicacion_do": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "fecha_ultima_revision": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "version_texto": {
+      "type": "string"
+    },
+    "estado_vigencia": {
+      "type": "string",
+      "enum": ["vigente", "modificada", "derogada"]
+    },
+    "tributos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "articulos_clave": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["numero", "titulo", "relevancia"],
+        "properties": {
+          "numero": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "relevancia": {
+            "type": "string",
+            "enum": ["alta", "media", "baja"]
+          },
+          "descripcion": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cambios_recientes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["year", "descripcion"],
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "norma": {
+            "type": "string"
+          },
+          "descripcion": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

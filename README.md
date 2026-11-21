@@ -1,113 +1,73 @@
-# Tributaria-Chile | Base de Conocimiento Normativa Tributaria Chilena
+# tributaria-Chile | Base de Conocimiento Normativa Tributaria Chilena
 
-**Repositorio centralizado de normativa tributaria chilena** para asesoría tributaria, cumplimiento normativo y análisis regulatorio empresarial.
+Repositorio estructurado de **normativa tributaria chilena**, diseñado con rigor jurídico, esquemas de metadatos estandarizados e indexación automática para alimentar agentes de inteligencia artificial (como la skill `tributario-marco`), profesionales contables y abogados tributaristas.
 
-Integrado con skill `tributario-marco` para análisis de marcos normativos de empresas reales.
-
----
-
-## 📋 Contenido
-
-### Leyes Fundamentales (2021-2026 + Forward-looking)
-- **Ley N°17.063** - Estatuto Tributario (Impuesto a la Renta)
-- **Ley N°18.038** - Código Tributario (Procedimientos)
-- **DL N°825** - IVA (Impuesto a Ventas y Servicios)
-- **Leyes N°18.045-18.046** - Sociedades Anónimas
-
-### Jurisprudencia & Tratados (En construcción)
-- Jurisprudencia Administrativa (Oficios SII, Circulares)
-- Jurisprudencia Judicial (Sentencias TTA, Corte Suprema)
-- Tratados Internacionales (CDIs, OCDE)
-- Estudios Especializados (CET U. Chile, CEPET)
-- Procedimientos Operativos (Matrices DDJJ, Formulario 22)
+> [!IMPORTANT]
+> **Aviso de Validez y Carácter Oficial:**  
+> Las únicas fuentes legales canónicas y vinculantes de la República de Chile son las publicadas en el Diario Oficial y mantenidas por la **Biblioteca del Congreso Nacional de Chile ([BCN - Ley Chile](https://www.bcn.cl/leychile))** y las instrucciones administrativas emitidas por el **[Servicio de Impuestos Internos (SII)](https://www.sii.cl)**. Este repositorio constituye una base estructurada, parseada y referencial optimizada para consultas de IA y análisis normativo.
 
 ---
 
-## 🤖 Monitoreo Automático
+## 📋 Contenido del Corpus Normativo
 
-**Tarea recurrente:** Lunes 9 AM (America/Santiago)
-- Script detecta cambios normativos en SII/BCN/Leyes.cl
-- Genera commit automático con código secuencial (001, 002, 003...)
-- Notifica cambios detectados
-- Usuario valida y solicita push en Claude
-
-**Próximas vigencias (2026-2027):** Forward-looking monitoring incluido
-
----
-
-## 📖 Uso
-
-### Para Asesoría Tributaria
-1. Consultar normativa vigente por tributo
-2. Revisar jurisprudencia relacionada
-3. Verificar procedimientos operativos
-
-### Para Agentes IA (skill tributario-marco)
-1. Acceder índices JSON (`index/por-tributo.json`)
-2. Buscar normativas aplicables por tributo
-3. Integrar en análisis profesional
-4. Citar fuentes con referencias precisas
+### Leyes Fundamentales Vigentes
+- **[DL N° 824 de 1974 - Ley sobre Impuesto a la Renta (LIR)](file:///D:/tributaria-chile/tributaria-Chile/normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md):**  
+  Régimen General Semi-Integrado (Art. 14 A), Régimen Pro Pyme (Art. 14 D), Ingresos No Renta (Art. 17), Impuesto de Primera Categoría (Art. 20), Gastos Rechazados (Art. 21), Requisitos del Gasto Aceptado (Art. 31), Impuesto de Segunda Categoría (Art. 42 y 43) y Pagos Provisionales Mensuales (Art. 84).
+- **[DL N° 825 de 1974 - Ley sobre Impuesto a las Ventas y Servicios (IVA)](file:///D:/tributaria-chile/tributaria-Chile/normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md):**  
+  Hecho gravado general y especial (Art. 1, 2 y 8), Exenciones de IVA (Art. 12 y 13), Tasa General del 19% (Art. 14), Mecánica de Débito y Crédito Fiscal (Art. 23), Remanente de Activo Fijo (Art. 27 bis) e IVA a los Servicios Digitales del exterior (Art. 35 A y ss.).
+- **[DL N° 830 de 1974 - Código Tributario](file:///D:/tributaria-chile/tributaria-Chile/normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md):**  
+  Norma General Antielusiva (Art. 4 bis y ss.), Carga de la prueba tributaria (Art. 21), Plazos de fiscalización (Art. 59), Citación (Art. 63), Tasación del SII (Art. 64), Infracciones y Sanciones (Art. 97) y Procedimiento de Reclamaciones ante los Tribunales Tributarios y Aduaneros - TTA (Art. 115 y ss.).
+- **[Ley N° 18.046 de 1981 - Sociedades Anónimas](file:///D:/tributaria-chile/tributaria-Chile/normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md):**  
+  Régimen corporativo de SA abiertas, cerradas y especiales, deberes y responsabilidades de directores (Art. 41), Operaciones con Partes Relacionadas (Art. 44 y 146), auditoría externa (Art. 51) y distribución obligatoria de dividendos (Art. 79), articulado con el DL 824.
 
 ---
 
-## 📁 Estructura
+## 🏗️ Arquitectura de Datos y Validación Automatizada
+
+El repositorio garantiza la consistencia de sus catálogos mediante scripts y esquemas formales:
 
 ```
 tributaria-Chile/
-├── README.md (este archivo)
-├── LICENSE (MIT)
-├── normativa/
+├── .github/workflows/          # Integración continua y monitoreo programado
+│   ├── validate-corpus.yml     # CI: valida metadatos y consistencia de enlaces
+│   └── monitor-normativa.yml   # Monitoreo programado semanal (cron)
+├── schemas/
+│   └── meta.schema.json        # JSON Schema formal para validar meta.json
+├── normativa/                  # Textos canónicos y metadatos por documento
 │   ├── impuesto-renta/
 │   ├── iva/
-│   ├── cumplimiento/
-│   ├── jurisprudencia-administrativa/
-│   ├── jurisprudencia-judicial/
-│   ├── tratados-internacionales/
-│   ├── estudios-especializados/
-│   └── procedimientos-operativos/
-├── index/
-│   ├── por-tributo.json
-│   ├── cross-references.json
-│   └── metadata-completo.json
-├── monitoring/
-│   ├── vigencias-2024.md
-│   ├── vigencias-2025.md
-│   └── vigencias-proximas-2026-2027.md
-└── scripts/
-    └── monitor-normativa.py
+│   └── cumplimiento/
+├── index/                      # Catálogos generados automáticamente
+│   ├── por-tributo.json        # Agrupación por tributo y materia
+│   ├── cross-references.json   # Referencias cruzadas y anclas de artículos
+│   ├── metadata-completo.json  # Estadísticas y consolidado general
+│   └── hashes.json             # Registro persistente de hashes SHA-256
+├── monitoring/                 # Seguimiento de vigencias y forward-looking
+│   ├── vigencias-2024.md       # Ley 21.713 y circulares 2024
+│   ├── vigencias-2025.md       # Vigencias diferidas 2025
+│   └── vigencias-proximas-2026-2027.md # Proyecciones con etiquetas de certeza
+├── scripts/
+│   ├── build_indices.py        # Generador y validador dinámico de índices
+│   ├── monitor-normativa.py    # Script de detección de cambios normativos
+│   └── config.yaml             # Configuración segura y parametrizada
+└── docs/
+    └── USAR-NORMA-CHILE.md     # Guía técnica de integración con agentes IA
 ```
+
+---
+
+## 🤖 Monitoreo y Mantenimiento
+
+1. **Generación Dinámica de Índices:**  
+   Para regenerar los índices tras modificar o incorporar una norma:
+   ```bash
+   python scripts/build_indices.py
+   ```
+2. **Ciclo de Monitoreo Semanal:**  
+   El script `scripts/monitor-normativa.py` consulta las fuentes oficiales de BCN Ley Chile, almacena snapshots en `_sources/`, compara hashes criptográficos SHA-256 y notifica cambios a través de variables de entorno seguras (`MONITOR_EMAIL_TO`, `MONITOR_WEBHOOK_URL`).
 
 ---
 
 ## ⚖️ Licencia
 
-**MIT License**
-
-- ✅ **Permitido:** Uso comercial y no comercial
-- ✅ **Permitido:** Modificación y distribución
-- ✅ **Permitido:** Uso privado
-
-Ver archivo `LICENSE` para términos completos.
-
----
-
-## 🔄 Contribuciones & Actualizaciones
-
-Cambios detectados automáticamente cada lunes. Para contribuciones manuales:
-1. Fork del repositorio
-2. Branch para cambios
-3. Pull request con descripción
-
----
-
-## 📧 Contacto & Feedback
-
-Usuario: MatiasBalbontin  
-Email: matiasrbalbontin@gmail.com
-
----
-
-**Última actualización:** 2026-09-02  
-**Estado:** Base inicial (4 leyes). Estructura lista para expansión.
-
-*Base de conocimiento tributario en construcción continua.*
+Distribuido bajo licencia **MIT**. Consulte el archivo [LICENSE](file:///D:/tributaria-chile/tributaria-Chile/LICENSE) para los términos completos.

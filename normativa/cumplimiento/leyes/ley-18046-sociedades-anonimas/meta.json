@@ -1,0 +1,75 @@
+{
+  "id": "ley-18046-sociedades-anonimas",
+  "nombre": "Ley N° 18.046 de 1981 - Ley sobre Sociedades Anónimas",
+  "tipo": "ley",
+  "organismo_emisor": "Ministerio de Hacienda / Comisión para el Mercado Financiero (CMF)",
+  "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
+  "url_canonica_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=29460",
+  "fecha_publicacion_do": "1981-10-22",
+  "fecha_ultima_revision": "2026-11-21",
+  "version_texto": "Texto refundido y coordinado con modificaciones hasta Ley N° 21.521 (Ley FinTech) y Ley N° 21.713",
+  "estado_vigencia": "vigente",
+  "tributos": [
+    "cumplimiento",
+    "gobierno-corporativo",
+    "sociedades-anonimas",
+    "dividendos",
+    "responsabilidad-directores"
+  ],
+  "articulos_clave": [
+    {
+      "numero": "1",
+      "titulo": "Concepto Legal de Sociedad Anónima y Fondo Común",
+      "relevancia": "alta",
+      "descripcion": "Persona jurídica formada por la reunión de un fondo común suministrado por accionistas responsables sólo por sus aportes."
+    },
+    {
+      "numero": "2",
+      "titulo": "Clasificación de Sociedades Anónimas (Abiertas, Especiales y Cerradas)",
+      "relevancia": "alta",
+      "descripcion": "Criterios cuantitativos y cualitativos de apertura al mercado público de valores y sujeción a la CMF."
+    },
+    {
+      "numero": "41",
+      "titulo": "Deberes Fiduciarios y Responsabilidad de los Directores",
+      "relevancia": "alta",
+      "descripcion": "Deber de cuidado y lealtad: los directores deben emplear en el ejercicio de sus funciones el cuidado y diligencia que los hombres emplean ordinariamente en sus propios negocios."
+    },
+    {
+      "numero": "44",
+      "titulo": "Operaciones con Partes Relacionadas (OPR) en SA Cerradas",
+      "relevancia": "alta",
+      "descripcion": "Requisitos de equidad y aprobación previa del directorio para contratos en que directores o partes vinculadas tengan interés."
+    },
+    {
+      "numero": "51",
+      "titulo": "Auditoría Externa Independiente y Estados Financieros",
+      "relevancia": "alta",
+      "descripcion": "Obligatoriedad de auditores externos inscritos en el Registro de la CMF para el examen de balances y estados financieros."
+    },
+    {
+      "numero": "79",
+      "titulo": "Distribución Obligatoria de Dividendos Líquidos",
+      "relevancia": "alta",
+      "descripcion": "Regla legal imperativa: salvo acuerdo unánime de las acciones con derecho a voto, las SA abiertas deben distribuir anualmente en dinero al menos el 30% de las utilidades líquidas."
+    },
+    {
+      "numero": "146",
+      "titulo": "Régimen Especial de Operaciones con Partes Relacionadas en SA Abiertas",
+      "relevancia": "alta",
+      "descripcion": "Normas estrictas del Título XVI sobre transacciones con partes vinculadas, precios de mercado e informe de evaluadores independientes."
+    }
+  ],
+  "cambios_recientes": [
+    {
+      "year": 2023,
+      "norma": "Ley N° 21.521 (Ley FinTech)",
+      "descripcion": "Modernización de finanzas abiertas, gobernanza de intermediarios financieros e integración tecnológica de emisores de valores."
+    },
+    {
+      "year": 2021,
+      "norma": "Ley N° 21.314",
+      "descripcion": "Nuevas exigencias de transparencia, combate al abuso de mercado y fortalecimiento de responsabilidades para directores y auditores externos."
+    }
+  ]
+}

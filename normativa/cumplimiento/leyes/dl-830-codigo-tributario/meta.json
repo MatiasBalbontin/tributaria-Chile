@@ -1,0 +1,92 @@
+{
+  "id": "dl-830-codigo-tributario",
+  "nombre": "Decreto Ley N° 830 de 1974 - Código Tributario",
+  "tipo": "decreto-ley",
+  "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
+  "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
+  "url_canonica_bcn": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+  "fecha_publicacion_do": "1974-12-31",
+  "fecha_ultima_revision": "2026-11-21",
+  "version_texto": "Texto refundido, coordinado y sistematizado con modificaciones hasta Ley N° 21.713",
+  "estado_vigencia": "vigente",
+  "tributos": [
+    "cumplimiento",
+    "procedimiento-tributario",
+    "fiscalizacion",
+    "infracciones-y-sanciones",
+    "reclamaciones-tta"
+  ],
+  "articulos_clave": [
+    {
+      "numero": "1",
+      "titulo": "Ámbito de Aplicación de la Normativa Fiscal Interna",
+      "relevancia": "alta",
+      "descripcion": "Establece que las normas del Código rigen exclusivamente para la tributación fiscal interna encomendada al SII."
+    },
+    {
+      "numero": "4bis",
+      "titulo": "Norma General Antielusiva (NGA) - Principio de Buena Fe y Sustancia Económica",
+      "relevancia": "alta",
+      "descripcion": "Facultad del SII para desestimar actos que configuren abuso de formas jurídicas o simulación sin legítima razón de negocio."
+    },
+    {
+      "numero": "8",
+      "titulo": "Catálogo de Definiciones Legales del Sistema Tributario",
+      "relevancia": "alta",
+      "descripcion": "Conceptos de contribuyente, representante, residente, devengo, liquidación y giro de tributos."
+    },
+    {
+      "numero": "21",
+      "titulo": "Carga de la Prueba Tributaria",
+      "relevancia": "alta",
+      "descripcion": "Principio probatorio fundamental: corresponde al contribuyente acreditar con contabilidad fidedigna la veracidad de sus declaraciones."
+    },
+    {
+      "numero": "59",
+      "titulo": "Plazos de Fiscalización y Caducidad",
+      "relevancia": "alta",
+      "descripcion": "Límites temporales para requerimientos de antecedentes y revisiones de fiscalización del SII (9 meses general, 12 meses especial)."
+    },
+    {
+      "numero": "63",
+      "titulo": "Citación del Contribuyente",
+      "relevancia": "alta",
+      "descripcion": "Trámite administrativo reglado previo a la liquidación para aclarar o subsanar observaciones tributarias."
+    },
+    {
+      "numero": "64",
+      "titulo": "Facultad de Tasación de Bases Imponibles",
+      "relevancia": "alta",
+      "descripcion": "Potestad del SII para tasar el valor de enajenaciones o servicios notoriamente inferiores a los de mercado."
+    },
+    {
+      "numero": "97",
+      "titulo": "Catálogo de Infracciones y Sanciones Tributarias",
+      "relevancia": "alta",
+      "descripcion": "Tipificación exhaustiva de infracciones administrativas, comercio informal, facturación ideológicamente falsa y delitos tributarios."
+    },
+    {
+      "numero": "115",
+      "titulo": "Procedimiento General de Reclamaciones Tributarias (TTA)",
+      "relevancia": "alta",
+      "descripcion": "Acción judicial contencioso-tributaria ante los Tribunales Tributarios y Aduaneros independientes (Ley N° 20.322)."
+    }
+  ],
+  "cambios_recientes": [
+    {
+      "year": 2024,
+      "norma": "Ley N° 21.713",
+      "descripcion": "Reforma sustantiva al procedimiento de levantamiento de secreto bancario, figura del denunciante anónimo remunerado y procedimiento sancionatorio expedito."
+    },
+    {
+      "year": 2020,
+      "norma": "Ley N° 21.210",
+      "descripcion": "Creación de la Defensoría del Contribuyente (DEDECON) y fortalecimiento de los derechos de los contribuyentes en el artículo 8 bis."
+    },
+    {
+      "year": 2014,
+      "norma": "Ley N° 20.780",
+      "descripcion": "Incorporación de la Norma General Antielusiva (Arts. 4 bis, ter, quáter y quinquies) y cláusula de simulación tributaria."
+    }
+  ]
+}
