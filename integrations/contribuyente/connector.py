@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
+from utils.exceptions import ParametroInvalidoError
+
 ALLOWED_DATASETS: frozenset[str] = frozenset({"RCV", "F29", "F22", "DDJJ", "DTE", "TGR"})
 ALLOWED_SCOPES: frozenset[str] = frozenset({"read", "write", "submit"})
 
@@ -68,7 +70,7 @@ def validar_rut_chileno(rut: str) -> bool:
 def normalizar_rut(rut: str) -> str:
     """Valida y normaliza un RUT chileno al formato canónico '12345678-K'."""
     if not validar_rut_chileno(rut):
-        raise ValueError(f"RUT chileno inválido: '{rut}'")
+        raise ParametroInvalidoError(f"RUT chileno inválido: '{rut}'")
     cuerpo, dv = _parse_rut_parts(rut)  # type: ignore[misc]
     return f"{int(cuerpo)}-{dv}"
 
@@ -100,12 +102,12 @@ class ContribuyenteSession:
                     ds, act = s.split(":", 1)
                     ds_u, act_l = ds.strip().upper(), act.strip().lower()
                     if ds_u not in ALLOWED_DATASETS or act_l not in ALLOWED_SCOPES:
-                        raise ValueError(f"Scope inválido: '{scope}'")
+                        raise ParametroInvalidoError(f"Scope inválido: '{scope}'")
                     normalized_scopes.add(f"{ds_u}:{act_l}")
                 elif s.lower() in ALLOWED_SCOPES:
                     normalized_scopes.add(s.lower())
                 else:
-                    raise ValueError(f"Scope inválido: '{scope}'")
+                    raise ParametroInvalidoError(f"Scope inválido: '{scope}'")
             self._scopes = frozenset(normalized_scopes or {"read"})
 
         self._dataset_allowlist: frozenset[str] | None = self._extract_dataset_allowlist()
@@ -165,7 +167,7 @@ class ContribuyenteSession:
     def _validate_dataset(self, dataset: str) -> str:
         ds = dataset.strip().upper()
         if ds not in ALLOWED_DATASETS:
-            raise ValueError(
+            raise ParametroInvalidoError(
                 f"Dataset '{dataset}' no soportado. Permitidos: {sorted(ALLOWED_DATASETS)}"
             )
         if self._dataset_allowlist is not None and ds not in self._dataset_allowlist:
@@ -188,7 +190,7 @@ class ContribuyenteSession:
         """Almacena un resumen tributario en el espacio aislado del RUT."""
         ds = self._validate_dataset(dataset)
         if not isinstance(resumen, dict):
-            raise TypeError("El resumen debe ser un diccionario.")
+            raise ParametroInvalidoError("El resumen debe ser un diccionario.")
 
         stored = copy.deepcopy(resumen)
         self._summaries[ds] = stored

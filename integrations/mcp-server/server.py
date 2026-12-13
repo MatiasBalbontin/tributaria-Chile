@@ -6,6 +6,7 @@ import importlib
 import json
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Callable
 
@@ -16,6 +17,16 @@ if str(REPO_ROOT) not in sys.path:
 from agents.coordinador.coordinator import TaxCoordinatorAgent  # noqa: E402
 from agents.verificador.verifier import MANDATORY_DISCLAIMER, TaxVerifierAgent  # noqa: E402
 from config.settings import Settings, get_settings  # noqa: E402
+from utils.exceptions import (  # noqa: E402
+    FechaInvalidaError,
+    NormaNotFoundError,
+    ParametroInvalidoError,
+    PeriodoSinTasaError,
+    RegimenInvalidoError,
+    TributariaChileError,
+    validate_iso_date,
+)
+from utils.logging_config import get_json_logger  # noqa: E402
 
 
 def _load_tax_graph(repo_root: Path) -> Any | None:
@@ -128,6 +139,10 @@ class TaxMCPServer:
         self.PROTOCOL_VERSION = self.settings.operational.mcp_protocol_version
         self.SERVER_NAME = self.settings.operational.mcp_server_name
         self.SERVER_VERSION = self.settings.operational.mcp_server_version
+        self.logger = get_json_logger(
+            "tributaria_chile.mcp",
+            level=self.settings.operational.log_level,
+        )
         self._graph = graph
         self._retriever = retriever
         self._temporal_engine = temporal_engine
@@ -423,6 +438,7 @@ class TaxMCPServer:
         norma_id = str(args.get("norma_id") or args.get("norma") or "").strip()
         articulo = args.get("articulo")
         fecha = str(args.get("fecha") or args.get("fecha_aplicacion") or self.settings.today_iso()).strip()
+        validate_iso_date(fecha, "fecha")
 
         if articulo:
             res = self.verifier.verificar_cita(
@@ -760,6 +776,7 @@ class TaxMCPServer:
     def _tool_analizar_cumplimiento(self, args: dict[str, Any]) -> dict[str, Any]:
         escenario = str(args.get("escenario", "")).strip()
         fecha = str(args.get("fecha_aplicacion") or self.settings.today_iso()).strip()
+        validate_iso_date(fecha, "fecha_aplicacion")
 
         respuesta = self.coordinator.responder_consulta(
             query=escenario,
@@ -785,6 +802,8 @@ class TaxMCPServer:
         norma_id = str(args.get("norma_id", "")).strip()
         articulo = str(args.get("articulo", "")).strip()
         fecha = args.get("fecha_aplicacion")
+        if fecha is not None and str(fecha).strip():
+            validate_iso_date(str(fecha).strip(), "fecha_aplicacion")
         res = self.verifier.verificar_cita(
             norma_id=norma_id,
             articulo=articulo,
@@ -850,6 +869,8 @@ class TaxMCPServer:
 
     def _tool_detectar_cambios(self, args: dict[str, Any]) -> dict[str, Any]:
         desde = args.get("desde")
+        if desde is not None and str(desde).strip():
+            validate_iso_date(str(desde).strip(), "desde")
         hashes = self._read_json("index/hashes.json")
         meta = self._read_json("index/metadata-completo.json")
         docs = meta.get("documentos", []) if isinstance(meta, dict) else []
@@ -889,9 +910,14 @@ class TaxMCPServer:
 
     def call_tool(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
         """Ejecuta una herramienta MCP registrada y retorna el formato estándar MCP."""
+        t0 = time.perf_counter()
         handler = self._handlers.get(name)
         if handler is None:
-            err_payload = {"error": f"Herramienta desconocida: '{name}'."}
+            err_payload = {"error": f"Herramienta desconocida: '{name}'.", "error_code": -32601}
+            self.logger.warning(
+                "tool_call_unknown",
+                extra={"tool": name, "status": "error", "error_code": -32601},
+            )
             return {
                 "content": [{"type": "text", "text": json.dumps(err_payload, ensure_ascii=False)}],
                 "structuredContent": err_payload,
@@ -901,13 +927,55 @@ class TaxMCPServer:
         try:
             result = handler(arguments or {})
             is_error = bool(result.get("error"))
+            duration_ms = round((time.perf_counter() - t0) * 1000, 3)
+            self.logger.info(
+                "tool_call_completed",
+                extra={
+                    "tool": name,
+                    "status": "error" if is_error else "ok",
+                    "duration_ms": duration_ms,
+                },
+            )
             return {
                 "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
                 "structuredContent": result,
                 "isError": is_error,
             }
+        except TributariaChileError as exc:
+            duration_ms = round((time.perf_counter() - t0) * 1000, 3)
+            err_payload = {
+                "error": exc.message,
+                "error_code": exc.jsonrpc_code,
+                "error_type": type(exc).__name__,
+            }
+            self.logger.warning(
+                "tool_call_domain_error",
+                extra={
+                    "tool": name,
+                    "status": "error",
+                    "error_code": exc.jsonrpc_code,
+                    "error_type": type(exc).__name__,
+                    "duration_ms": duration_ms,
+                },
+            )
+            return {
+                "content": [{"type": "text", "text": json.dumps(err_payload, ensure_ascii=False)}],
+                "structuredContent": err_payload,
+                "isError": True,
+            }
         except Exception as exc:
-            err_payload = {"error": f"Error ejecutando '{name}': {exc}"}
+            duration_ms = round((time.perf_counter() - t0) * 1000, 3)
+            err_payload = {"error": f"Error interno ejecutando '{name}'.", "error_code": -32603}
+            self.logger.error(
+                "tool_call_internal_error",
+                extra={
+                    "tool": name,
+                    "status": "error",
+                    "error_code": -32603,
+                    "error_type": type(exc).__name__,
+                    "duration_ms": duration_ms,
+                },
+            )
             return {
                 "content": [{"type": "text", "text": json.dumps(err_payload, ensure_ascii=False)}],
                 "structuredContent": err_payload,
@@ -972,11 +1040,48 @@ class TaxMCPServer:
                     "id": req_id,
                     "error": {"code": -32602, "message": f"Unknown tool: {tool_name}"},
                 }
-            return {
-                "jsonrpc": "2.0",
-                "id": req_id,
-                "result": self.call_tool(tool_name, arguments),
-            }
+            try:
+                handler = self._handlers[tool_name]
+                t0 = time.perf_counter()
+                result = handler(arguments)
+                is_error = bool(result.get("error"))
+                duration_ms = round((time.perf_counter() - t0) * 1000, 3)
+                self.logger.info(
+                    "jsonrpc_tool_call",
+                    extra={
+                        "method": method,
+                        "tool": tool_name,
+                        "request_id": req_id,
+                        "status": "error" if is_error else "ok",
+                        "duration_ms": duration_ms,
+                    },
+                )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
+                        "structuredContent": result,
+                        "isError": is_error,
+                    },
+                }
+            except TributariaChileError as exc:
+                self.logger.warning(
+                    "jsonrpc_domain_error",
+                    extra={
+                        "method": method,
+                        "tool": tool_name,
+                        "request_id": req_id,
+                        "status": "error",
+                        "error_code": exc.jsonrpc_code,
+                        "error_type": type(exc).__name__,
+                    },
+                )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": exc.to_jsonrpc_error(),
+                }
 
         return {
             "jsonrpc": "2.0",

@@ -9,6 +9,7 @@ from typing import Any
 
 from config.settings import get_settings
 from integrations.sdk.tributaria_client import TributariaClient
+from utils.exceptions import ParametroInvalidoError
 
 API_VERSION = get_settings().operational.version
 
@@ -24,7 +25,7 @@ _ROUTES: dict[str, set[str]] = {
 def _require_fields(payload: dict[str, Any], required: tuple[str, ...]) -> None:
     missing = [field for field in required if field not in payload or payload[field] is None]
     if missing:
-        raise ValueError(f"Campos requeridos faltantes: {', '.join(missing)}")
+        raise ParametroInvalidoError(f"Campos requeridos faltantes: {', '.join(missing)}")
 
 
 class TaxAPIApp:

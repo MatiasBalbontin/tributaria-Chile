@@ -12,6 +12,8 @@ Todas las funciones retornan un diccionario auditado con:
 
 from typing import Any, Dict
 
+from utils.exceptions import ParametroInvalidoError
+
 
 def calcular_iva_mensual(
     debito_fiscal: float,
@@ -32,11 +34,11 @@ def calcular_iva_mensual(
         Diccionario estandarizado con el resultado del cálculo y su respaldo normativo.
     """
     if debito_fiscal < 0 or credito_fiscal < 0 or remanente_anterior_utm < 0:
-        raise ValueError(
+        raise ParametroInvalidoError(
             "debito_fiscal, credito_fiscal y remanente_anterior_utm deben ser >= 0."
         )
     if valor_utm <= 0:
-        raise ValueError("valor_utm debe ser > 0.")
+        raise ParametroInvalidoError("valor_utm debe ser > 0.")
 
     remanente_anterior_clp = round(remanente_anterior_utm * valor_utm, 2)
     credito_fiscal_total_clp = round(credito_fiscal + remanente_anterior_clp, 2)
@@ -106,9 +108,9 @@ def evaluar_devolucion_art27bis(
         Diccionario estandarizado con la evaluación de procedencia y monto elegible.
     """
     if periodos_consecutivos_remanente < 0:
-        raise ValueError("periodos_consecutivos_remanente debe ser >= 0.")
+        raise ParametroInvalidoError("periodos_consecutivos_remanente debe ser >= 0.")
     if remanente_activo_fijo < 0:
-        raise ValueError("remanente_activo_fijo debe ser >= 0.")
+        raise ParametroInvalidoError("remanente_activo_fijo debe ser >= 0.")
 
     cumple_periodos = periodos_consecutivos_remanente >= 2
     cumple_origen = bool(origen_activo_fijo)

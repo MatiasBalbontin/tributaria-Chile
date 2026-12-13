@@ -7,6 +7,14 @@ from datetime import date
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Optional, Union
 
+from utils.exceptions import (
+    CorpusInconsistenteError,
+    ParametroInvalidoError,
+    PeriodoSinTasaError,
+    RegimenInvalidoError,
+    validate_iso_date,
+)
+
 if TYPE_CHECKING:
     from config.settings import Settings
 
@@ -83,8 +91,16 @@ class TemporalEngine:
 
     @staticmethod
     def _load_json(path: Path) -> dict[str, Any]:
-        with path.open("r", encoding="utf-8") as fh:
-            return json.load(fh)
+        if not path.exists():
+            raise CorpusInconsistenteError(f"Archivo normativo/temporal no encontrado: {path}")
+        try:
+            with path.open("r", encoding="utf-8") as fh:
+                data = json.load(fh)
+        except json.JSONDecodeError as exc:
+            raise CorpusInconsistenteError(f"JSON inválido en {path}: {exc}") from exc
+        if not isinstance(data, dict):
+            raise CorpusInconsistenteError(f"Estructura JSON inválida en {path}: se esperaba objeto.")
+        return data
 
     @staticmethod
     def _normalize_regimen(regimen: str) -> str:
@@ -93,7 +109,9 @@ class TemporalEngine:
 
     def consultar_vigencia(self, norma_id: str, fecha_aplicacion: str) -> dict[str, Any]:
         """Resuelve la versión vigente de `norma_id` en la fecha ISO `fecha_aplicacion`."""
-        fecha_dt = date.fromisoformat(fecha_aplicacion)
+        if not isinstance(norma_id, str) or not norma_id.strip():
+            raise ParametroInvalidoError("norma_id debe ser un string no vacío.")
+        fecha_dt = validate_iso_date(fecha_aplicacion, "fecha_aplicacion")
         registro = self._load_json(self.vigencias_path)
         normas = registro.get("normas", {})
         norma = normas.get(norma_id)
@@ -155,7 +173,7 @@ class TemporalEngine:
     def obtener_tasa_idpc(self, regimen: str, anio_comercial: int) -> dict[str, Any]:
         """Obtiene la tasa, base legal y condiciones transitorias para un régimen y año comercial."""
         if not isinstance(anio_comercial, int) or isinstance(anio_comercial, bool):
-            raise TypeError("anio_comercial debe ser un entero.")
+            raise ParametroInvalidoError("anio_comercial debe ser un entero.")
 
         codigo = self._normalize_regimen(regimen)
         data = self._load_json(self.tasas_path)
@@ -163,7 +181,7 @@ class TemporalEngine:
         reg_data = regimenes.get(codigo)
 
         if reg_data is None:
-            raise ValueError(f"Régimen tributario no parametrizado: {regimen}")
+            raise RegimenInvalidoError(f"Régimen tributario no parametrizado: {regimen}")
 
         for periodo in reg_data.get("periodos", []):
             desde = periodo["anio_comercial_desde"]
@@ -185,6 +203,6 @@ class TemporalEngine:
                     "vigencia_hasta_anio": hasta,
                 }
 
-        raise ValueError(
+        raise PeriodoSinTasaError(
             f"No existe tasa parametrizada para el régimen '{codigo}' en el año comercial {anio_comercial}."
         )

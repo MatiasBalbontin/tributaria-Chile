@@ -17,6 +17,11 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 from config.settings import get_settings
+from utils.exceptions import (
+    ParametroInvalidoError,
+    PeriodoSinTasaError,
+    RegimenInvalidoError,
+)
 
 _SETTINGS = get_settings()
 _TASAS_JSON_PATH = _SETTINGS.paths.tasas_idpc_file
@@ -36,7 +41,7 @@ def _obtener_tasa_idpc(regimen: str, anio_comercial: int) -> Tuple[float, Dict[s
     """
     codigo = regimen.strip().upper()
     if codigo not in {"14A", "14D3", "14D8"}:
-        raise ValueError(f"Régimen '{regimen}' no soportado. Valores válidos: 14A, 14D3, 14D8.")
+        raise RegimenInvalidoError(f"Régimen '{regimen}' no soportado. Valores válidos: 14A, 14D3, 14D8.")
 
     catalogo = _cargar_tasas()
     regimen_data = catalogo["regimenes"][codigo]
@@ -52,7 +57,7 @@ def _obtener_tasa_idpc(regimen: str, anio_comercial: int) -> Tuple[float, Dict[s
                 "condiciones_transitorias": periodo["condiciones_transitorias"],
             }
 
-    raise ValueError(
+    raise PeriodoSinTasaError(
         f"No existe tasa parametrizada para el régimen '{codigo}' en el año comercial {anio_comercial}."
     )
 
@@ -127,9 +132,9 @@ def calcular_gastos_rechazados(
         Diccionario estandarizado con el impuesto determinado y desglose.
     """
     if monto < 0:
-        raise ValueError("monto debe ser >= 0.")
+        raise ParametroInvalidoError("monto debe ser >= 0.")
     if not (0.0 <= tasa_igc_socio <= 1.0):
-        raise ValueError("tasa_igc_socio debe estar entre 0.0 y 1.0.")
+        raise ParametroInvalidoError("tasa_igc_socio debe estar entre 0.0 y 1.0.")
 
     if not atribuible_a_socio:
         tasa_unica = 0.40
@@ -197,9 +202,9 @@ def calcular_ppm(
         Diccionario estandarizado con el monto de PPM a pagar.
     """
     if ingresos_brutos < 0:
-        raise ValueError("ingresos_brutos debe ser >= 0.")
+        raise ParametroInvalidoError("ingresos_brutos debe ser >= 0.")
     if not (0.0 <= tasa_ppm <= 1.0):
-        raise ValueError("tasa_ppm debe estar entre 0.0 y 1.0.")
+        raise ParametroInvalidoError("tasa_ppm debe estar entre 0.0 y 1.0.")
 
     ppm_a_pagar = round(ingresos_brutos * tasa_ppm, 2)
 
@@ -242,7 +247,7 @@ def comparar_regimenes(
     if anio_comercial is None:
         anio_comercial = date.today().year
     if ingresos_anuales_uf < 0:
-        raise ValueError("ingresos_anuales_uf debe ser >= 0.")
+        raise ParametroInvalidoError("ingresos_anuales_uf debe ser >= 0.")
 
     cumple_tope_pyme = ingresos_anuales_uf <= _LIMITE_INGRESOS_PYME_UF
 

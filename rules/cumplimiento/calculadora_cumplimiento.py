@@ -12,6 +12,8 @@ Todas las funciones retornan un diccionario auditado con:
 
 from typing import Any, Dict
 
+from utils.exceptions import ParametroInvalidoError
+
 
 def calcular_prescripcion(
     anio_declaracion: int,
@@ -33,7 +35,7 @@ def calcular_prescripcion(
         Diccionario estandarizado con el tipo de plazo, años y año referencial de prescripción.
     """
     if anio_declaracion < 1900:
-        raise ValueError("anio_declaracion debe ser >= 1900.")
+        raise ParametroInvalidoError("anio_declaracion debe ser >= 1900.")
 
     es_extraordinaria = (not declaracion_presentada) or bool(maliciosamente_falsa)
     plazo_anios = 6 if es_extraordinaria else 3
@@ -91,11 +93,11 @@ def calcular_reajuste_interes_ct(
         Diccionario estandarizado con reajuste, impuesto reajustado, interés penal y total a pagar.
     """
     if monto_impuesto < 0:
-        raise ValueError("monto_impuesto debe ser >= 0.")
+        raise ParametroInvalidoError("monto_impuesto debe ser >= 0.")
     if meses_atraso < 0:
-        raise ValueError("meses_atraso debe ser >= 0.")
+        raise ParametroInvalidoError("meses_atraso debe ser >= 0.")
     if ipc_acumulado < 0:
-        raise ValueError("ipc_acumulado debe ser >= 0.")
+        raise ParametroInvalidoError("ipc_acumulado debe ser >= 0.")
 
     tasa_interes_mensual = 0.015
     reajuste = round(monto_impuesto * ipc_acumulado, 2)
