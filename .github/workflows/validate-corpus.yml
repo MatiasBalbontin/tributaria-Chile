@@ -13,14 +13,18 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
     steps:
       - name: Checkout del repositorio
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Configurar Python
+      - name: Configurar Python ${{ matrix.python-version }}
         uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python-version }}
           cache: 'pip'
 
       - name: Instalar dependencias del proyecto
@@ -33,9 +37,15 @@ jobs:
           shopt -s globstar
           check-jsonschema --schemafile schemas/meta.schema.json normativa/**/meta.json
 
-      - name: Ejecutar pruebas unitarias con pytest
+      - name: Ejecutar pruebas unitarias y validar cobertura >= 80%
         run: |
-          pytest -q
+          pytest tests/ -q --cov=temporal --cov=rules --cov=integrations/mcp-server --cov-report=xml --cov-report=term-missing --cov-fail-under=80
+
+      - name: Publicar artefacto de cobertura
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report-py${{ matrix.python-version }}
+          path: coverage.xml
 
       - name: Auditoría de seguridad de dependencias con pip-audit
         run: |

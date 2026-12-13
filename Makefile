@@ -15,7 +15,7 @@ install:
 	$(PYTHON) -m pip install -r requirements.txt
 
 test:
-	$(PYTHON) -m pytest tests/ -v
+	$(PYTHON) -m pytest tests/ -v --cov=temporal --cov=rules --cov=integrations/mcp-server --cov-report=term-missing --cov-fail-under=80
 
 build-indices:
 	$(PYTHON) scripts/build_indices.py

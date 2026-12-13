@@ -1,5 +1,9 @@
 # tributaria-Chile | Base de Conocimiento Normativa Tributaria Chilena
 
+![Coverage](https://img.shields.io/badge/coverage-84.42%25-brightgreen)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+![CI](https://img.shields.io/badge/CI-validate--corpus-success)
+
 Repositorio estructurado de **normativa tributaria chilena**, diseñado con rigor jurídico, esquemas de metadatos estandarizados e indexación automática para alimentar agentes de inteligencia artificial (como la skill `tributario-marco`), profesionales contables y abogados tributaristas.
 
 > [!IMPORTANT]
