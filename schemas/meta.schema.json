@@ -39,9 +39,15 @@
         "decreto-ley",
         "ley",
         "decreto-con-fuerza-de-ley",
+        "decreto",
+        "reglamento",
+        "ordenanza",
         "circular",
         "resolucion",
-        "dictamen"
+        "dictamen",
+        "oficio",
+        "jurisprudencia",
+        "tratado-internacional"
       ],
       "description": "Jerarquía y tipología jurídica de la fuente"
     },
@@ -58,7 +64,7 @@
     "fuente_oficial_url": {
       "type": "string",
       "format": "uri",
-      "description": "URL canónica de consulta directa en BCN Ley Chile o SII"
+      "description": "URL canónica de consulta directa en BCN Ley Chile, SII, TTA o Diario Oficial"
     },
     "fecha_consulta": {
       "type": "string",

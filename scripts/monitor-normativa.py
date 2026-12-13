@@ -30,6 +30,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import urllib.request
 import urllib.error
+import xml.etree.ElementTree as ET
 
 # Definición de rutas
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -121,6 +122,26 @@ class NormativaMonitor:
         parser.close()
         return parser.get_text()
 
+    def _normalizar_texto_xml(self, raw_bytes: bytes) -> str:
+        """Extrae texto normalizado desde respuestas XML oficiales (ej. BCN obtxml)."""
+        try:
+            root = ET.fromstring(raw_bytes)
+            chunks = [text.strip() for text in root.itertext() if text and text.strip()]
+            return re.sub(r"\s+", " ", " ".join(chunks)).strip()
+        except ET.ParseError:
+            return self._normalizar_texto_html(raw_bytes)
+
+    def _detectar_formato_respuesta(self, url: str, content_type: str, raw_bytes: bytes, formato_cfg: str = "") -> str:
+        """Determina si el snapshot recibido corresponde a XML o HTML."""
+        if formato_cfg in ("xml", "html"):
+            return formato_cfg
+        ct_lower = (content_type or "").lower()
+        url_lower = url.lower()
+        prefix = raw_bytes[:128].lstrip()
+        if "xml" in ct_lower or "obtxml" in url_lower or url_lower.endswith(".xml") or prefix.startswith((b"<?xml", b"<Norma")):
+            return "xml"
+        return "html"
+
     def _revisar_fuentes(self):
         """
         Consulta todas las fuentes oficiales habilitadas en config.yaml.
@@ -144,13 +165,25 @@ class NormativaMonitor:
                 continue
 
             print(f"  [*] Revisando fuente [{source_name}]...")
-            for norm_id, url in endpoints.items():
+            for norm_id, endpoint_cfg in endpoints.items():
+                if isinstance(endpoint_cfg, dict):
+                    url = endpoint_cfg.get("url", "")
+                    formato_cfg = str(endpoint_cfg.get("formato", "")).lower()
+                else:
+                    url = str(endpoint_cfg)
+                    formato_cfg = ""
+
+                if not url:
+                    continue
+
                 print(f"  -> Verificando fuente [{norm_id}]: {url}")
                 raw_content = None
+                content_type = ""
                 for intento in range(reintentos + 1):
                     try:
                         req = urllib.request.Request(url, headers={"User-Agent": user_agent})
                         with urllib.request.urlopen(req, timeout=timeout) as response:
+                            content_type = response.headers.get("Content-Type", "")
                             raw_content = response.read()
                         break
                     except (urllib.error.URLError, TimeoutError) as e:
@@ -163,13 +196,18 @@ class NormativaMonitor:
                     print(f"  [ADVERTENCIA] No fue posible conectar con {url} tras {reintentos + 1} intentos. Se conserva hash previo.")
                     continue
 
+                formato = self._detectar_formato_respuesta(url, content_type, raw_content, formato_cfg)
+
                 # Guardar snapshot crudo en _sources/
                 timestamp_str = datetime.now().strftime("%Y%m%d_%H%M%S")
-                snapshot_file = sources_dir / f"{norm_id}_{timestamp_str}.html"
+                snapshot_file = sources_dir / f"{norm_id}_{timestamp_str}.{formato}"
                 with open(snapshot_file, "wb") as sf:
                     sf.write(raw_content)
 
-                normalized_text = self._normalizar_texto_html(raw_content)
+                if formato == "xml":
+                    normalized_text = self._normalizar_texto_xml(raw_content)
+                else:
+                    normalized_text = self._normalizar_texto_html(raw_content)
                 current_hash = self._calcular_sha256_bytes(normalized_text.encode("utf-8"))
                 prev_record = self.hashes_data.get(norm_id, {})
                 prev_hash = prev_record.get("sha256", "")
