@@ -1,0 +1,843 @@
+"""Servidor MCP (JSON-RPC 2.0) con 11 herramientas tributarias chilenas."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Callable
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from agents.coordinador.coordinator import TaxCoordinatorAgent  # noqa: E402
+from agents.verificador.verifier import MANDATORY_DISCLAIMER, TaxVerifierAgent  # noqa: E402
+
+
+def _load_tax_graph(repo_root: Path) -> Any | None:
+    """Importa lazily TaxKnowledgeGraph desde knowledge.grafo.tax_graph."""
+    try:
+        from knowledge.grafo.tax_graph import TaxKnowledgeGraph
+
+        try:
+            return TaxKnowledgeGraph(repo_root=repo_root)
+        except TypeError:
+            return TaxKnowledgeGraph()
+    except ImportError:
+        return None
+
+
+def _load_hybrid_retriever(repo_root: Path) -> Any | None:
+    """Importa lazily HybridTaxRetriever desde knowledge.retrieval.hybrid_search."""
+    try:
+        from knowledge.retrieval.hybrid_search import HybridTaxRetriever
+
+        try:
+            return HybridTaxRetriever(repo_root=repo_root)
+        except TypeError:
+            return HybridTaxRetriever()
+    except ImportError:
+        return None
+
+
+def _load_temporal_engine(repo_root: Path) -> Any | None:
+    """Importa lazily TemporalEngine desde knowledge.temporal si está disponible."""
+    for mod_name in (
+        "knowledge.temporal.temporal_engine",
+        "knowledge.temporal",
+        "knowledge.temporal_engine",
+    ):
+        try:
+            module = __import__(mod_name, fromlist=["TemporalEngine"])
+            cls = getattr(module, "TemporalEngine", None)
+            if cls is not None:
+                try:
+                    return cls(repo_root=repo_root)
+                except TypeError:
+                    return cls()
+        except ImportError:
+            continue
+    return None
+
+
+def _tokenize(text: str) -> set[str]:
+    return {
+        tok
+        for tok in re.findall(r"[a-z0-9áéíóúñ]+", text.lower())
+        if len(tok) > 2
+    }
+
+
+class TaxMCPServer:
+    """Implementación MCP (JSON-RPC 2.0) para consulta y análisis tributario chileno."""
+
+    PROTOCOL_VERSION = "2024-11-05"
+    SERVER_NAME = "tributaria-chile-mcp"
+    SERVER_VERSION = "0.2.0"
+
+    def __init__(
+        self,
+        repo_root: Path | str | None = None,
+        coordinator: TaxCoordinatorAgent | None = None,
+        verifier: TaxVerifierAgent | None = None,
+        graph: Any | None = None,
+        retriever: Any | None = None,
+        temporal_engine: Any | None = None,
+    ) -> None:
+        self.repo_root = Path(repo_root).resolve() if repo_root else REPO_ROOT
+        self._graph = graph
+        self._retriever = retriever
+        self._temporal_engine = temporal_engine
+        self.verifier = verifier or TaxVerifierAgent(
+            repo_root=self.repo_root,
+            temporal_engine=temporal_engine,
+        )
+        self.coordinator = coordinator or TaxCoordinatorAgent(
+            repo_root=self.repo_root,
+            retriever=retriever,
+            temporal_engine=temporal_engine,
+            verifier=self.verifier,
+        )
+        self._handlers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
+            "buscar_normativa": self._tool_buscar_normativa,
+            "obtener_articulo": self._tool_obtener_articulo,
+            "consultar_vigencia": self._tool_consultar_vigencia,
+            "buscar_oficios_sii": self._tool_buscar_oficios_sii,
+            "buscar_jurisprudencia": self._tool_buscar_jurisprudencia,
+            "calcular_impuesto": self._tool_calcular_impuesto,
+            "comparar_regimenes": self._tool_comparar_regimenes,
+            "analizar_cumplimiento": self._tool_analizar_cumplimiento,
+            "verificar_cita": self._tool_verificar_cita,
+            "obtener_calendario": self._tool_obtener_calendario,
+            "detectar_cambios": self._tool_detectar_cambios,
+        }
+
+    @property
+    def graph(self) -> Any | None:
+        if self._graph is None:
+            self._graph = _load_tax_graph(self.repo_root)
+        return self._graph
+
+    @property
+    def retriever(self) -> Any | None:
+        if self._retriever is None:
+            self._retriever = _load_hybrid_retriever(self.repo_root)
+        return self._retriever
+
+    @property
+    def temporal_engine(self) -> Any | None:
+        if self._temporal_engine is None:
+            self._temporal_engine = _load_temporal_engine(self.repo_root)
+        return self._temporal_engine
+
+    def _read_json(self, relative_path: str) -> Any:
+        target = self.repo_root / relative_path
+        if not target.exists():
+            return {}
+        with target.open("r", encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def list_tools(self) -> list[dict[str, Any]]:
+        """Retorna el catálogo de las 11 herramientas MCP registradas."""
+        return [
+            {
+                "name": "buscar_normativa",
+                "description": "Busca leyes, decretos leyes y artículos tributarios chilenos.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string", "description": "Consulta normativa."},
+                        "tributo": {"type": "string", "description": "Filtro opcional de tributo."},
+                        "top_k": {"type": "integer", "default": 5},
+                    },
+                    "required": ["query"],
+                },
+            },
+            {
+                "name": "obtener_articulo",
+                "description": "Obtiene metadatos y texto de un artículo específico.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "norma_id": {"type": "string"},
+                        "articulo": {"type": "string"},
+                    },
+                    "required": ["norma_id", "articulo"],
+                },
+            },
+            {
+                "name": "consultar_vigencia",
+                "description": "Consulta la vigencia temporal de una norma o artículo en una fecha.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "norma_id": {"type": "string"},
+                        "articulo": {"type": "string"},
+                        "fecha": {"type": "string", "default": "2026-12-13"},
+                    },
+                    "required": ["norma_id"],
+                },
+            },
+            {
+                "name": "buscar_oficios_sii",
+                "description": "Busca circulares, resoluciones y oficios del SII.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string"},
+                        "anio": {"type": "integer"},
+                    },
+                    "required": ["query"],
+                },
+            },
+            {
+                "name": "buscar_jurisprudencia",
+                "description": "Busca jurisprudencia administrativa SII y criterios TTA.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string"},
+                        "materia": {"type": "string"},
+                    },
+                    "required": ["query"],
+                },
+            },
+            {
+                "name": "calcular_impuesto",
+                "description": (
+                    "Calcula impuestos chilenos (iva, idpc_general, idpc_propyme, "
+                    "igc, segunda_categoria, impuesto_adicional, ppm)."
+                ),
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "tipo_impuesto": {"type": "string"},
+                        "monto_clp": {"type": "number"},
+                        "anio_comercial": {"type": "integer", "default": 2026},
+                        "utm_clp": {"type": "number", "default": 67294},
+                    },
+                    "required": ["tipo_impuesto", "monto_clp"],
+                },
+            },
+            {
+                "name": "comparar_regimenes",
+                "description": "Compara regímenes Art. 14 A, 14 D N° 3 y 14 D N° 8 LIR.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "utilidad_clp": {"type": "number"},
+                        "ingresos_anuales_uf": {"type": "number", "default": 25000},
+                        "retiros_clp": {"type": "number", "default": 0},
+                        "anio_comercial": {"type": "integer", "default": 2026},
+                    },
+                    "required": ["utilidad_clp"],
+                },
+            },
+            {
+                "name": "analizar_cumplimiento",
+                "description": "Analiza obligaciones de cumplimiento y riesgos tributarios.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "escenario": {"type": "string"},
+                        "fecha_aplicacion": {"type": "string", "default": "2026-12-13"},
+                    },
+                    "required": ["escenario"],
+                },
+            },
+            {
+                "name": "verificar_cita",
+                "description": "Verifica existencia y vigencia de una cita (norma_id, articulo).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "norma_id": {"type": "string"},
+                        "articulo": {"type": "string"},
+                        "fecha_aplicacion": {"type": "string"},
+                    },
+                    "required": ["norma_id", "articulo"],
+                },
+            },
+            {
+                "name": "obtener_calendario",
+                "description": "Retorna el calendario tributario (F29, F22, F50) y vigencias.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "anio": {"type": "integer", "default": 2026},
+                        "mes": {"type": "integer"},
+                    },
+                },
+            },
+            {
+                "name": "detectar_cambios",
+                "description": "Detecta cambios normativos y vigencias diferidas en el corpus.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "desde": {"type": "string"},
+                    },
+                },
+            },
+        ]
+
+    # ------------------------------------------------------------------
+    # Implementación de las 11 herramientas MCP
+    # ------------------------------------------------------------------
+
+    def _tool_buscar_normativa(self, args: dict[str, Any]) -> dict[str, Any]:
+        query = str(args.get("query", "")).strip()
+        tributo = args.get("tributo")
+        top_k = int(args.get("top_k", 5))
+
+        results = self.coordinator._retrieve_context(query, top_k=top_k * 2)
+        if tributo:
+            cross_refs = self._read_json("index/cross-references.json")
+            filtered = []
+            for item in results:
+                ref = cross_refs.get(item.get("ref_key", ""), {})
+                if tributo in ref.get("tributos", []):
+                    filtered.append(item)
+            results = filtered
+
+        return {
+            "query": query,
+            "tributo": tributo,
+            "total": len(results[:top_k]),
+            "resultados": results[:top_k],
+            "disclaimer": MANDATORY_DISCLAIMER,
+        }
+
+    def _tool_obtener_articulo(self, args: dict[str, Any]) -> dict[str, Any]:
+        norma_id = str(args.get("norma_id") or args.get("norma") or "").strip()
+        articulo = str(args.get("articulo", "")).strip()
+
+        key, entry = self.verifier._buscar_en_cross_refs(norma_id, articulo)
+        if entry is None:
+            return {
+                "encontrado": False,
+                "norma_id": norma_id,
+                "articulo": articulo,
+                "motivo": "Artículo no encontrado en index/cross-references.json.",
+                "disclaimer": MANDATORY_DISCLAIMER,
+            }
+
+        raw_path = str(entry.get("path", "")).split("#")[0]
+        texto_extracto = ""
+        if raw_path:
+            md_file = self.repo_root / raw_path
+            if md_file.exists():
+                content = md_file.read_text(encoding="utf-8")
+                anchor = str(entry.get("path", "")).split("#")[-1]
+                pattern = re.compile(
+                    rf"(##+[^\n]*{re.escape(anchor)}[^\n]*\n.*?)(?=\n##+\s|\Z)",
+                    re.DOTALL | re.IGNORECASE,
+                )
+                match = pattern.search(content)
+                if match:
+                    texto_extracto = match.group(1).strip()[:2000]
+                else:
+                    art_num = re.escape(str(entry.get("numero_articulo", articulo)))
+                    fallback_pat = re.compile(
+                        rf"(##+[^\n]*Art[ií]culo\s+{art_num}\b[^\n]*\n.*?)(?=\n##+\s|\Z)",
+                        re.DOTALL | re.IGNORECASE,
+                    )
+                    m2 = fallback_pat.search(content)
+                    if m2:
+                        texto_extracto = m2.group(1).strip()[:2000]
+
+        return {
+            "encontrado": True,
+            "ref_key": key,
+            "norma_id": entry.get("id_documento", norma_id),
+            "norma": entry.get("norma"),
+            "articulo": entry.get("numero_articulo", articulo),
+            "titulo": entry.get("titulo"),
+            "descripcion": entry.get("descripcion"),
+            "path": entry.get("path"),
+            "url_oficial": entry.get("url_oficial"),
+            "relacionado_con": entry.get("relacionado_con", []),
+            "texto_extracto": texto_extracto,
+            "disclaimer": MANDATORY_DISCLAIMER,
+        }
+
+    def _tool_consultar_vigencia(self, args: dict[str, Any]) -> dict[str, Any]:
+        norma_id = str(args.get("norma_id") or args.get("norma") or "").strip()
+        articulo = args.get("articulo")
+        fecha = str(args.get("fecha") or args.get("fecha_aplicacion") or "2026-12-13").strip()
+
+        if articulo:
+            res = self.verifier.verificar_cita(
+                norma_id=norma_id,
+                articulo=str(articulo),
+                fecha_aplicacion=fecha,
+            )
+            res["fecha_consulta"] = fecha
+            res["disclaimer"] = MANDATORY_DISCLAIMER
+            return res
+
+        vigente, motivo = self.verifier._verificar_vigencia_temporal(
+            norma_id=norma_id,
+            articulo="",
+            fecha_aplicacion=fecha,
+        )
+        meta = self.verifier._load_metadata_by_id().get(norma_id, {})
+        return {
+            "norma_id": norma_id,
+            "fecha_consulta": fecha,
+            "vigente": vigente,
+            "estado": meta.get("estado", "desconocido"),
+            "vigencia_desde": meta.get("vigencia_desde"),
+            "vigencia_hasta": meta.get("vigencia_hasta"),
+            "motivo": motivo,
+            "disclaimer": MANDATORY_DISCLAIMER,
+        }
+
+    def _tool_buscar_oficios_sii(self, args: dict[str, Any]) -> dict[str, Any]:
+        query = str(args.get("query", "")).strip()
+        anio = args.get("anio")
+        q_tokens = _tokenize(query)
+
+        meta = self._read_json("index/metadata-completo.json")
+        docs = meta.get("documentos", []) if isinstance(meta, dict) else []
+        resultados = []
+        for doc in docs:
+            if not isinstance(doc, dict):
+                continue
+            emisor = str(doc.get("organismo_emisor", "")).lower()
+            tipo = str(doc.get("tipo", "")).lower()
+            if "sii" not in emisor and tipo not in {"circular", "oficio", "resolucion"}:
+                continue
+            if anio is not None and doc.get("año_vigencia") != int(anio):
+                continue
+            haystack = " ".join(
+                [
+                    str(doc.get("nombre", "")),
+                    str(doc.get("version_normativa", "")),
+                    str(doc.get("id", "")),
+                ]
+            )
+            score = len(q_tokens & _tokenize(haystack))
+            if score > 0 or not q_tokens:
+                resultados.append(
+                    {
+                        "id": doc.get("id"),
+                        "nombre": doc.get("nombre"),
+                        "tipo": doc.get("tipo"),
+                        "año_vigencia": doc.get("año_vigencia"),
+                        "estado": doc.get("estado"),
+                        "url_oficial": doc.get("fuente_oficial_url"),
+                        "path": doc.get("vigente_md"),
+                        "score": score,
+                    }
+                )
+        resultados.sort(key=lambda x: x["score"], reverse=True)
+        return {
+            "query": query,
+            "anio": anio,
+            "total": len(resultados),
+            "resultados": resultados,
+            "disclaimer": MANDATORY_DISCLAIMER,
+        }
+
+    def _tool_buscar_jurisprudencia(self, args: dict[str, Any]) -> dict[str, Any]:
+        query = str(args.get("query", "")).strip()
+        materia = args.get("materia")
+        q_tokens = _tokenize(query)
+
+        cross_refs = self._read_json("index/cross-references.json")
+        resultados = []
+        for key, entry in (cross_refs.items() if isinstance(cross_refs, dict) else []):
+            if not isinstance(entry, dict):
+                continue
+            tributos = [str(t).lower() for t in entry.get("tributos", [])]
+            if materia and str(materia).lower() not in tributos:
+                continue
+            haystack = " ".join(
+                [
+                    str(entry.get("norma", "")),
+                    str(entry.get("titulo", "")),
+                    str(entry.get("descripcion", "")),
+                    " ".join(tributos),
+                ]
+            )
+            score = len(q_tokens & _tokenize(haystack))
+            if score > 0:
+                resultados.append(
+                    {
+                        "ref_key": key,
+                        "norma_id": entry.get("id_documento"),
+                        "articulo": entry.get("numero_articulo"),
+                        "norma": entry.get("norma"),
+                        "titulo": entry.get("titulo"),
+                        "descripcion": entry.get("descripcion"),
+                        "path": entry.get("path"),
+                        "score": score,
+                    }
+                )
+        resultados.sort(key=lambda x: x["score"], reverse=True)
+        return {
+            "query": query,
+            "materia": materia,
+            "total": len(resultados[:10]),
+            "resultados": resultados[:10],
+            "disclaimer": MANDATORY_DISCLAIMER,
+        }
+
+    def _tool_calcular_impuesto(self, args: dict[str, Any]) -> dict[str, Any]:
+        tipo = str(args.get("tipo_impuesto", "")).strip().lower()
+        monto = float(args.get("monto_clp", 0.0))
+        anio = int(args.get("anio_comercial", 2026))
+        utm = float(args.get("utm_clp", 67294.0))
+
+        if monto < 0:
+            return {
+                "error": "El monto_clp no puede ser negativo.",
+                "disclaimer": MANDATORY_DISCLAIMER,
+            }
+
+        if tipo == "iva":
+            tasa = 0.19
+            impuesto = round(monto * tasa)
+            base_legal = {"norma_id": "dl-825-ley-impuesto-ventas-servicios", "articulo": "14"}
+        elif tipo == "idpc_general":
+            tasa = 0.27
+            impuesto = round(monto * tasa)
+            base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "20"}
+        elif tipo == "idpc_propyme":
+            tasa = 0.125 if anio in (2025, 2026, 2027) else 0.25
+            impuesto = round(monto * tasa)
+            base_legal = {"norma_id": "circular-53-2025-pro-pyme", "articulo": "1"}
+        elif tipo == "impuesto_adicional":
+            tasa = 0.35
+            impuesto = round(monto * tasa)
+            base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "14"}
+        elif tipo == "ppm":
+            tasa = 0.01
+            impuesto = round(monto * tasa)
+            base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "84"}
+        elif tipo in {"igc", "segunda_categoria"}:
+            unidad = utm * 12 if tipo == "igc" else utm
+            tramos = [
+                (13.5, 0.0, 0.0),
+                (30.0, 0.04, 0.54),
+                (50.0, 0.08, 1.74),
+                (70.0, 0.135, 4.49),
+                (90.0, 0.23, 11.14),
+                (120.0, 0.304, 17.80),
+                (310.0, 0.35, 23.32),
+                (float("inf"), 0.40, 38.82),
+            ]
+            monto_unidades = monto / unidad if unidad > 0 else 0.0
+            tasa = 0.0
+            rebaja_u = 0.0
+            for limite, rate, rebaja in tramos:
+                if monto_unidades <= limite:
+                    tasa = rate
+                    rebaja_u = rebaja
+                    break
+            impuesto = max(0, round((monto_unidades * tasa - rebaja_u) * unidad))
+            art = "42" if tipo == "segunda_categoria" else "14"
+            base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": art}
+        else:
+            return {
+                "error": f"Tipo de impuesto no soportado: '{tipo}'.",
+                "tipos_soportados": [
+                    "iva",
+                    "idpc_general",
+                    "idpc_propyme",
+                    "igc",
+                    "segunda_categoria",
+                    "impuesto_adicional",
+                    "ppm",
+                ],
+                "disclaimer": MANDATORY_DISCLAIMER,
+            }
+
+        return {
+            "tipo_impuesto": tipo,
+            "anio_comercial": anio,
+            "base_imponible_clp": round(monto),
+            "tasa_nominal": tasa,
+            "impuesto_determinado_clp": impuesto,
+            "tasa_efectiva": round(impuesto / monto, 6) if monto > 0 else 0.0,
+            "base_legal": base_legal,
+            "disclaimer": MANDATORY_DISCLAIMER,
+        }
+
+    def _tool_comparar_regimenes(self, args: dict[str, Any]) -> dict[str, Any]:
+        utilidad = max(0.0, float(args.get("utilidad_clp", 0.0)))
+        ingresos_uf = float(args.get("ingresos_anuales_uf", 25000.0))
+        retiros = max(0.0, float(args.get("retiros_clp", 0.0)))
+        anio = int(args.get("anio_comercial", 2026))
+
+        elegible_propyme = ingresos_uf <= 75000.0
+        tasa_propyme = 0.125 if anio in (2025, 2026, 2027) else 0.25
+
+        regimen_14a = {
+            "regimen": "Art. 14 letra A LIR (Semi-Integrado)",
+            "elegible": True,
+            "tasa_idpc": 0.27,
+            "idpc_empresa_clp": round(utilidad * 0.27),
+            "credito_propietarios_pct": 0.65,
+            "credito_disponible_clp": round(min(retiros, utilidad) * 0.27 * 0.65),
+        }
+        regimen_14d3 = {
+            "regimen": "Art. 14 letra D N° 3 LIR (Pro Pyme General)",
+            "elegible": elegible_propyme,
+            "tasa_idpc": tasa_propyme,
+            "idpc_empresa_clp": round(utilidad * tasa_propyme) if elegible_propyme else None,
+            "credito_propietarios_pct": 1.0,
+            "credito_disponible_clp": (
+                round(min(retiros, utilidad) * tasa_propyme) if elegible_propyme else None
+            ),
+        }
+        regimen_14d8 = {
+            "regimen": "Art. 14 letra D N° 8 LIR (Pro Pyme Transparente)",
+            "elegible": elegible_propyme,
+            "tasa_idpc": 0.0,
+            "idpc_empresa_clp": 0 if elegible_propyme else None,
+            "base_imponible_propietarios_clp": round(utilidad) if elegible_propyme else None,
+        }
+
+        return {
+            "anio_comercial": anio,
+            "ingresos_anuales_uf": ingresos_uf,
+            "utilidad_clp": round(utilidad),
+            "retiros_clp": round(retiros),
+            "comparacion": [regimen_14a, regimen_14d3, regimen_14d8],
+            "citas": [
+                {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "14"},
+                {"norma_id": "circular-53-2025-pro-pyme", "articulo": "1"},
+            ],
+            "disclaimer": MANDATORY_DISCLAIMER,
+        }
+
+    def _tool_analizar_cumplimiento(self, args: dict[str, Any]) -> dict[str, Any]:
+        escenario = str(args.get("escenario", "")).strip()
+        fecha = str(args.get("fecha_aplicacion") or "2026-12-13").strip()
+
+        respuesta = self.coordinator.responder_consulta(
+            query=escenario,
+            fecha_aplicacion=fecha,
+        )
+        relaciones_grafo: list[Any] = []
+        if self.graph is not None and not respuesta["abstencion_requerida"]:
+            for method_name in ("get_related", "vecinos", "related_nodes"):
+                method = getattr(self.graph, method_name, None)
+                if callable(method) and respuesta["citas"]:
+                    first_cita = respuesta["citas"][0]
+                    node_id = first_cita.get("ref_key") or first_cita.get("norma_id")
+                    try:
+                        relaciones_grafo = list(method(node_id))
+                    except Exception:
+                        relaciones_grafo = []
+                    break
+
+        respuesta["relaciones_grafo"] = relaciones_grafo
+        return respuesta
+
+    def _tool_verificar_cita(self, args: dict[str, Any]) -> dict[str, Any]:
+        norma_id = str(args.get("norma_id", "")).strip()
+        articulo = str(args.get("articulo", "")).strip()
+        fecha = args.get("fecha_aplicacion")
+        res = self.verifier.verificar_cita(
+            norma_id=norma_id,
+            articulo=articulo,
+            fecha_aplicacion=str(fecha) if fecha else None,
+        )
+        res["disclaimer"] = MANDATORY_DISCLAIMER
+        return res
+
+    def _tool_obtener_calendario(self, args: dict[str, Any]) -> dict[str, Any]:
+        anio = int(args.get("anio", 2026))
+        mes = args.get("mes")
+
+        obligaciones = [
+            {
+                "formulario": "F29",
+                "descripcion": "Declaración Mensual y Pago Simultáneo de IVA y PPM",
+                "periodicidad": "mensual",
+                "dia_vencimiento": "12 (o 20 para facturadores electrónicos)",
+                "mes": int(mes) if mes else "todos",
+                "anio": anio,
+            },
+            {
+                "formulario": "F50",
+                "descripcion": "Declaración Mensual y Pago Simultáneo de Impuesto Adicional y otros",
+                "periodicidad": "mensual",
+                "dia_vencimiento": "12",
+                "mes": int(mes) if mes else "todos",
+                "anio": anio,
+            },
+            {
+                "formulario": "F22",
+                "descripcion": "Declaración Anual de Impuesto a la Renta (Operación Renta)",
+                "periodicidad": "anual",
+                "dia_vencimiento": "30 de abril",
+                "mes": 4,
+                "anio": anio,
+            },
+        ]
+        if mes is not None:
+            m_int = int(mes)
+            obligaciones = [
+                ob for ob in obligaciones if ob["mes"] == "todos" or ob["mes"] == m_int
+            ]
+
+        vigencias_file = (
+            self.repo_root / "monitoring" / "vigencias-proximas-2026-2027.md"
+            if anio >= 2026
+            else self.repo_root / "monitoring" / f"vigencias-{anio}.md"
+        )
+        vigencias_extracto = (
+            vigencias_file.read_text(encoding="utf-8")[:1500]
+            if vigencias_file.exists()
+            else ""
+        )
+
+        return {
+            "anio": anio,
+            "mes": mes,
+            "obligaciones": obligaciones,
+            "vigencias_referencia": vigencias_extracto,
+            "disclaimer": MANDATORY_DISCLAIMER,
+        }
+
+    def _tool_detectar_cambios(self, args: dict[str, Any]) -> dict[str, Any]:
+        desde = args.get("desde")
+        hashes = self._read_json("index/hashes.json")
+        meta = self._read_json("index/metadata-completo.json")
+        docs = meta.get("documentos", []) if isinstance(meta, dict) else []
+
+        cambios_registrados = []
+        for doc in docs:
+            if not isinstance(doc, dict):
+                continue
+            fecha_rev = str(doc.get("fecha_ultima_revision", ""))
+            if desde and fecha_rev and fecha_rev < str(desde):
+                continue
+            cambios_registrados.append(
+                {
+                    "id": doc.get("id"),
+                    "nombre": doc.get("nombre"),
+                    "estado": doc.get("estado"),
+                    "fecha_ultima_revision": fecha_rev,
+                    "hash_sha256": doc.get("hash_sha256"),
+                }
+            )
+
+        proximas_path = self.repo_root / "monitoring" / "vigencias-proximas-2026-2027.md"
+        proximas = proximas_path.read_text(encoding="utf-8") if proximas_path.exists() else ""
+
+        return {
+            "desde": desde,
+            "total_documentos_monitoreados": len(cambios_registrados),
+            "documentos": cambios_registrados,
+            "hashes_registrados": len(hashes) if isinstance(hashes, dict) else 0,
+            "vigencias_proximas": proximas[:1500],
+            "disclaimer": MANDATORY_DISCLAIMER,
+        }
+
+    # ------------------------------------------------------------------
+    # Interfaz MCP & JSON-RPC 2.0
+    # ------------------------------------------------------------------
+
+    def call_tool(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Ejecuta una herramienta MCP registrada y retorna el formato estándar MCP."""
+        handler = self._handlers.get(name)
+        if handler is None:
+            err_payload = {"error": f"Herramienta desconocida: '{name}'."}
+            return {
+                "content": [{"type": "text", "text": json.dumps(err_payload, ensure_ascii=False)}],
+                "structuredContent": err_payload,
+                "isError": True,
+            }
+
+        try:
+            result = handler(arguments or {})
+            is_error = bool(result.get("error"))
+            return {
+                "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
+                "structuredContent": result,
+                "isError": is_error,
+            }
+        except Exception as exc:
+            err_payload = {"error": f"Error ejecutando '{name}': {exc}"}
+            return {
+                "content": [{"type": "text", "text": json.dumps(err_payload, ensure_ascii=False)}],
+                "structuredContent": err_payload,
+                "isError": True,
+            }
+
+    def handle_jsonrpc(self, request: dict[str, Any]) -> dict[str, Any]:
+        """Procesa un mensaje JSON-RPC 2.0 (initialize, tools/list, tools/call)."""
+        req_id = request.get("id") if isinstance(request, dict) else None
+        if not isinstance(request, dict) or request.get("jsonrpc") != "2.0":
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {"code": -32600, "message": "Invalid Request"},
+            }
+
+        method = request.get("method")
+        params = request.get("params") or {}
+
+        if method == "initialize":
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {
+                    "protocolVersion": self.PROTOCOL_VERSION,
+                    "capabilities": {"tools": {}},
+                    "serverInfo": {
+                        "name": self.SERVER_NAME,
+                        "version": self.SERVER_VERSION,
+                    },
+                },
+            }
+
+        if method in {"notifications/initialized", "ping"}:
+            return {"jsonrpc": "2.0", "id": req_id, "result": {}}
+
+        if method == "tools/list":
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {"tools": self.list_tools()},
+            }
+
+        if method == "tools/call":
+            if not isinstance(params, dict) or not params.get("name"):
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {"code": -32602, "message": "Invalid params: 'name' is required"},
+                }
+            tool_name = str(params["name"])
+            arguments = params.get("arguments") or {}
+            if not isinstance(arguments, dict):
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {"code": -32602, "message": "Invalid params: 'arguments' must be dict"},
+                }
+            if tool_name not in self._handlers:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {"code": -32602, "message": f"Unknown tool: {tool_name}"},
+                }
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": self.call_tool(tool_name, arguments),
+            }
+
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "error": {"code": -32601, "message": f"Method not found: {method}"},
+        }
