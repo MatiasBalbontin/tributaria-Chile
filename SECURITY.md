@@ -64,3 +64,18 @@ Nos comprometemos a:
 - Acusar recibo en un plazo no superior a 48 horas.
 - Mantener comunicación fluida y transparente con el reportante durante el proceso de análisis y corrección.
 - Acreditar públicamente al investigador o colaborador que reportó la vulnerabilidad (salvo que solicite expresamente anonimato) en el release note y en el `CHANGELOG.md` una vez publicado el parche.
+
+---
+
+## 6. Modelo de Amenazas del Servidor MCP
+
+El servidor MCP (`integrations/mcp-server/server.py`) expone 11 herramientas JSON-RPC 2.0 sobre el corpus normativo y las calculadoras deterministas. A continuación se documentan los vectores de amenaza considerados y sus mitigaciones implementadas:
+
+| Vector de Amenaza | Riesgo | Mitigación Implementada |
+| :--- | :--- | :--- |
+| **Carga dinámica arbitraria / RCE** | Inyección de nombres de módulos o funciones vía `importlib` / `getattr` | Eliminación de `importlib.import_module` dinámico; reemplazo por registro estático `_ALLOWED_RULE_FUNCTIONS` y whitelist explícita `_ALLOWED_RULE_MODULES`. |
+| **Path Traversal y Symlink Escape** | Lectura de archivos sensibles (`../../etc/passwd`, `~/.ssh`, symlinks externos) | Validación estricta en `_resolve_safe_path()` usando `Path.resolve()`, rechazo de `..`, `~`, bytes nulos (`\x00`), verificación de symlinks y restricción a la whitelist de directorios base (`normativa/`, `index/`, `data/`, `monitoring/`, `rules/`). |
+| **Inyección / Parámetros Mal Tipados** | Desbordamiento de longitud, tipos `bool` como `int`, `NaN`/`Inf`, fechas inválidas o `norma_id` maliciosos | Sanitización estricta en todas las 11 herramientas (`_sanitize_str`, `_sanitize_int`, `_sanitize_float`, `validate_iso_date`, regex para `norma_id` y `articulo`) rechazando entradas inválidas con código JSON-RPC `-32602`. |
+| **Denegación de Servicio (DoS) por Sesión** | Agotamiento de CPU/memoria mediante ráfagas de llamadas | Rate limiting por ventana deslizante por sesión (`_check_rate_limit`) configurable en `OperationalSettings`, devolviendo código `-32029`. |
+| **Fuga de Información en Errores / Logs** | Exposición de rutas internas, stack traces o texto de consultas de usuario | Cierre fail-closed (`self.close()`) ante errores de estado no recuperables (`-32000`), respuestas de error controladas y logging JSON estructurado sin contenido de consultas. |
+

@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
-import importlib
+import inspect
 import json
+import math
 import re
 import sys
+import threading
 import time
+from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any, Callable
 
@@ -18,10 +21,13 @@ from agents.coordinador.coordinator import TaxCoordinatorAgent  # noqa: E402
 from agents.verificador.verifier import MANDATORY_DISCLAIMER, TaxVerifierAgent  # noqa: E402
 from config.settings import Settings, get_settings  # noqa: E402
 from utils.exceptions import (  # noqa: E402
+    AccesoRutaDenegadoError,
+    CorpusInconsistenteError,
     FechaInvalidaError,
     NormaNotFoundError,
     ParametroInvalidoError,
     PeriodoSinTasaError,
+    RateLimitExceededError,
     RegimenInvalidoError,
     TributariaChileError,
     validate_iso_date,
@@ -65,45 +71,61 @@ def _load_temporal_engine(repo_root: Path, settings: Settings | None = None) -> 
         return None
 
 
-def _load_calculadora_iva() -> Any | None:
-    """Importa lazily rules.iva.calculadora_iva."""
+def _build_allowed_rule_registry() -> dict[str, Callable[..., Any]]:
+    """Registro estático (whitelist) de funciones de cálculo permitidas."""
+    registry: dict[str, Callable[..., Any]] = {}
     try:
-        return importlib.import_module("rules.iva.calculadora_iva")
+        from rules.iva.calculadora_iva import calcular_iva_mensual
+
+        registry["calcular_iva_mensual"] = calcular_iva_mensual
     except ImportError:
-        return None
-
-
-def _load_calculadora_renta() -> Any | None:
-    """Importa lazily rules.renta.calculadora_renta."""
+        pass
     try:
-        return importlib.import_module("rules.renta.calculadora_renta")
+        from rules.renta.calculadora_renta import (
+            calcular_gasto_rechazado,
+            calcular_idpc,
+            calcular_ppm_obligatorio,
+            comparar_regimenes,
+        )
+
+        registry["calcular_idpc"] = calcular_idpc
+        registry["comparar_regimenes"] = comparar_regimenes
+        registry["calcular_ppm_obligatorio"] = calcular_ppm_obligatorio
+        registry["calcular_gasto_rechazado"] = calcular_gasto_rechazado
     except ImportError:
-        return None
+        pass
+    return registry
 
 
-def _invoke_rule(module: Any | None, fn_names: tuple[str, ...], kwargs: dict[str, Any]) -> Any | None:
-    """Invoca una función en el módulo de reglas adaptándose a su firma."""
-    if module is None:
-        return None
+_ALLOWED_RULE_MODULES = frozenset(
+    {
+        "rules.iva.calculadora_iva",
+        "rules.renta.calculadora_renta",
+        "rules.cumplimiento.calculadora_cumplimiento",
+    }
+)
+_ALLOWED_RULE_FUNCTIONS: dict[str, Callable[..., Any]] = _build_allowed_rule_registry()
+
+
+def _invoke_rule(
+    module_or_name: Any | None,
+    fn_names: tuple[str, ...],
+    kwargs: dict[str, Any],
+) -> Any | None:
+    """Invoca únicamente funciones registradas en la whitelist estática."""
+    if isinstance(module_or_name, str) and module_or_name not in _ALLOWED_RULE_MODULES:
+        raise ParametroInvalidoError(
+            f"Módulo de reglas no permitido: '{module_or_name}'.",
+            details={"module": module_or_name},
+        )
     for fn_name in fn_names:
-        fn = getattr(module, fn_name, None)
-        if not callable(fn):
+        fn = _ALLOWED_RULE_FUNCTIONS.get(fn_name)
+        if fn is None or not callable(fn):
             continue
-        try:
-            return fn(**kwargs)
-        except TypeError:
-            # Reintenta filtrando solo parámetros aceptados o posicionales comunes
-            try:
-                import inspect
-
-                sig = inspect.signature(fn)
-                accepted = {
-                    k: v for k, v in kwargs.items() if k in sig.parameters
-                }
-                if accepted:
-                    return fn(**accepted)
-            except (TypeError, ValueError):
-                pass
+        sig = inspect.signature(fn)
+        accepted = {k: v for k, v in kwargs.items() if k in sig.parameters}
+        if accepted:
+            return fn(**accepted)
     return None
 
 
@@ -113,6 +135,89 @@ def _tokenize(text: str) -> set[str]:
         for tok in re.findall(r"[a-z0-9áéíóúñ]+", text.lower())
         if len(tok) > 2
     }
+
+
+_NORMA_ID_RE = re.compile(r"^[a-z0-9][a-z0-9\-_]{0,127}$")
+_ARTICULO_RE = re.compile(r"^[a-zA-Z0-9\-_.°º\s]{1,64}$")
+_TRIBUTO_RE = re.compile(r"^[a-zA-Z0-9_\-\s]{1,64}$")
+
+
+def _sanitize_str(
+    value: Any,
+    field_name: str,
+    *,
+    required: bool = False,
+    max_len: int = 1000,
+    pattern: re.Pattern[str] | None = None,
+    default: str | None = None,
+) -> str | None:
+    if value is None:
+        if required:
+            raise ParametroInvalidoError(f"El parámetro '{field_name}' es obligatorio.")
+        return default
+    if not isinstance(value, str):
+        raise ParametroInvalidoError(
+            f"El parámetro '{field_name}' debe ser string, recibido {type(value).__name__}."
+        )
+    if "\x00" in value:
+        raise ParametroInvalidoError(f"El parámetro '{field_name}' contiene caracteres nulos.")
+    cleaned = value.strip()
+    if required and not cleaned:
+        raise ParametroInvalidoError(f"El parámetro '{field_name}' no puede estar vacío.")
+    if len(cleaned) > max_len:
+        raise ParametroInvalidoError(
+            f"El parámetro '{field_name}' excede la longitud máxima ({max_len})."
+        )
+    if cleaned and pattern is not None and not pattern.match(cleaned):
+        raise ParametroInvalidoError(
+            f"El parámetro '{field_name}' contiene caracteres o formato no permitido."
+        )
+    return cleaned if cleaned or required else default
+
+
+def _sanitize_int(
+    value: Any,
+    field_name: str,
+    *,
+    default: int | None = None,
+    min_val: int | None = None,
+    max_val: int | None = None,
+) -> int | None:
+    if value is None:
+        return default
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ParametroInvalidoError(
+            f"El parámetro '{field_name}' debe ser entero, recibido {type(value).__name__}."
+        )
+    if min_val is not None and value < min_val:
+        raise ParametroInvalidoError(f"El parámetro '{field_name}' debe ser >= {min_val}.")
+    if max_val is not None and value > max_val:
+        raise ParametroInvalidoError(f"El parámetro '{field_name}' debe ser <= {max_val}.")
+    return value
+
+
+def _sanitize_float(
+    value: Any,
+    field_name: str,
+    *,
+    default: float | None = None,
+    min_val: float | None = None,
+    max_val: float | None = None,
+) -> float | None:
+    if value is None:
+        return default
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ParametroInvalidoError(
+            f"El parámetro '{field_name}' debe ser numérico, recibido {type(value).__name__}."
+        )
+    num = float(value)
+    if not math.isfinite(num):
+        raise ParametroInvalidoError(f"El parámetro '{field_name}' debe ser finito.")
+    if min_val is not None and num < min_val:
+        raise ParametroInvalidoError(f"El parámetro '{field_name}' debe ser >= {min_val}.")
+    if max_val is not None and num > max_val:
+        raise ParametroInvalidoError(f"El parámetro '{field_name}' debe ser <= {max_val}.")
+    return num
 
 
 class TaxMCPServer:
@@ -143,6 +248,9 @@ class TaxMCPServer:
             "tributaria_chile.mcp",
             level=self.settings.operational.log_level,
         )
+        self._closed: bool = False
+        self._rate_lock = threading.Lock()
+        self._session_requests: dict[str, deque[float]] = defaultdict(deque)
         self._graph = graph
         self._retriever = retriever
         self._temporal_engine = temporal_engine
@@ -188,8 +296,64 @@ class TaxMCPServer:
             self._temporal_engine = _load_temporal_engine(self.repo_root, settings=self.settings)
         return self._temporal_engine
 
-    def _read_json(self, relative_path: str) -> Any:
-        target = self.repo_root / relative_path
+    def close(self, reason: str = "closed") -> None:
+        """Cierra el servidor ante errores de estado no recuperables."""
+        self._closed = True
+        self.logger.error("mcp_server_closed", extra={"status": "closed", "error_type": reason})
+
+    def _check_rate_limit(self, session_id: str = "default") -> None:
+        max_req = self.settings.operational.rate_limit_max_requests
+        window = self.settings.operational.rate_limit_window_seconds
+        now = time.monotonic()
+        with self._rate_lock:
+            q = self._session_requests[session_id]
+            while q and (now - q[0]) > window:
+                q.popleft()
+            if len(q) >= max_req:
+                raise RateLimitExceededError(
+                    "Límite de solicitudes por sesión excedido. Intente más tarde.",
+                    details={"session_id": session_id},
+                )
+            q.append(now)
+
+    def _resolve_safe_path(self, raw_path: str | Path) -> Path:
+        """Valida rutas contra la whitelist de directorios base sin traversal ni symlinks externos."""
+        raw_str = str(raw_path).strip()
+        if not raw_str or "\x00" in raw_str:
+            raise AccesoRutaDenegadoError("Ruta inválida o vacía.")
+        if raw_str.startswith("~"):
+            raise AccesoRutaDenegadoError("No se permiten rutas de directorio personal (~).")
+
+        candidate = Path(raw_str)
+        if candidate.is_absolute():
+            # Solo acepta rutas absolutas si resuelven dentro de repo_root + whitelist
+            resolved = candidate.resolve()
+        else:
+            if ".." in candidate.parts:
+                raise AccesoRutaDenegadoError("Path traversal ('..') rechazado.")
+            joined = self.repo_root / candidate
+            # Verificar cada componente existente por si hay symlinks que apunten fuera
+            cur = self.repo_root
+            for part in candidate.parts:
+                cur = cur / part
+                if cur.is_symlink():
+                    link_target = cur.resolve()
+                    if not link_target.is_relative_to(self.repo_root):
+                        raise AccesoRutaDenegadoError("Symlink fuera de la raíz del proyecto rechazado.")
+            resolved = joined.resolve()
+
+        if not resolved.is_relative_to(self.repo_root):
+            raise AccesoRutaDenegadoError("Ruta resuelta fuera de la raíz del proyecto.")
+
+        allowed_bases = tuple(b.resolve() for b in self.settings.paths.allowed_mcp_base_dirs())
+        if not any(resolved == base or resolved.is_relative_to(base) for base in allowed_bases):
+            raise AccesoRutaDenegadoError(
+                "Ruta fuera de los directorios permitidos (normativa/, index/, data/, monitoring/, rules/)."
+            )
+        return resolved
+
+    def _read_json(self, relative_path: str | Path) -> Any:
+        target = self._resolve_safe_path(relative_path)
         if not target.exists():
             return {}
         with target.open("r", encoding="utf-8") as fh:
@@ -359,9 +523,11 @@ class TaxMCPServer:
     # ------------------------------------------------------------------
 
     def _tool_buscar_normativa(self, args: dict[str, Any]) -> dict[str, Any]:
-        query = str(args.get("query", "")).strip()
-        tributo = args.get("tributo")
-        top_k = int(args.get("top_k", 5))
+        query = _sanitize_str(args.get("query"), "query", required=True, max_len=1000) or ""
+        tributo = _sanitize_str(
+            args.get("tributo"), "tributo", max_len=64, pattern=_TRIBUTO_RE
+        )
+        top_k = _sanitize_int(args.get("top_k"), "top_k", default=5, min_val=1, max_val=50) or 5
 
         results = self.coordinator._retrieve_context(query, top_k=top_k * 2)
         if tributo:
@@ -382,8 +548,13 @@ class TaxMCPServer:
         }
 
     def _tool_obtener_articulo(self, args: dict[str, Any]) -> dict[str, Any]:
-        norma_id = str(args.get("norma_id") or args.get("norma") or "").strip()
-        articulo = str(args.get("articulo", "")).strip()
+        norma_raw = args.get("norma_id") if args.get("norma_id") is not None else args.get("norma")
+        norma_id = _sanitize_str(
+            norma_raw, "norma_id", required=True, max_len=128, pattern=_NORMA_ID_RE
+        ) or ""
+        articulo = _sanitize_str(
+            args.get("articulo"), "articulo", required=True, max_len=64, pattern=_ARTICULO_RE
+        ) or ""
 
         key, entry = self.verifier._buscar_en_cross_refs(norma_id, articulo)
         if entry is None:
@@ -398,7 +569,7 @@ class TaxMCPServer:
         raw_path = str(entry.get("path", "")).split("#")[0]
         texto_extracto = ""
         if raw_path:
-            md_file = self.repo_root / raw_path
+            md_file = self._resolve_safe_path(raw_path)
             if md_file.exists():
                 content = md_file.read_text(encoding="utf-8")
                 anchor = str(entry.get("path", "")).split("#")[-1]
@@ -435,9 +606,17 @@ class TaxMCPServer:
         }
 
     def _tool_consultar_vigencia(self, args: dict[str, Any]) -> dict[str, Any]:
-        norma_id = str(args.get("norma_id") or args.get("norma") or "").strip()
-        articulo = args.get("articulo")
-        fecha = str(args.get("fecha") or args.get("fecha_aplicacion") or self.settings.today_iso()).strip()
+        norma_raw = args.get("norma_id") if args.get("norma_id") is not None else args.get("norma")
+        norma_id = _sanitize_str(
+            norma_raw, "norma_id", required=True, max_len=128, pattern=_NORMA_ID_RE
+        ) or ""
+        articulo = _sanitize_str(
+            args.get("articulo"), "articulo", max_len=64, pattern=_ARTICULO_RE
+        )
+        fecha_raw = args.get("fecha") if args.get("fecha") is not None else args.get("fecha_aplicacion")
+        fecha = _sanitize_str(
+            fecha_raw, "fecha", max_len=32, default=self.settings.today_iso()
+        ) or self.settings.today_iso()
         validate_iso_date(fecha, "fecha")
 
         if articulo:
@@ -468,8 +647,8 @@ class TaxMCPServer:
         }
 
     def _tool_buscar_oficios_sii(self, args: dict[str, Any]) -> dict[str, Any]:
-        query = str(args.get("query", "")).strip()
-        anio = args.get("anio")
+        query = _sanitize_str(args.get("query"), "query", required=True, max_len=1000) or ""
+        anio = _sanitize_int(args.get("anio"), "anio", min_val=1900, max_val=2100)
         q_tokens = _tokenize(query)
 
         meta = self._read_json("index/metadata-completo.json")
@@ -515,8 +694,10 @@ class TaxMCPServer:
         }
 
     def _tool_buscar_jurisprudencia(self, args: dict[str, Any]) -> dict[str, Any]:
-        query = str(args.get("query", "")).strip()
-        materia = args.get("materia")
+        query = _sanitize_str(args.get("query"), "query", required=True, max_len=1000) or ""
+        materia = _sanitize_str(
+            args.get("materia"), "materia", max_len=64, pattern=_TRIBUTO_RE
+        )
         q_tokens = _tokenize(query)
 
         cross_refs = self._read_json("index/cross-references.json")
@@ -559,63 +740,59 @@ class TaxMCPServer:
         }
 
     def _tool_calcular_impuesto(self, args: dict[str, Any]) -> dict[str, Any]:
-        tipo = str(args.get("tipo_impuesto", "")).strip().lower()
-        monto = float(args.get("monto_clp", 0.0))
-        anio = int(args.get("anio_comercial", self.settings.default_anio_comercial))
-        utm = float(args.get("utm_clp", 67294.0))
-
-        if monto < 0:
-            return {
-                "error": "El monto_clp no puede ser negativo.",
-                "disclaimer": MANDATORY_DISCLAIMER,
-            }
+        tipo = (_sanitize_str(args.get("tipo_impuesto"), "tipo_impuesto", required=True, max_len=64) or "").lower()
+        monto = _sanitize_float(args.get("monto_clp"), "monto_clp", default=0.0, min_val=0.0) or 0.0
+        anio = _sanitize_int(
+            args.get("anio_comercial"),
+            "anio_comercial",
+            default=self.settings.default_anio_comercial,
+            min_val=1900,
+            max_val=2100,
+        ) or self.settings.default_anio_comercial
+        utm = _sanitize_float(
+            args.get("utm_clp"),
+            "utm_clp",
+            default=self.settings.operational.default_valor_utm,
+            min_val=1.0,
+        ) or self.settings.operational.default_valor_utm
 
         impuesto: int | None = None
         tasa: float | None = None
         base_legal: dict[str, str] | None = None
 
         if tipo == "iva":
-            calc_iva = _load_calculadora_iva()
             delegated = _invoke_rule(
-                calc_iva,
-                ("calcular_iva", "calcular_debito_fiscal", "calcular"),
-                {"monto_neto": monto, "monto_clp": monto, "monto": monto, "anio_comercial": anio},
+                "rules.iva.calculadora_iva",
+                ("calcular_iva_mensual",),
+                {"debito_fiscal": round(monto * 0.19), "credito_fiscal": 0.0, "valor_utm": utm},
             )
             if isinstance(delegated, dict):
-                raw_imp = delegated.get("iva") or delegated.get("impuesto_determinado_clp") or delegated.get("debito_fiscal")
+                res = delegated.get("resultado", {})
+                raw_imp = res.get("iva_a_pagar_clp") if isinstance(res, dict) else None
                 if raw_imp is not None:
                     impuesto = round(float(raw_imp))
-                tasa = float(delegated.get("tasa", delegated.get("tasa_nominal", 0.19)))
-            elif isinstance(delegated, (int, float)):
-                impuesto = round(float(delegated))
                 tasa = 0.19
             if impuesto is None:
                 tasa = 0.19
                 impuesto = round(monto * tasa)
             base_legal = {"norma_id": "dl-825-ley-impuesto-ventas-servicios", "articulo": "14"}
         elif tipo in {"idpc_general", "idpc_propyme", "impuesto_adicional", "ppm", "igc", "segunda_categoria"}:
-            calc_renta = _load_calculadora_renta()
             fn_map = {
-                "idpc_general": ("calcular_idpc_general", "calcular_idpc", "calcular_primera_categoria"),
-                "idpc_propyme": ("calcular_idpc_propyme", "calcular_idpc", "calcular_propyme"),
-                "impuesto_adicional": ("calcular_impuesto_adicional", "calcular_adicional"),
-                "ppm": ("calcular_ppm",),
-                "igc": ("calcular_igc", "calcular_global_complementario"),
-                "segunda_categoria": ("calcular_segunda_categoria", "calcular_impuesto_unico"),
+                "idpc_general": ("calcular_idpc",),
+                "idpc_propyme": ("calcular_idpc",),
+                "impuesto_adicional": (),
+                "ppm": ("calcular_ppm_obligatorio",),
+                "igc": (),
+                "segunda_categoria": (),
             }
             delegated = _invoke_rule(
-                calc_renta,
+                "rules.renta.calculadora_renta",
                 fn_map[tipo],
                 {
-                    "base_imponible": monto,
-                    "monto_clp": monto,
-                    "renta_liquida": monto,
-                    "utilidad_clp": monto,
+                    "renta_liquida_imponible": monto,
+                    "ingresos_brutos": monto,
                     "regimen": "14D3" if tipo == "idpc_propyme" else "14A",
                     "anio_comercial": anio,
-                    "anio": anio,
-                    "utm_clp": utm,
-                    "utm": utm,
                 },
             )
             if isinstance(delegated, dict):
@@ -699,24 +876,26 @@ class TaxMCPServer:
         }
 
     def _tool_comparar_regimenes(self, args: dict[str, Any]) -> dict[str, Any]:
-        utilidad = max(0.0, float(args.get("utilidad_clp", 0.0)))
-        ingresos_uf = float(args.get("ingresos_anuales_uf", 25000.0))
-        retiros = max(0.0, float(args.get("retiros_clp", 0.0)))
-        anio = int(args.get("anio_comercial", self.settings.default_anio_comercial))
+        utilidad = _sanitize_float(args.get("utilidad_clp"), "utilidad_clp", default=0.0, min_val=0.0) or 0.0
+        ingresos_uf = _sanitize_float(
+            args.get("ingresos_anuales_uf"), "ingresos_anuales_uf", default=25000.0, min_val=0.0
+        ) or 25000.0
+        retiros = _sanitize_float(args.get("retiros_clp"), "retiros_clp", default=0.0, min_val=0.0) or 0.0
+        anio = _sanitize_int(
+            args.get("anio_comercial"),
+            "anio_comercial",
+            default=self.settings.default_anio_comercial,
+            min_val=1900,
+            max_val=2100,
+        ) or self.settings.default_anio_comercial
 
-        calc_renta = _load_calculadora_renta()
         delegated = _invoke_rule(
-            calc_renta,
-            ("comparar_regimenes", "comparar_regimenes_tributarios"),
+            "rules.renta.calculadora_renta",
+            ("comparar_regimenes",),
             {
-                "utilidad_clp": utilidad,
-                "utilidad": utilidad,
                 "ingresos_anuales_uf": ingresos_uf,
-                "ingresos_uf": ingresos_uf,
-                "retiros_clp": retiros,
-                "retiros": retiros,
+                "utilidad_tributaria": utilidad,
                 "anio_comercial": anio,
-                "anio": anio,
             },
         )
         if isinstance(delegated, dict) and "comparacion" in delegated:
@@ -774,8 +953,13 @@ class TaxMCPServer:
         }
 
     def _tool_analizar_cumplimiento(self, args: dict[str, Any]) -> dict[str, Any]:
-        escenario = str(args.get("escenario", "")).strip()
-        fecha = str(args.get("fecha_aplicacion") or self.settings.today_iso()).strip()
+        escenario = _sanitize_str(args.get("escenario"), "escenario", required=True, max_len=4000) or ""
+        fecha = _sanitize_str(
+            args.get("fecha_aplicacion"),
+            "fecha_aplicacion",
+            max_len=32,
+            default=self.settings.today_iso(),
+        ) or self.settings.today_iso()
         validate_iso_date(fecha, "fecha_aplicacion")
 
         respuesta = self.coordinator.responder_consulta(
@@ -799,11 +983,15 @@ class TaxMCPServer:
         return respuesta
 
     def _tool_verificar_cita(self, args: dict[str, Any]) -> dict[str, Any]:
-        norma_id = str(args.get("norma_id", "")).strip()
-        articulo = str(args.get("articulo", "")).strip()
-        fecha = args.get("fecha_aplicacion")
-        if fecha is not None and str(fecha).strip():
-            validate_iso_date(str(fecha).strip(), "fecha_aplicacion")
+        norma_id = _sanitize_str(
+            args.get("norma_id"), "norma_id", required=True, max_len=128, pattern=_NORMA_ID_RE
+        ) or ""
+        articulo = _sanitize_str(
+            args.get("articulo"), "articulo", required=True, max_len=64, pattern=_ARTICULO_RE
+        ) or ""
+        fecha = _sanitize_str(args.get("fecha_aplicacion"), "fecha_aplicacion", max_len=32)
+        if fecha is not None:
+            validate_iso_date(fecha, "fecha_aplicacion")
         res = self.verifier.verificar_cita(
             norma_id=norma_id,
             articulo=articulo,
@@ -813,8 +1001,14 @@ class TaxMCPServer:
         return res
 
     def _tool_obtener_calendario(self, args: dict[str, Any]) -> dict[str, Any]:
-        anio = int(args.get("anio", self.settings.current_year))
-        mes = args.get("mes")
+        anio = _sanitize_int(
+            args.get("anio"),
+            "anio",
+            default=self.settings.current_year,
+            min_val=1900,
+            max_val=2100,
+        ) or self.settings.current_year
+        mes = _sanitize_int(args.get("mes"), "mes", min_val=1, max_val=12)
 
         obligaciones = [
             {
@@ -848,11 +1042,12 @@ class TaxMCPServer:
                 ob for ob in obligaciones if ob["mes"] == "todos" or ob["mes"] == m_int
             ]
 
-        vigencias_file = (
+        vigencias_candidate = (
             self.settings.paths.proximas_vigencias_file
             if anio >= self.settings.current_year
             else self.settings.paths.monitoring_dir / f"vigencias-{anio}.md"
         )
+        vigencias_file = self._resolve_safe_path(vigencias_candidate)
         vigencias_extracto = (
             vigencias_file.read_text(encoding="utf-8")[:1500]
             if vigencias_file.exists()
@@ -868,9 +1063,9 @@ class TaxMCPServer:
         }
 
     def _tool_detectar_cambios(self, args: dict[str, Any]) -> dict[str, Any]:
-        desde = args.get("desde")
-        if desde is not None and str(desde).strip():
-            validate_iso_date(str(desde).strip(), "desde")
+        desde = _sanitize_str(args.get("desde"), "desde", max_len=32)
+        if desde is not None:
+            validate_iso_date(desde, "desde")
         hashes = self._read_json("index/hashes.json")
         meta = self._read_json("index/metadata-completo.json")
         docs = meta.get("documentos", []) if isinstance(meta, dict) else []
@@ -892,7 +1087,7 @@ class TaxMCPServer:
                 }
             )
 
-        proximas_path = self.settings.paths.proximas_vigencias_file
+        proximas_path = self._resolve_safe_path(self.settings.paths.proximas_vigencias_file)
         proximas = proximas_path.read_text(encoding="utf-8") if proximas_path.exists() else ""
 
         return {
@@ -908,9 +1103,25 @@ class TaxMCPServer:
     # Interfaz MCP & JSON-RPC 2.0
     # ------------------------------------------------------------------
 
-    def call_tool(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
+    def call_tool(
+        self,
+        name: str,
+        arguments: dict[str, Any] | None = None,
+        session_id: str = "default",
+    ) -> dict[str, Any]:
         """Ejecuta una herramienta MCP registrada y retorna el formato estándar MCP."""
         t0 = time.perf_counter()
+        if self._closed:
+            err_payload = {
+                "error": "Servidor MCP cerrado por estado no recuperable.",
+                "error_code": -32000,
+            }
+            return {
+                "content": [{"type": "text", "text": json.dumps(err_payload, ensure_ascii=False)}],
+                "structuredContent": err_payload,
+                "isError": True,
+            }
+
         handler = self._handlers.get(name)
         if handler is None:
             err_payload = {"error": f"Herramienta desconocida: '{name}'.", "error_code": -32601}
@@ -924,7 +1135,19 @@ class TaxMCPServer:
                 "isError": True,
             }
 
+        if arguments is not None and not isinstance(arguments, dict):
+            err_payload = {
+                "error": "Los argumentos deben ser un diccionario.",
+                "error_code": -32602,
+            }
+            return {
+                "content": [{"type": "text", "text": json.dumps(err_payload, ensure_ascii=False)}],
+                "structuredContent": err_payload,
+                "isError": True,
+            }
+
         try:
+            self._check_rate_limit(session_id)
             result = handler(arguments or {})
             is_error = bool(result.get("error"))
             duration_ms = round((time.perf_counter() - t0) * 1000, 3)
@@ -940,6 +1163,18 @@ class TaxMCPServer:
                 "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
                 "structuredContent": result,
                 "isError": is_error,
+            }
+        except CorpusInconsistenteError as exc:
+            self.close("corpus_inconsistente")
+            err_payload = {
+                "error": "Error de estado del corpus no recuperable. Servidor cerrado.",
+                "error_code": -32000,
+                "error_type": type(exc).__name__,
+            }
+            return {
+                "content": [{"type": "text", "text": json.dumps(err_payload, ensure_ascii=False)}],
+                "structuredContent": err_payload,
+                "isError": True,
             }
         except TributariaChileError as exc:
             duration_ms = round((time.perf_counter() - t0) * 1000, 3)
@@ -982,14 +1217,36 @@ class TaxMCPServer:
                 "isError": True,
             }
 
-    def handle_jsonrpc(self, request: dict[str, Any]) -> dict[str, Any]:
+    def handle_jsonrpc(
+        self,
+        request: dict[str, Any],
+        session_id: str = "default",
+    ) -> dict[str, Any]:
         """Procesa un mensaje JSON-RPC 2.0 (initialize, tools/list, tools/call)."""
         req_id = request.get("id") if isinstance(request, dict) else None
+        if self._closed:
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {
+                    "code": -32000,
+                    "message": "Server closed due to unrecoverable state error",
+                },
+            }
         if not isinstance(request, dict) or request.get("jsonrpc") != "2.0":
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
                 "error": {"code": -32600, "message": "Invalid Request"},
+            }
+
+        try:
+            self._check_rate_limit(session_id)
+        except RateLimitExceededError as exc:
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": exc.to_jsonrpc_error(),
             }
 
         method = request.get("method")
@@ -1065,6 +1322,16 @@ class TaxMCPServer:
                         "isError": is_error,
                     },
                 }
+            except CorpusInconsistenteError:
+                self.close("corpus_inconsistente")
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {
+                        "code": -32000,
+                        "message": "Server closed due to unrecoverable state error",
+                    },
+                }
             except TributariaChileError as exc:
                 self.logger.warning(
                     "jsonrpc_domain_error",
@@ -1081,6 +1348,16 @@ class TaxMCPServer:
                     "jsonrpc": "2.0",
                     "id": req_id,
                     "error": exc.to_jsonrpc_error(),
+                }
+            except Exception as exc:
+                self.close(type(exc).__name__)
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {
+                        "code": -32000,
+                        "message": "Server closed due to unrecoverable internal error",
+                    },
                 }
 
         return {
