@@ -1,0 +1,177 @@
+{
+  "iterations_temporal": 80,
+  "iterations_mcp": 30,
+  "temporal_engine": {
+    "consultar_vigencia": {
+      "baseline": {
+        "p50_ms": 0.3501,
+        "p95_ms": 0.4297,
+        "mean_ms": 0.3586
+      },
+      "optimized": {
+        "p50_ms": 0.0027,
+        "p95_ms": 0.0029,
+        "mean_ms": 0.003
+      },
+      "speedup_p50_x": 129.67
+    },
+    "obtener_tasa_idpc": {
+      "baseline": {
+        "p50_ms": 0.3304,
+        "p95_ms": 0.3846,
+        "mean_ms": 0.3434
+      },
+      "optimized": {
+        "p50_ms": 0.002,
+        "p95_ms": 0.0022,
+        "mean_ms": 0.0021
+      },
+      "speedup_p50_x": 165.2
+    }
+  },
+  "mcp_tools": {
+    "buscar_normativa": {
+      "baseline": {
+        "p50_ms": 0.2993,
+        "p95_ms": 0.3784,
+        "mean_ms": 1.0256
+      },
+      "optimized": {
+        "p50_ms": 0.3215,
+        "p95_ms": 0.4369,
+        "mean_ms": 0.3443
+      },
+      "speedup_p50_x": 0.93
+    },
+    "obtener_articulo": {
+      "baseline": {
+        "p50_ms": 2.6004,
+        "p95_ms": 3.541,
+        "mean_ms": 2.7222
+      },
+      "optimized": {
+        "p50_ms": 2.6062,
+        "p95_ms": 3.5545,
+        "mean_ms": 2.8071
+      },
+      "speedup_p50_x": 1.0
+    },
+    "consultar_vigencia": {
+      "baseline": {
+        "p50_ms": 0.3739,
+        "p95_ms": 0.4264,
+        "mean_ms": 0.3898
+      },
+      "optimized": {
+        "p50_ms": 0.0195,
+        "p95_ms": 0.0299,
+        "mean_ms": 0.0221
+      },
+      "speedup_p50_x": 19.17
+    },
+    "buscar_oficios_sii": {
+      "baseline": {
+        "p50_ms": 2.905,
+        "p95_ms": 3.7766,
+        "mean_ms": 2.9283
+      },
+      "optimized": {
+        "p50_ms": 2.8903,
+        "p95_ms": 3.4804,
+        "mean_ms": 2.9525
+      },
+      "speedup_p50_x": 1.01
+    },
+    "buscar_jurisprudencia": {
+      "baseline": {
+        "p50_ms": 3.6463,
+        "p95_ms": 4.3641,
+        "mean_ms": 3.6706
+      },
+      "optimized": {
+        "p50_ms": 3.2799,
+        "p95_ms": 3.7888,
+        "mean_ms": 3.3089
+      },
+      "speedup_p50_x": 1.11
+    },
+    "calcular_impuesto": {
+      "baseline": {
+        "p50_ms": 0.4382,
+        "p95_ms": 0.4979,
+        "mean_ms": 0.4425
+      },
+      "optimized": {
+        "p50_ms": 0.0245,
+        "p95_ms": 0.05,
+        "mean_ms": 0.0273
+      },
+      "speedup_p50_x": 17.89
+    },
+    "comparar_regimenes": {
+      "baseline": {
+        "p50_ms": 0.4312,
+        "p95_ms": 0.6544,
+        "mean_ms": 0.4515
+      },
+      "optimized": {
+        "p50_ms": 0.0345,
+        "p95_ms": 0.0489,
+        "mean_ms": 0.0364
+      },
+      "speedup_p50_x": 12.5
+    },
+    "analizar_cumplimiento": {
+      "baseline": {
+        "p50_ms": 2.8267,
+        "p95_ms": 3.8581,
+        "mean_ms": 2.8651
+      },
+      "optimized": {
+        "p50_ms": 0.576,
+        "p95_ms": 1.2614,
+        "mean_ms": 0.6806
+      },
+      "speedup_p50_x": 4.91
+    },
+    "verificar_cita": {
+      "baseline": {
+        "p50_ms": 0.3913,
+        "p95_ms": 0.8006,
+        "mean_ms": 0.4371
+      },
+      "optimized": {
+        "p50_ms": 0.0247,
+        "p95_ms": 0.0303,
+        "mean_ms": 0.0258
+      },
+      "speedup_p50_x": 15.84
+    },
+    "obtener_calendario": {
+      "baseline": {
+        "p50_ms": 2.1225,
+        "p95_ms": 3.6851,
+        "mean_ms": 2.2683
+      },
+      "optimized": {
+        "p50_ms": 2.0787,
+        "p95_ms": 3.0112,
+        "mean_ms": 2.2253
+      },
+      "speedup_p50_x": 1.02
+    },
+    "detectar_cambios": {
+      "baseline": {
+        "p50_ms": 6.5512,
+        "p95_ms": 7.8828,
+        "mean_ms": 6.7407
+      },
+      "optimized": {
+        "p50_ms": 6.4295,
+        "p95_ms": 8.4801,
+        "mean_ms": 6.6846
+      },
+      "speedup_p50_x": 1.02
+    }
+  }
+}

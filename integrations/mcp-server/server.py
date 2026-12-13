@@ -35,17 +35,31 @@ from utils.exceptions import (  # noqa: E402
 from utils.logging_config import get_json_logger  # noqa: E402
 
 
-def _load_tax_graph(repo_root: Path) -> Any | None:
-    """Importa lazily TaxKnowledgeGraph desde knowledge.grafo.tax_graph."""
-    try:
-        from knowledge.grafo.tax_graph import TaxKnowledgeGraph
+_GRAPH_SINGLETON_LOCK = threading.Lock()
+_GRAPH_SINGLETONS: dict[Path, Any] = {}
 
+
+def _load_tax_graph(repo_root: Path) -> Any | None:
+    """Importa lazily y mantiene singleton thread-safe de TaxKnowledgeGraph por repo_root."""
+    resolved = repo_root.resolve()
+    cached = _GRAPH_SINGLETONS.get(resolved)
+    if cached is not None:
+        return cached
+    with _GRAPH_SINGLETON_LOCK:
+        cached = _GRAPH_SINGLETONS.get(resolved)
+        if cached is not None:
+            return cached
         try:
-            return TaxKnowledgeGraph(repo_root=repo_root)
-        except TypeError:
-            return TaxKnowledgeGraph()
-    except ImportError:
-        return None
+            from knowledge.grafo.tax_graph import TaxKnowledgeGraph
+
+            try:
+                instance = TaxKnowledgeGraph(repo_root=resolved)
+            except TypeError:
+                instance = TaxKnowledgeGraph()
+            _GRAPH_SINGLETONS[resolved] = instance
+            return instance
+        except ImportError:
+            return None
 
 
 def _load_hybrid_retriever(repo_root: Path) -> Any | None:
@@ -250,6 +264,10 @@ class TaxMCPServer:
         )
         self._closed: bool = False
         self._rate_lock = threading.Lock()
+        self._resource_lock = threading.Lock()
+        self._json_cache_lock = threading.RLock()
+        self._json_cache: dict[Path, tuple[tuple[int, int, int, int], float, Any]] = {}
+        self._use_cache: bool = True
         self._session_requests: dict[str, deque[float]] = defaultdict(deque)
         self._graph = graph
         self._retriever = retriever
@@ -281,19 +299,25 @@ class TaxMCPServer:
     @property
     def graph(self) -> Any | None:
         if self._graph is None:
-            self._graph = _load_tax_graph(self.repo_root)
+            with self._resource_lock:
+                if self._graph is None:
+                    self._graph = _load_tax_graph(self.repo_root)
         return self._graph
 
     @property
     def retriever(self) -> Any | None:
         if self._retriever is None:
-            self._retriever = _load_hybrid_retriever(self.repo_root)
+            with self._resource_lock:
+                if self._retriever is None:
+                    self._retriever = _load_hybrid_retriever(self.repo_root)
         return self._retriever
 
     @property
     def temporal_engine(self) -> Any | None:
         if self._temporal_engine is None:
-            self._temporal_engine = _load_temporal_engine(self.repo_root, settings=self.settings)
+            with self._resource_lock:
+                if self._temporal_engine is None:
+                    self._temporal_engine = _load_temporal_engine(self.repo_root, settings=self.settings)
         return self._temporal_engine
 
     def close(self, reason: str = "closed") -> None:
@@ -356,8 +380,29 @@ class TaxMCPServer:
         target = self._resolve_safe_path(relative_path)
         if not target.exists():
             return {}
-        with target.open("r", encoding="utf-8") as fh:
-            return json.load(fh)
+        if not self._use_cache:
+            with target.open("r", encoding="utf-8") as fh:
+                return json.load(fh)
+
+        st_t = target.stat()
+        hashes_path = self.settings.paths.hashes_file
+        st_h = hashes_path.stat() if hashes_path.exists() else None
+        sig = (
+            st_t.st_mtime_ns,
+            st_t.st_size,
+            st_h.st_mtime_ns if st_h else 0,
+            st_h.st_size if st_h else 0,
+        )
+        now = time.monotonic()
+        ttl = self.settings.operational.cache_ttl_seconds
+        with self._json_cache_lock:
+            cached = self._json_cache.get(target)
+            if cached is not None and cached[0] == sig and (ttl == 0 or (now - cached[1]) <= ttl):
+                return cached[2]
+            with target.open("r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            self._json_cache[target] = (sig, now, data)
+            return data
 
     def _resolve_propyme_rate(self, anio: int) -> tuple[float, dict[str, str]]:
         """Obtiene tasa Pro Pyme y cita legal desde TemporalEngine sin hardcodear años."""
