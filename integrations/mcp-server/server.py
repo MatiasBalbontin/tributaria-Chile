@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 import re
 import sys
@@ -59,6 +60,48 @@ def _load_temporal_engine(repo_root: Path) -> Any | None:
                     return cls()
         except ImportError:
             continue
+    return None
+
+
+def _load_calculadora_iva() -> Any | None:
+    """Importa lazily rules.iva.calculadora_iva."""
+    try:
+        return importlib.import_module("rules.iva.calculadora_iva")
+    except ImportError:
+        return None
+
+
+def _load_calculadora_renta() -> Any | None:
+    """Importa lazily rules.renta.calculadora_renta."""
+    try:
+        return importlib.import_module("rules.renta.calculadora_renta")
+    except ImportError:
+        return None
+
+
+def _invoke_rule(module: Any | None, fn_names: tuple[str, ...], kwargs: dict[str, Any]) -> Any | None:
+    """Invoca una función en el módulo de reglas adaptándose a su firma."""
+    if module is None:
+        return None
+    for fn_name in fn_names:
+        fn = getattr(module, fn_name, None)
+        if not callable(fn):
+            continue
+        try:
+            return fn(**kwargs)
+        except TypeError:
+            # Reintenta filtrando solo parámetros aceptados o posicionales comunes
+            try:
+                import inspect
+
+                sig = inspect.signature(fn)
+                accepted = {
+                    k: v for k, v in kwargs.items() if k in sig.parameters
+                }
+                if accepted:
+                    return fn(**accepted)
+            except (TypeError, ValueError):
+                pass
     return None
 
 
@@ -498,49 +541,109 @@ class TaxMCPServer:
                 "disclaimer": MANDATORY_DISCLAIMER,
             }
 
+        impuesto: int | None = None
+        tasa: float | None = None
+        base_legal: dict[str, str] | None = None
+
         if tipo == "iva":
-            tasa = 0.19
-            impuesto = round(monto * tasa)
+            calc_iva = _load_calculadora_iva()
+            delegated = _invoke_rule(
+                calc_iva,
+                ("calcular_iva", "calcular_debito_fiscal", "calcular"),
+                {"monto_neto": monto, "monto_clp": monto, "monto": monto, "anio_comercial": anio},
+            )
+            if isinstance(delegated, dict):
+                raw_imp = delegated.get("iva") or delegated.get("impuesto_determinado_clp") or delegated.get("debito_fiscal")
+                if raw_imp is not None:
+                    impuesto = round(float(raw_imp))
+                tasa = float(delegated.get("tasa", delegated.get("tasa_nominal", 0.19)))
+            elif isinstance(delegated, (int, float)):
+                impuesto = round(float(delegated))
+                tasa = 0.19
+            if impuesto is None:
+                tasa = 0.19
+                impuesto = round(monto * tasa)
             base_legal = {"norma_id": "dl-825-ley-impuesto-ventas-servicios", "articulo": "14"}
-        elif tipo == "idpc_general":
-            tasa = 0.27
-            impuesto = round(monto * tasa)
-            base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "20"}
-        elif tipo == "idpc_propyme":
-            tasa = 0.125 if anio in (2025, 2026, 2027) else 0.25
-            impuesto = round(monto * tasa)
-            base_legal = {"norma_id": "circular-53-2025-pro-pyme", "articulo": "1"}
-        elif tipo == "impuesto_adicional":
-            tasa = 0.35
-            impuesto = round(monto * tasa)
-            base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "14"}
-        elif tipo == "ppm":
-            tasa = 0.01
-            impuesto = round(monto * tasa)
-            base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "84"}
-        elif tipo in {"igc", "segunda_categoria"}:
-            unidad = utm * 12 if tipo == "igc" else utm
-            tramos = [
-                (13.5, 0.0, 0.0),
-                (30.0, 0.04, 0.54),
-                (50.0, 0.08, 1.74),
-                (70.0, 0.135, 4.49),
-                (90.0, 0.23, 11.14),
-                (120.0, 0.304, 17.80),
-                (310.0, 0.35, 23.32),
-                (float("inf"), 0.40, 38.82),
-            ]
-            monto_unidades = monto / unidad if unidad > 0 else 0.0
-            tasa = 0.0
-            rebaja_u = 0.0
-            for limite, rate, rebaja in tramos:
-                if monto_unidades <= limite:
-                    tasa = rate
-                    rebaja_u = rebaja
-                    break
-            impuesto = max(0, round((monto_unidades * tasa - rebaja_u) * unidad))
-            art = "42" if tipo == "segunda_categoria" else "14"
-            base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": art}
+        elif tipo in {"idpc_general", "idpc_propyme", "impuesto_adicional", "ppm", "igc", "segunda_categoria"}:
+            calc_renta = _load_calculadora_renta()
+            fn_map = {
+                "idpc_general": ("calcular_idpc_general", "calcular_idpc", "calcular_primera_categoria"),
+                "idpc_propyme": ("calcular_idpc_propyme", "calcular_idpc", "calcular_propyme"),
+                "impuesto_adicional": ("calcular_impuesto_adicional", "calcular_adicional"),
+                "ppm": ("calcular_ppm",),
+                "igc": ("calcular_igc", "calcular_global_complementario"),
+                "segunda_categoria": ("calcular_segunda_categoria", "calcular_impuesto_unico"),
+            }
+            delegated = _invoke_rule(
+                calc_renta,
+                fn_map[tipo],
+                {
+                    "base_imponible": monto,
+                    "monto_clp": monto,
+                    "renta_liquida": monto,
+                    "utilidad_clp": monto,
+                    "regimen": "14D3" if tipo == "idpc_propyme" else "14A",
+                    "anio_comercial": anio,
+                    "anio": anio,
+                    "utm_clp": utm,
+                    "utm": utm,
+                },
+            )
+            if isinstance(delegated, dict):
+                raw_imp = (
+                    delegated.get("impuesto_determinado_clp")
+                    or delegated.get("impuesto")
+                    or delegated.get("idpc")
+                    or delegated.get("ppm")
+                )
+                if raw_imp is not None:
+                    impuesto = round(float(raw_imp))
+                if delegated.get("tasa_nominal") is not None or delegated.get("tasa") is not None:
+                    tasa = float(delegated.get("tasa_nominal") or delegated.get("tasa"))
+            elif isinstance(delegated, (int, float)):
+                impuesto = round(float(delegated))
+
+            if tipo == "idpc_general":
+                tasa = tasa if tasa is not None else 0.27
+                impuesto = impuesto if impuesto is not None else round(monto * tasa)
+                base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "20"}
+            elif tipo == "idpc_propyme":
+                default_tasa = 0.125 if anio in (2025, 2026, 2027) else 0.25
+                tasa = tasa if tasa is not None else default_tasa
+                impuesto = impuesto if impuesto is not None else round(monto * tasa)
+                base_legal = {"norma_id": "circular-53-2025-pro-pyme", "articulo": "1"}
+            elif tipo == "impuesto_adicional":
+                tasa = tasa if tasa is not None else 0.35
+                impuesto = impuesto if impuesto is not None else round(monto * tasa)
+                base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "14"}
+            elif tipo == "ppm":
+                tasa = tasa if tasa is not None else 0.01
+                impuesto = impuesto if impuesto is not None else round(monto * tasa)
+                base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "84"}
+            else:
+                if impuesto is None or tasa is None:
+                    unidad = utm * 12 if tipo == "igc" else utm
+                    tramos = [
+                        (13.5, 0.0, 0.0),
+                        (30.0, 0.04, 0.54),
+                        (50.0, 0.08, 1.74),
+                        (70.0, 0.135, 4.49),
+                        (90.0, 0.23, 11.14),
+                        (120.0, 0.304, 17.80),
+                        (310.0, 0.35, 23.32),
+                        (float("inf"), 0.40, 38.82),
+                    ]
+                    monto_unidades = monto / unidad if unidad > 0 else 0.0
+                    tasa = 0.0
+                    rebaja_u = 0.0
+                    for limite, rate, rebaja in tramos:
+                        if monto_unidades <= limite:
+                            tasa = rate
+                            rebaja_u = rebaja
+                            break
+                    impuesto = max(0, round((monto_unidades * tasa - rebaja_u) * unidad))
+                art = "42" if tipo == "segunda_categoria" else "14"
+                base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": art}
         else:
             return {
                 "error": f"Tipo de impuesto no soportado: '{tipo}'.",
@@ -572,6 +675,32 @@ class TaxMCPServer:
         ingresos_uf = float(args.get("ingresos_anuales_uf", 25000.0))
         retiros = max(0.0, float(args.get("retiros_clp", 0.0)))
         anio = int(args.get("anio_comercial", 2026))
+
+        calc_renta = _load_calculadora_renta()
+        delegated = _invoke_rule(
+            calc_renta,
+            ("comparar_regimenes", "comparar_regimenes_tributarios"),
+            {
+                "utilidad_clp": utilidad,
+                "utilidad": utilidad,
+                "ingresos_anuales_uf": ingresos_uf,
+                "ingresos_uf": ingresos_uf,
+                "retiros_clp": retiros,
+                "retiros": retiros,
+                "anio_comercial": anio,
+                "anio": anio,
+            },
+        )
+        if isinstance(delegated, dict) and "comparacion" in delegated:
+            delegated.setdefault(
+                "citas",
+                [
+                    {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "14"},
+                    {"norma_id": "circular-53-2025-pro-pyme", "articulo": "1"},
+                ],
+            )
+            delegated.setdefault("disclaimer", MANDATORY_DISCLAIMER)
+            return delegated
 
         elegible_propyme = ingresos_uf <= 75000.0
         tasa_propyme = 0.125 if anio in (2025, 2026, 2027) else 0.25
