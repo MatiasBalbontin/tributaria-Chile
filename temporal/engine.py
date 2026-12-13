@@ -5,7 +5,10 @@ from __future__ import annotations
 import json
 from datetime import date
 from pathlib import Path
-from typing import Any, Optional, Union
+from typing import TYPE_CHECKING, Any, Optional, Union
+
+if TYPE_CHECKING:
+    from config.settings import Settings
 
 _REGIMEN_ALIASES = {
     "14A": "14A",
@@ -26,18 +29,57 @@ _REGIMEN_ALIASES = {
 class TemporalEngine:
     """Resuelve vigencias históricas de normas y tasas IDPC por año comercial."""
 
-    def __init__(self, base_dir: Optional[Union[str, Path]] = None) -> None:
-        self.base_dir = (
-            Path(base_dir)
-            if base_dir is not None
-            else Path(__file__).resolve().parent.parent
-        )
-        self.vigencias_path = (
-            self.base_dir / "temporal" / "vigencias" / "registro-vigencias.json"
-        )
-        self.tasas_path = (
-            self.base_dir / "data" / "tasas" / "tasas-idpc-pro-pyme.json"
-        )
+    def __init__(
+        self,
+        base_dir: Optional[Union[str, Path]] = None,
+        vigencias_path: Optional[Union[str, Path]] = None,
+        tasas_path: Optional[Union[str, Path]] = None,
+        hashes_path: Optional[Union[str, Path]] = None,
+        settings: Optional["Settings"] = None,
+    ) -> None:
+        if settings is not None:
+            self.settings = settings
+            self.base_dir = Path(base_dir).resolve() if base_dir is not None else settings.paths.repo_root
+            self.vigencias_path = (
+                Path(vigencias_path).resolve()
+                if vigencias_path is not None
+                else settings.paths.vigencias_file
+            )
+            self.tasas_path = (
+                Path(tasas_path).resolve()
+                if tasas_path is not None
+                else settings.paths.tasas_idpc_file
+            )
+            self.hashes_path = (
+                Path(hashes_path).resolve()
+                if hashes_path is not None
+                else settings.paths.hashes_file
+            )
+        else:
+            from config.settings import get_settings
+
+            resolved_base = (
+                Path(base_dir).resolve()
+                if base_dir is not None
+                else Path(__file__).resolve().parent.parent
+            )
+            self.settings = get_settings(repo_root=resolved_base)
+            self.base_dir = resolved_base
+            self.vigencias_path = (
+                Path(vigencias_path).resolve()
+                if vigencias_path is not None
+                else self.settings.paths.vigencias_file
+            )
+            self.tasas_path = (
+                Path(tasas_path).resolve()
+                if tasas_path is not None
+                else self.settings.paths.tasas_idpc_file
+            )
+            self.hashes_path = (
+                Path(hashes_path).resolve()
+                if hashes_path is not None
+                else self.settings.paths.hashes_file
+            )
 
     @staticmethod
     def _load_json(path: Path) -> dict[str, Any]:

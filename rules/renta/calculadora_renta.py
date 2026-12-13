@@ -12,11 +12,14 @@ y retorna diccionarios auditados con:
 """
 
 import json
+from datetime import date
 from pathlib import Path
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
-_REPO_ROOT = Path(__file__).resolve().parents[2]
-_TASAS_JSON_PATH = _REPO_ROOT / "data" / "tasas" / "tasas-idpc-pro-pyme.json"
+from config.settings import get_settings
+
+_SETTINGS = get_settings()
+_TASAS_JSON_PATH = _SETTINGS.paths.tasas_idpc_file
 
 _LIMITE_INGRESOS_PYME_UF = 75000.0
 
@@ -57,7 +60,7 @@ def _obtener_tasa_idpc(regimen: str, anio_comercial: int) -> Tuple[float, Dict[s
 def calcular_idpc(
     renta_liquida_imponible: float,
     regimen: str,
-    anio_comercial: int = 2025,
+    anio_comercial: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
     Calcula el Impuesto de Primera Categoría (IDPC) según régimen tributario y año comercial.
@@ -65,11 +68,13 @@ def calcular_idpc(
     Args:
         renta_liquida_imponible: Base imponible del IDPC (si <= 0, el impuesto es 0).
         regimen: Código de régimen ('14A', '14D3' o '14D8').
-        anio_comercial: Año comercial de devengo de la renta (por defecto 2025).
+        anio_comercial: Año comercial de devengo de la renta (por defecto el año actual).
 
     Returns:
         Diccionario estandarizado con el IDPC calculado y su respaldo normativo.
     """
+    if anio_comercial is None:
+        anio_comercial = date.today().year
     codigo = regimen.strip().upper()
     tasa, info_periodo = _obtener_tasa_idpc(codigo, anio_comercial)
 
@@ -221,7 +226,7 @@ def calcular_ppm(
 def comparar_regimenes(
     ingresos_anuales_uf: float,
     utilidad_tributaria: float,
-    anio_comercial: int = 2025,
+    anio_comercial: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
     Compara la carga de IDPC y elegibilidad referencial entre los regímenes 14A, 14D3 y 14D8.
@@ -229,11 +234,13 @@ def comparar_regimenes(
     Args:
         ingresos_anuales_uf: Ingresos brutos anuales del giro expresados en UF (>= 0).
         utilidad_tributaria: Utilidad / base imponible tributaria estimada.
-        anio_comercial: Año comercial de análisis (por defecto 2025).
+        anio_comercial: Año comercial de análisis (por defecto el año actual).
 
     Returns:
         Diccionario estandarizado con la comparación de los tres regímenes.
     """
+    if anio_comercial is None:
+        anio_comercial = date.today().year
     if ingresos_anuales_uf < 0:
         raise ValueError("ingresos_anuales_uf debe ser >= 0.")
 

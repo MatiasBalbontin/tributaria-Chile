@@ -197,9 +197,13 @@ class TaxCoordinatorAgent:
     def responder_consulta(
         self,
         query: str,
-        fecha_aplicacion: str = "2026-12-13",
+        fecha_aplicacion: str | None = None,
     ) -> dict[str, Any]:
         """Orquesta recuperación, evaluación temporal y verificación normativa."""
+        if fecha_aplicacion is None:
+            from config.settings import get_settings
+
+            fecha_aplicacion = get_settings().today_iso()
         es_ilicito, motivo_ilicito = self.verifier.detectar_esquema_ilicito(query)
         if es_ilicito:
             verificacion = {

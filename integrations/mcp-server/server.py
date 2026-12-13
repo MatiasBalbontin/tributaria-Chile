@@ -15,6 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from agents.coordinador.coordinator import TaxCoordinatorAgent  # noqa: E402
 from agents.verificador.verifier import MANDATORY_DISCLAIMER, TaxVerifierAgent  # noqa: E402
+from config.settings import Settings, get_settings  # noqa: E402
 
 
 def _load_tax_graph(repo_root: Path) -> Any | None:
@@ -43,24 +44,14 @@ def _load_hybrid_retriever(repo_root: Path) -> Any | None:
         return None
 
 
-def _load_temporal_engine(repo_root: Path) -> Any | None:
-    """Importa lazily TemporalEngine desde knowledge.temporal si está disponible."""
-    for mod_name in (
-        "knowledge.temporal.temporal_engine",
-        "knowledge.temporal",
-        "knowledge.temporal_engine",
-    ):
-        try:
-            module = __import__(mod_name, fromlist=["TemporalEngine"])
-            cls = getattr(module, "TemporalEngine", None)
-            if cls is not None:
-                try:
-                    return cls(repo_root=repo_root)
-                except TypeError:
-                    return cls()
-        except ImportError:
-            continue
-    return None
+def _load_temporal_engine(repo_root: Path, settings: Settings | None = None) -> Any | None:
+    """Importa lazily TemporalEngine desde temporal.engine."""
+    try:
+        from temporal.engine import TemporalEngine
+
+        return TemporalEngine(base_dir=repo_root, settings=settings)
+    except ImportError:
+        return None
 
 
 def _load_calculadora_iva() -> Any | None:
@@ -128,8 +119,15 @@ class TaxMCPServer:
         graph: Any | None = None,
         retriever: Any | None = None,
         temporal_engine: Any | None = None,
+        settings: Settings | None = None,
     ) -> None:
-        self.repo_root = Path(repo_root).resolve() if repo_root else REPO_ROOT
+        self.settings = settings or get_settings(repo_root=repo_root)
+        self.repo_root = (
+            Path(repo_root).resolve() if repo_root else self.settings.paths.repo_root
+        )
+        self.PROTOCOL_VERSION = self.settings.operational.mcp_protocol_version
+        self.SERVER_NAME = self.settings.operational.mcp_server_name
+        self.SERVER_VERSION = self.settings.operational.mcp_server_version
         self._graph = graph
         self._retriever = retriever
         self._temporal_engine = temporal_engine
@@ -172,7 +170,7 @@ class TaxMCPServer:
     @property
     def temporal_engine(self) -> Any | None:
         if self._temporal_engine is None:
-            self._temporal_engine = _load_temporal_engine(self.repo_root)
+            self._temporal_engine = _load_temporal_engine(self.repo_root, settings=self.settings)
         return self._temporal_engine
 
     def _read_json(self, relative_path: str) -> Any:
@@ -181,6 +179,21 @@ class TaxMCPServer:
             return {}
         with target.open("r", encoding="utf-8") as fh:
             return json.load(fh)
+
+    def _resolve_propyme_rate(self, anio: int) -> tuple[float, dict[str, str]]:
+        """Obtiene tasa Pro Pyme y cita legal desde TemporalEngine sin hardcodear años."""
+        default_cita = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "14"}
+        if self.temporal_engine is not None:
+            try:
+                info = self.temporal_engine.obtener_tasa_idpc("14D3", anio)
+                tasa = float(info["tasa"])
+                base_legal = str(info.get("base_legal", "")).lower()
+                if "circular" in base_legal and "53" in base_legal:
+                    default_cita = {"norma_id": "circular-53-2025-pro-pyme", "articulo": "1"}
+                return tasa, default_cita
+            except Exception:
+                pass
+        return 0.25, default_cita
 
     def list_tools(self) -> list[dict[str, Any]]:
         """Retorna el catálogo de las 11 herramientas MCP registradas."""
@@ -218,7 +231,7 @@ class TaxMCPServer:
                     "properties": {
                         "norma_id": {"type": "string"},
                         "articulo": {"type": "string"},
-                        "fecha": {"type": "string", "default": "2026-12-13"},
+                        "fecha": {"type": "string", "default": self.settings.today_iso()},
                     },
                     "required": ["norma_id"],
                 },
@@ -258,7 +271,7 @@ class TaxMCPServer:
                     "properties": {
                         "tipo_impuesto": {"type": "string"},
                         "monto_clp": {"type": "number"},
-                        "anio_comercial": {"type": "integer", "default": 2026},
+                        "anio_comercial": {"type": "integer", "default": self.settings.default_anio_comercial},
                         "utm_clp": {"type": "number", "default": 67294},
                     },
                     "required": ["tipo_impuesto", "monto_clp"],
@@ -273,7 +286,7 @@ class TaxMCPServer:
                         "utilidad_clp": {"type": "number"},
                         "ingresos_anuales_uf": {"type": "number", "default": 25000},
                         "retiros_clp": {"type": "number", "default": 0},
-                        "anio_comercial": {"type": "integer", "default": 2026},
+                        "anio_comercial": {"type": "integer", "default": self.settings.default_anio_comercial},
                     },
                     "required": ["utilidad_clp"],
                 },
@@ -285,7 +298,7 @@ class TaxMCPServer:
                     "type": "object",
                     "properties": {
                         "escenario": {"type": "string"},
-                        "fecha_aplicacion": {"type": "string", "default": "2026-12-13"},
+                        "fecha_aplicacion": {"type": "string", "default": self.settings.today_iso()},
                     },
                     "required": ["escenario"],
                 },
@@ -309,7 +322,7 @@ class TaxMCPServer:
                 "inputSchema": {
                     "type": "object",
                     "properties": {
-                        "anio": {"type": "integer", "default": 2026},
+                        "anio": {"type": "integer", "default": self.settings.current_year},
                         "mes": {"type": "integer"},
                     },
                 },
@@ -409,7 +422,7 @@ class TaxMCPServer:
     def _tool_consultar_vigencia(self, args: dict[str, Any]) -> dict[str, Any]:
         norma_id = str(args.get("norma_id") or args.get("norma") or "").strip()
         articulo = args.get("articulo")
-        fecha = str(args.get("fecha") or args.get("fecha_aplicacion") or "2026-12-13").strip()
+        fecha = str(args.get("fecha") or args.get("fecha_aplicacion") or self.settings.today_iso()).strip()
 
         if articulo:
             res = self.verifier.verificar_cita(
@@ -532,7 +545,7 @@ class TaxMCPServer:
     def _tool_calcular_impuesto(self, args: dict[str, Any]) -> dict[str, Any]:
         tipo = str(args.get("tipo_impuesto", "")).strip().lower()
         monto = float(args.get("monto_clp", 0.0))
-        anio = int(args.get("anio_comercial", 2026))
+        anio = int(args.get("anio_comercial", self.settings.default_anio_comercial))
         utm = float(args.get("utm_clp", 67294.0))
 
         if monto < 0:
@@ -608,10 +621,9 @@ class TaxMCPServer:
                 impuesto = impuesto if impuesto is not None else round(monto * tasa)
                 base_legal = {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "20"}
             elif tipo == "idpc_propyme":
-                default_tasa = 0.125 if anio in (2025, 2026, 2027) else 0.25
+                default_tasa, base_legal = self._resolve_propyme_rate(anio)
                 tasa = tasa if tasa is not None else default_tasa
                 impuesto = impuesto if impuesto is not None else round(monto * tasa)
-                base_legal = {"norma_id": "circular-53-2025-pro-pyme", "articulo": "1"}
             elif tipo == "impuesto_adicional":
                 tasa = tasa if tasa is not None else 0.35
                 impuesto = impuesto if impuesto is not None else round(monto * tasa)
@@ -674,7 +686,7 @@ class TaxMCPServer:
         utilidad = max(0.0, float(args.get("utilidad_clp", 0.0)))
         ingresos_uf = float(args.get("ingresos_anuales_uf", 25000.0))
         retiros = max(0.0, float(args.get("retiros_clp", 0.0)))
-        anio = int(args.get("anio_comercial", 2026))
+        anio = int(args.get("anio_comercial", self.settings.default_anio_comercial))
 
         calc_renta = _load_calculadora_renta()
         delegated = _invoke_rule(
@@ -692,18 +704,19 @@ class TaxMCPServer:
             },
         )
         if isinstance(delegated, dict) and "comparacion" in delegated:
+            _, propyme_cita = self._resolve_propyme_rate(anio)
             delegated.setdefault(
                 "citas",
                 [
                     {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "14"},
-                    {"norma_id": "circular-53-2025-pro-pyme", "articulo": "1"},
+                    propyme_cita,
                 ],
             )
             delegated.setdefault("disclaimer", MANDATORY_DISCLAIMER)
             return delegated
 
         elegible_propyme = ingresos_uf <= 75000.0
-        tasa_propyme = 0.125 if anio in (2025, 2026, 2027) else 0.25
+        tasa_propyme, propyme_cita = self._resolve_propyme_rate(anio)
 
         regimen_14a = {
             "regimen": "Art. 14 letra A LIR (Semi-Integrado)",
@@ -739,14 +752,14 @@ class TaxMCPServer:
             "comparacion": [regimen_14a, regimen_14d3, regimen_14d8],
             "citas": [
                 {"norma_id": "dl-824-ley-impuesto-renta", "articulo": "14"},
-                {"norma_id": "circular-53-2025-pro-pyme", "articulo": "1"},
+                propyme_cita,
             ],
             "disclaimer": MANDATORY_DISCLAIMER,
         }
 
     def _tool_analizar_cumplimiento(self, args: dict[str, Any]) -> dict[str, Any]:
         escenario = str(args.get("escenario", "")).strip()
-        fecha = str(args.get("fecha_aplicacion") or "2026-12-13").strip()
+        fecha = str(args.get("fecha_aplicacion") or self.settings.today_iso()).strip()
 
         respuesta = self.coordinator.responder_consulta(
             query=escenario,
@@ -781,7 +794,7 @@ class TaxMCPServer:
         return res
 
     def _tool_obtener_calendario(self, args: dict[str, Any]) -> dict[str, Any]:
-        anio = int(args.get("anio", 2026))
+        anio = int(args.get("anio", self.settings.current_year))
         mes = args.get("mes")
 
         obligaciones = [
@@ -817,9 +830,9 @@ class TaxMCPServer:
             ]
 
         vigencias_file = (
-            self.repo_root / "monitoring" / "vigencias-proximas-2026-2027.md"
-            if anio >= 2026
-            else self.repo_root / "monitoring" / f"vigencias-{anio}.md"
+            self.settings.paths.proximas_vigencias_file
+            if anio >= self.settings.current_year
+            else self.settings.paths.monitoring_dir / f"vigencias-{anio}.md"
         )
         vigencias_extracto = (
             vigencias_file.read_text(encoding="utf-8")[:1500]
@@ -858,7 +871,7 @@ class TaxMCPServer:
                 }
             )
 
-        proximas_path = self.repo_root / "monitoring" / "vigencias-proximas-2026-2027.md"
+        proximas_path = self.settings.paths.proximas_vigencias_file
         proximas = proximas_path.read_text(encoding="utf-8") if proximas_path.exists() else ""
 
         return {

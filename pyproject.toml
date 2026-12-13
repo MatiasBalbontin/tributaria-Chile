@@ -38,7 +38,7 @@ dev = [
 ]
 
 [tool.setuptools]
-packages = ["scripts", "utils", "temporal", "pipelines", "knowledge", "agents", "rules", "benchmarks", "integrations"]
+packages = ["config", "scripts", "utils", "temporal", "pipelines", "knowledge", "agents", "rules", "benchmarks", "integrations"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from agents.coordinador.coordinator import TaxCoordinatorAgent
+from config.settings import Settings, get_settings
 from knowledge.retrieval.hybrid_search import HybridTaxRetriever
 from rules.iva import calcular_iva_mensual
 from rules.renta import calcular_idpc, comparar_regimenes
@@ -94,13 +95,14 @@ class TributariaClient:
         self,
         renta_liquida_imponible: float,
         regimen: str,
-        anio_comercial: int = 2025,
+        anio_comercial: int | None = None,
     ) -> dict[str, Any]:
         """Calcula el Impuesto de Primera Categoría (IDPC) para un régimen y año comercial."""
+        anio = anio_comercial if anio_comercial is not None else get_settings(self.repo_root).default_anio_comercial
         return calcular_idpc(
             renta_liquida_imponible=renta_liquida_imponible,
             regimen=regimen,
-            anio_comercial=anio_comercial,
+            anio_comercial=anio,
         )
 
     def calcular_iva(
@@ -108,36 +110,39 @@ class TributariaClient:
         debito_fiscal: float,
         credito_fiscal: float,
         remanente_anterior_utm: float = 0.0,
-        valor_utm: float = 68000.0,
+        valor_utm: float | None = None,
     ) -> dict[str, Any]:
         """Calcula el IVA mensual a pagar o el remanente de crédito fiscal en UTM."""
+        utm = valor_utm if valor_utm is not None else get_settings(self.repo_root).operational.default_valor_utm
         return calcular_iva_mensual(
             debito_fiscal=debito_fiscal,
             credito_fiscal=credito_fiscal,
             remanente_anterior_utm=remanente_anterior_utm,
-            valor_utm=valor_utm,
+            valor_utm=utm,
         )
 
     def comparar_regimenes(
         self,
         ingresos_anuales_uf: float,
         utilidad_tributaria: float,
-        anio_comercial: int = 2025,
+        anio_comercial: int | None = None,
     ) -> dict[str, Any]:
         """Compara elegibilidad e IDPC entre regímenes 14A, 14D3 y 14D8."""
+        anio = anio_comercial if anio_comercial is not None else get_settings(self.repo_root).default_anio_comercial
         return comparar_regimenes(
             ingresos_anuales_uf=ingresos_anuales_uf,
             utilidad_tributaria=utilidad_tributaria,
-            anio_comercial=anio_comercial,
+            anio_comercial=anio,
         )
 
     def responder_consulta(
         self,
         query: str,
-        fecha_aplicacion: str = "2026-12-13",
+        fecha_aplicacion: str | None = None,
     ) -> dict[str, Any]:
         """Orquesta una consulta tributaria completa con verificación normativa y ética."""
+        fecha = fecha_aplicacion or get_settings(self.repo_root).today_iso()
         return self.coordinator.responder_consulta(
             query=query,
-            fecha_aplicacion=fecha_aplicacion,
+            fecha_aplicacion=fecha,
         )

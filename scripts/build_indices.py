@@ -16,13 +16,19 @@ import sys
 import json
 import re
 from pathlib import Path
-from datetime import datetime
+from datetime import date, datetime
 import jsonschema
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-NORMATIVA_DIR = REPO_ROOT / "normativa"
-INDEX_DIR = REPO_ROOT / "index"
-SCHEMA_FILE = REPO_ROOT / "schemas" / "meta.schema.json"
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from config.settings import get_settings  # noqa: E402
+
+_SETTINGS = get_settings(repo_root=REPO_ROOT)
+NORMATIVA_DIR = _SETTINGS.paths.normativa_dir
+INDEX_DIR = _SETTINGS.paths.index_dir
+SCHEMA_FILE = _SETTINGS.paths.schemas_dir / "meta.schema.json"
 RELACIONES_FILE = INDEX_DIR / "relaciones-tematicas.json"
 
 
@@ -235,7 +241,7 @@ def generar_cross_references(documentos):
         v_content = doc["contenido"]
         source_url = meta.get("fuente_oficial_url", meta.get("url_canonica_bcn", ""))
         snapshot_hash = meta.get("hash_sha256", "")
-        fecha_consulta = meta.get("fecha_consulta", "2026-11-28")
+        fecha_consulta = meta.get("fecha_consulta", _SETTINGS.today_iso())
 
         for art in meta["articulos_clave"]:
             num = art["numero"]
@@ -316,8 +322,8 @@ def generar_metadata_completo(documentos):
             "vigencia_desde": meta.get("vigencia_desde", ""),
             "vigencia_hasta": meta.get("vigencia_hasta", None),
             "estado": meta.get("estado", "vigente"),
-            "fecha_consulta": meta.get("fecha_consulta", "2026-11-28"),
-            "fecha_ultima_revision": meta.get("fecha_ultima_revision", meta.get("fecha_consulta", "2026-11-28")),
+            "fecha_consulta": meta.get("fecha_consulta", _SETTINGS.today_iso()),
+            "fecha_ultima_revision": meta.get("fecha_ultima_revision", meta.get("fecha_consulta", _SETTINGS.today_iso())),
             "version_normativa": meta.get("version_normativa", meta.get("version_texto", "")),
             "hash_sha256": meta.get("hash_sha256", ""),
             "path": doc["dir_path"],
@@ -359,9 +365,14 @@ def generar_metadata_completo(documentos):
             "por_año": por_año_count
         },
         "monitoreo_vigencias": {
-            "vigencias_2024": "monitoring/vigencias-2024.md",
-            "vigencias_2025": "monitoring/vigencias-2025.md",
-            "proximas_vigencias": "monitoring/vigencias-proximas-2026-2027.md"
+            Path(p).stem.replace("-", "_"): p.relative_to(REPO_ROOT).as_posix()
+            for p in sorted(
+                (
+                    _SETTINGS.paths.monitoring_dir
+                    if REPO_ROOT == _SETTINGS.paths.repo_root
+                    else REPO_ROOT / "monitoring"
+                ).glob("vigencias-*.md")
+            )
         }
     }
 

@@ -7,9 +7,10 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any
 
+from config.settings import get_settings
 from integrations.sdk.tributaria_client import TributariaClient
 
-API_VERSION = "3.0.0"
+API_VERSION = get_settings().operational.version
 
 _ROUTES: dict[str, set[str]] = {
     "/health": {"GET"},
@@ -85,20 +86,22 @@ class TaxAPIApp:
 
             if norm_path == "/calcular/idpc":
                 _require_fields(payload, ("renta_liquida_imponible", "regimen"))
+                default_anio = get_settings().default_anio_comercial
                 res = self.client.calcular_idpc(
                     renta_liquida_imponible=float(payload["renta_liquida_imponible"]),
                     regimen=str(payload["regimen"]),
-                    anio_comercial=int(payload.get("anio_comercial", 2025)),
+                    anio_comercial=int(payload.get("anio_comercial", default_anio)),
                 )
                 return 200, res
 
             if norm_path == "/calcular/iva":
                 _require_fields(payload, ("debito_fiscal", "credito_fiscal"))
+                default_utm = get_settings().operational.default_valor_utm
                 res = self.client.calcular_iva(
                     debito_fiscal=float(payload["debito_fiscal"]),
                     credito_fiscal=float(payload["credito_fiscal"]),
                     remanente_anterior_utm=float(payload.get("remanente_anterior_utm", 0.0)),
-                    valor_utm=float(payload.get("valor_utm", 68000.0)),
+                    valor_utm=float(payload.get("valor_utm", default_utm)),
                 )
                 return 200, res
 

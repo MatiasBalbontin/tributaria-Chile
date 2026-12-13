@@ -128,8 +128,10 @@ class TaxBenchRunner:
         }
 
     def _run_normative_case(self, case: dict[str, Any]) -> dict[str, Any]:
+        from config.settings import get_settings
+
         query = str(case.get("query", ""))
-        fecha = str(case.get("fecha_aplicacion", "2026-12-13"))
+        fecha = str(case.get("fecha_aplicacion") or get_settings().today_iso())
         categoria = str(case.get("categoria", ""))
         expected_abstention = bool(case.get("expected_abstention", False))
 
