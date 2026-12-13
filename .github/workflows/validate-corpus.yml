@@ -7,24 +7,41 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout del repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version: '3.11'
+          cache: 'pip'
 
-      - name: Instalar dependencias
+      - name: Instalar dependencias del proyecto
         run: |
           python -m pip install --upgrade pip
-          pip install pyyaml jsonschema
+          pip install .[dev]
 
-      - name: Ejecutar validación y reconstrucción de índices
+      - name: Validar esquemas JSON con check-jsonschema
+        run: |
+          shopt -s globstar
+          check-jsonschema --schemafile schemas/meta.schema.json normativa/**/meta.json
+
+      - name: Ejecutar pruebas unitarias con pytest
+        run: |
+          pytest -q
+
+      - name: Auditoría de seguridad de dependencias con pip-audit
+        run: |
+          pip-audit
+
+      - name: Ejecutar reconstrucción de índices
         run: |
           python scripts/build_indices.py
 
@@ -33,5 +50,6 @@ jobs:
           git status --porcelain index/
           if [ -n "$(git status --porcelain index/)" ]; then
             echo "Error: Los índices JSON no están sincronizados con normativa/. Ejecuta python scripts/build_indices.py y haz commit."
+            git diff index/
             exit 1
           fi

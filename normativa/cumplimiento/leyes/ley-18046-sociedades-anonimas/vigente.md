@@ -3,8 +3,8 @@
 > **Aviso de Validez Oficial:**  
 > El texto legal oficial, canónico y auténtico de la República de Chile es el publicado en el Diario Oficial y mantenido por la **Biblioteca del Congreso Nacional (BCN - leychile.cl)**. Este repositorio ofrece una compilación estructurada con propósitos analíticos y de referencia técnica.
 > 
-> - **Fuente Oficial:** [Biblioteca del Congreso Nacional - Ley Chile (Norma 29460)](https://www.bcn.cl/leychile/navegar?idNorma=29460)
-> - **Norma Complementaria (Mercado de Valores):** [Ley N° 18.045 - BCN Ley Chile (Norma 29459)](https://www.bcn.cl/leychile/navegar?idNorma=29459)
+> - **Fuente Oficial:** [Biblioteca del Congreso Nacional - Ley Chile (Norma 29473)](https://www.bcn.cl/leychile/navegar?idNorma=29473)
+> - **Norma Complementaria (Mercado de Valores):** [Ley N° 18.045 - BCN Ley Chile (Norma 29472)](https://www.bcn.cl/leychile/navegar?idNorma=29472)
 > - **Organismo Fiscalizador:** [Comisión para el Mercado Financiero (CMF)](https://www.cmfchile.cl)
 > - **Publicación Original:** Diario Oficial, 22 de octubre de 1981
 > - **Última Revisión:** Noviembre 2026 (con reformas de Ley FinTech N° 21.521 y Ley N° 21.713)
@@ -35,14 +35,13 @@ La sociedad anónima es una persona jurídica formada por la reunión de un fond
 La ley clasifica a las sociedades anónimas en tres categorías:
 
 1. **Sociedades Anónimas Abiertas:**
-   - Aquellas que hacen oferta pública de sus acciones en conformidad a la Ley N° 18.045 de Mercado de Valores.
-   - Aquellas que tienen **500 o más accionistas**.
-   - Aquellas en las que a lo menos el **10% de su capital suscrito pertenece a un mínimo de 100 accionistas** (excluyendo a los controladores directos).
-   - Quedan sujetas a la fiscalización continua de la **Comisión para el Mercado Financiero (CMF)** e inscritas en el Registro de Valores.
+   - Aquellas que inscriban voluntariamente o por obligación legal sus acciones en el Registro de Valores administrado por la **Comisión para el Mercado Financiero (CMF)**.
+   - Están obligadas a inscribir sus acciones aquellas que durante **12 meses consecutivos** hayan tenido **más de 2.000 accionistas** (o el número superior que fije la CMF).
+   - Quedan sujetas a la fiscalización continua de la CMF.
 2. **Sociedades Anónimas Especiales:**
-   - Bancos e instituciones financieras, compañías de seguros y reaseguros, administradoras de fondos de pensiones (AFP) y administradoras generales de fondos (AGF). Se rigen por sus leyes orgánicas especiales y supletoriamente por la Ley N° 18.046.
+   - Bancos e instituciones financieras, compañías de seguros y reaseguros, administradoras de fondos de pensiones (AFP) y administradoras generales de fondos (AGF), entre otras. Se rigen por sus leyes orgánicas especiales y supletoriamente por la Ley N° 18.046.
 3. **Sociedades Anónimas Cerradas:**
-   - No hacen oferta pública de acciones ni cumplen los requisitos cuantitativos de las SA abiertas. Se rigen por sus estatutos sociales y por las disposiciones imperativas de la Ley 18.046, no estando sujetas a la supervisión de la CMF.
+   - Aquellas que no son abiertas ni especiales (no inscriben sus acciones en el Registro de Valores). Se rigen por sus estatutos sociales y por las disposiciones imperativas de la Ley N° 18.046, no estando sujetas a la supervisión de la CMF.
 
 ---
 

@@ -1,7 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "MetaNormativaSchema",
-  "description": "Esquema de validación para metadatos de documentos normativos en tributaria-Chile",
+  "$id": "https://github.com/matianis/tributaria-Chile/schemas/meta.schema.json",
+  "title": "MetaNormativaSchemaV2",
+  "description": "Esquema formal v2 (Draft-07) para validación de metadatos normativos canónicos y trazabilidad en tributaria-Chile",
   "type": "object",
   "required": [
     "id",
@@ -9,22 +10,28 @@
     "tipo",
     "organismo_emisor",
     "fuente",
-    "url_canonica_bcn",
-    "fecha_publicacion_do",
-    "fecha_ultima_revision",
-    "version_texto",
-    "estado_vigencia",
+    "fuente_oficial_url",
+    "fecha_consulta",
+    "vigencia_desde",
+    "vigencia_hasta",
+    "estado",
+    "version_normativa",
+    "hash_sha256",
+    "snapshot_path",
+    "advertencia",
     "tributos",
     "articulos_clave"
   ],
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[a-z0-9-]+$"
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Identificador kebab-case único del cuerpo normativo"
     },
     "nombre": {
       "type": "string",
-      "minLength": 5
+      "minLength": 5,
+      "description": "Denominación legal completa y oficial de la norma"
     },
     "tipo": {
       "type": "string",
@@ -35,39 +42,73 @@
         "circular",
         "resolucion",
         "dictamen"
-      ]
+      ],
+      "description": "Jerarquía y tipología jurídica de la fuente"
     },
     "organismo_emisor": {
-      "type": "string"
+      "type": "string",
+      "minLength": 2,
+      "description": "Ministerio, servicio u órgano emisor oficial"
     },
     "fuente": {
-      "type": "string"
-    },
-    "url_canonica_bcn": {
       "type": "string",
-      "format": "uri"
+      "minLength": 2,
+      "description": "Nombre de la fuente primaria o repositorio canónico"
     },
-    "fecha_publicacion_do": {
+    "fuente_oficial_url": {
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      "format": "uri",
+      "description": "URL canónica de consulta directa en BCN Ley Chile o SII"
     },
-    "fecha_ultima_revision": {
+    "fecha_consulta": {
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "Fecha de última verificación y sincronización en formato ISO YYYY-MM-DD"
     },
-    "version_texto": {
-      "type": "string"
-    },
-    "estado_vigencia": {
+    "vigencia_desde": {
       "type": "string",
-      "enum": ["vigente", "modificada", "derogada"]
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "Fecha oficial de promulgación/publicación o entrada en vigencia"
+    },
+    "vigencia_hasta": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      ],
+      "description": "Fecha de término de vigencia o null si la norma continúa plenamente vigente"
+    },
+    "estado": {
+      "type": "string",
+      "enum": ["vigente", "modificada", "derogada"],
+      "description": "Estado de vigencia jurídica del documento normativo"
+    },
+    "version_normativa": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Descripción formal del texto consolidado y reformas incorporadas"
+    },
+    "hash_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Hash criptográfico SHA-256 del contenido canónico de respaldo"
+    },
+    "snapshot_path": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Ruta relativa dentro del repositorio hacia el snapshot Markdown vigente"
+    },
+    "advertencia": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Descargo de responsabilidad legal y atribución de fuente oficial"
     },
     "tributos": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Taxonomía de tributos e impuestos asociados"
     },
     "articulos_clave": {
       "type": "array",
@@ -90,7 +131,8 @@
             "type": "string"
           }
         }
-      }
+      },
+      "description": "Articulado sustantivo analizado y priorizado"
     },
     "cambios_recientes": {
       "type": "array",
@@ -108,6 +150,40 @@
             "type": "string"
           }
         }
+      },
+      "description": "Historial de modificaciones legislativas relevantes"
+    },
+    "url_canonica_bcn": {
+      "type": "string",
+      "format": "uri"
+    },
+    "fecha_publicacion_do": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "fecha_ultima_revision": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "version_texto": {
+      "type": "string"
+    },
+    "estado_vigencia": {
+      "type": "string"
+    }
+  },
+  "if": {
+    "properties": {
+      "estado": { "const": "vigente" }
+    }
+  },
+  "then": {
+    "properties": {
+      "vigencia_hasta": {
+        "oneOf": [
+          { "type": "null" },
+          { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        ]
       }
     }
   }

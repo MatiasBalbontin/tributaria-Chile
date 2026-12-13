@@ -1,0 +1,81 @@
+{
+  "art-14-dl-824-ley-impuesto-renta": [
+    {
+      "relacionado_con": "art-20-dl-824-ley-impuesto-renta",
+      "tipo": "COMPLEMENTA",
+      "respaldo": "Art. 14 y Art. 20 LIR (DL 824)"
+    },
+    {
+      "relacionado_con": "art-79-ley-18046-sociedades-anonimas",
+      "tipo": "REMITE_A",
+      "respaldo": "Art. 14 LIR / Art. 79 Ley 18.046"
+    }
+  ],
+  "art-21-dl-824-ley-impuesto-renta": [
+    {
+      "relacionado_con": "art-31-dl-824-ley-impuesto-renta",
+      "tipo": "COMPLEMENTA",
+      "respaldo": "Art. 21 y Art. 31 LIR (DL 824)"
+    },
+    {
+      "relacionado_con": "art-64-dl-830-codigo-tributario",
+      "tipo": "REMITE_A",
+      "respaldo": "Art. 21 LIR / Art. 64 Código Tributario (DL 830)"
+    }
+  ],
+  "art-31-dl-824-ley-impuesto-renta": [
+    {
+      "relacionado_con": "art-21-dl-824-ley-impuesto-renta",
+      "tipo": "COMPLEMENTA",
+      "respaldo": "Art. 31 y Art. 21 LIR (DL 824)"
+    },
+    {
+      "relacionado_con": "art-23-dl-825-ley-impuesto-ventas-servicios",
+      "tipo": "INTERPRETA",
+      "respaldo": "Art. 31 LIR / Art. 23 DL 825"
+    }
+  ],
+  "art-84-dl-824-ley-impuesto-renta": [
+    {
+      "relacionado_con": "art-1-dl-825-ley-impuesto-ventas-servicios",
+      "tipo": "COMPLEMENTA",
+      "respaldo": "Art. 84 LIR / Art. 1 DL 825"
+    },
+    {
+      "relacionado_con": "art-97-dl-830-codigo-tributario",
+      "tipo": "REMITE_A",
+      "respaldo": "Art. 84 LIR / Art. 97 Código Tributario (DL 830)"
+    }
+  ],
+  "art-23-dl-825-ley-impuesto-ventas-servicios": [
+    {
+      "relacionado_con": "art-31-dl-824-ley-impuesto-renta",
+      "tipo": "COMPLEMENTA",
+      "respaldo": "Art. 23 DL 825 / Art. 31 LIR"
+    },
+    {
+      "relacionado_con": "art-97-dl-830-codigo-tributario",
+      "tipo": "REMITE_A",
+      "respaldo": "Art. 23 DL 825 / Art. 97 Código Tributario (DL 830)"
+    }
+  ],
+  "art-4bis-dl-830-codigo-tributario": [
+    {
+      "relacionado_con": "art-14-dl-824-ley-impuesto-renta",
+      "tipo": "INTERPRETA",
+      "respaldo": "Art. 4 bis Código Tributario (DL 830) / Art. 14 LIR"
+    },
+    {
+      "relacionado_con": "art-146-ley-18046-sociedades-anonimas",
+      "tipo": "REMITE_A",
+      "respaldo": "Art. 4 bis Código Tributario (DL 830) / Art. 146 Ley 18.046"
+    }
+  ],
+  "art-79-ley-18046-sociedades-anonimas": [
+    {
+      "relacionado_con": "art-14-dl-824-ley-impuesto-renta",
+      "tipo": "COMPLEMENTA",
+      "respaldo": "Art. 79 Ley 18.046 / Art. 14 LIR"
+    }
+  ]
+}

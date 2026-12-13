@@ -52,7 +52,11 @@ Regula la tributación de los contribuyentes que declaran su renta efectiva seg�
    - Aplica una imputación parcial del crédito por IDPC (generalmente 65% de imputación, con obligación de restitución del 35%, salvo receptores residentes en países con Tratado de Doble Tributación vigente).
 2. **Régimen Pro Pyme General (Art. 14 letra D N° 3):**
    - Dirigido a micro, pequeñas y medianas empresas con ingresos promedio anuales no superiores a 75.000 UF en los últimos tres ejercicios.
-   - Tasa de IDPC: **25%** (con regímenes transitorios especiales).
+   - **Tasa de IDPC:**
+     - Tasa permanente legal: **25%**.
+     - Tasas transitorias por año comercial (Ley N° 21.755 / Circular SII N° 53 de 2025):
+       - Años comerciales 2025, 2026 y 2027 (AT 2026–2028): **12,5%** (sujeta a cumplimiento de cotizaciones previsionales según Ley N° 21.735).
+       - Año comercial 2028 (AT 2029): **15%**.
    - Régimen totalmente integrado: los propietarios imputan el 100% del crédito por IDPC contra su Impuesto Global Complementario o Adicional.
    - Base imponible simplificada en base a ingresos percibidos y gastos pagados, con depreciación instantánea de activos fijos.
 3. **Régimen Pro Pyme Transparente (Art. 14 letra D N° 8):**

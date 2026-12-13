@@ -1,0 +1,5 @@
+# Dependencias para validación, testing y evaluación de tributaria-Chile
+jsonschema>=4.20.0
+pytest>=8.0.0
+pyyaml>=6.0.0
+requests>=2.31.0

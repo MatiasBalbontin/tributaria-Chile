@@ -6,8 +6,8 @@
       "descripcion": "Texto refundido, coordinado y sistematizado con modificaciones hasta Ley N° 21.713",
       "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
       "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
-      "vigencia": "1974 (modificada)",
-      "fecha_ultima_actualizacion": "2026-11-21",
+      "vigencia": "1974 (vigente)",
+      "fecha_ultima_actualizacion": "2026-11-28",
       "articulos": [
         "1",
         "2",
@@ -28,7 +28,9 @@
         "impuesto-segunda-categoria"
       ],
       "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md",
-      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691"
     }
   ],
   "iva": [
@@ -38,8 +40,8 @@
       "descripcion": "Texto refundido, coordinado y sistematizado con modificaciones hasta Ley N° 21.713",
       "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
       "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
-      "vigencia": "1974 (modificada)",
-      "fecha_ultima_actualizacion": "2026-11-21",
+      "vigencia": "1974 (vigente)",
+      "fecha_ultima_actualizacion": "2026-11-28",
       "articulos": [
         "1",
         "2",
@@ -58,7 +60,9 @@
         "servicios-digitales"
       ],
       "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md",
-      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+      "snapshot_hash": "6b2f1c841e2d93e878345cbb67104e1bcad388714f36a88b5025a1d7f642be42"
     }
   ],
   "cumplimiento": [
@@ -68,8 +72,8 @@
       "descripcion": "Texto refundido, coordinado y sistematizado con modificaciones hasta Ley N° 21.713",
       "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
       "organismo_emisor": "Ministerio de Hacienda / Servicio de Impuestos Internos (SII)",
-      "vigencia": "1974 (modificada)",
-      "fecha_ultima_actualizacion": "2026-11-21",
+      "vigencia": "1974 (vigente)",
+      "fecha_ultima_actualizacion": "2026-11-28",
       "articulos": [
         "1",
         "4bis",
@@ -89,7 +93,9 @@
         "reclamaciones-tta"
       ],
       "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md",
-      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+      "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746"
     },
     {
       "id": "ley-18046-sociedades-anonimas",
@@ -97,8 +103,8 @@
       "descripcion": "Texto refundido y coordinado con modificaciones hasta Ley N° 21.521 (Ley FinTech) y Ley N° 21.713",
       "fuente": "Biblioteca del Congreso Nacional (BCN) - Ley Chile",
       "organismo_emisor": "Ministerio de Hacienda / Comisión para el Mercado Financiero (CMF)",
-      "vigencia": "1981 (modificada)",
-      "fecha_ultima_actualizacion": "2026-11-21",
+      "vigencia": "1981 (vigente)",
+      "fecha_ultima_actualizacion": "2026-11-28",
       "articulos": [
         "1",
         "2",
@@ -116,7 +122,9 @@
         "responsabilidad-directores"
       ],
       "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md",
-      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+      "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+      "snapshot_hash": "81f13b194d80dca694d4d168fb9d4f04c6be6bb3d5e236531505c87df332f91a"
     }
   ],
   "deducciones-beneficios": [],

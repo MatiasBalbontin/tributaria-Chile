@@ -18,7 +18,7 @@ Opera mediante el mecanismo financiero de **Débito Fiscal** (impuesto recargado
 
 $$\text{Impuesto Mensual a Pagar} = \text{Débito Fiscal} - \text{Crédito Fiscal}$$
 
-Si el Crédito Fiscal excede al Débito Fiscal del período mensual, se genera un **Remanente de Crédito Fiscal**, el cual se reajusta por la variación de la Unidad de Fomento (UF) para ser imputado en los períodos tributarios siguientes.
+Si el Crédito Fiscal excede al Débito Fiscal del período mensual, se genera un **Remanente de Crédito Fiscal**, el cual se reajusta por la variación de la Unidad Tributaria Mensual (UTM) para ser imputado en los períodos tributarios siguientes.
 
 ---
 
@@ -77,7 +77,7 @@ Los contribuyentes afectos a IVA tienen derecho a un crédito fiscal contra su d
 ---
 
 ### <a id="articulo-27bis"></a>Artículo 27 bis - Devolución de Remanente de Activo Fijo
-Los contribuyentes que mantengan remanentes de crédito fiscal determinados durante 6 o más períodos tributarios consecutivos originados en la adquisición o importación de bienes corporales muebles o inmuebles destinados al activo fijo, pueden solicitar al SII la devolución en dinero en efectivo del remanente acumulado.
+Los contribuyentes que mantengan remanentes de crédito fiscal determinados durante 2 o más períodos tributarios consecutivos originados en la adquisición o importación de bienes corporales muebles o inmuebles destinados al activo fijo, pueden solicitar al SII la devolución en dinero en efectivo del remanente acumulado.
 
 ---
 

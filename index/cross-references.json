@@ -14,7 +14,10 @@
       "reclamaciones-tta"
     ],
     "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-1",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746",
+    "fecha_consulta": "2026-11-28"
   },
   "art-4bis-dl-830-codigo-tributario": {
     "id_documento": "dl-830-codigo-tributario",
@@ -32,9 +35,24 @@
     ],
     "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-4bis",
     "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746",
+    "fecha_consulta": "2026-11-28",
     "relacionado_con": [
       "art-14-dl-824-ley-impuesto-renta",
       "art-146-ley-18046-sociedades-anonimas"
+    ],
+    "relaciones_detalladas": [
+      {
+        "relacionado_con": "art-14-dl-824-ley-impuesto-renta",
+        "tipo": "INTERPRETA",
+        "respaldo": "Art. 4 bis Código Tributario (DL 830) / Art. 14 LIR"
+      },
+      {
+        "relacionado_con": "art-146-ley-18046-sociedades-anonimas",
+        "tipo": "REMITE_A",
+        "respaldo": "Art. 4 bis Código Tributario (DL 830) / Art. 146 Ley 18.046"
+      }
     ]
   },
   "art-8-dl-830-codigo-tributario": {
@@ -52,7 +70,10 @@
       "reclamaciones-tta"
     ],
     "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-8",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746",
+    "fecha_consulta": "2026-11-28"
   },
   "art-21-dl-830-codigo-tributario": {
     "id_documento": "dl-830-codigo-tributario",
@@ -69,7 +90,10 @@
       "reclamaciones-tta"
     ],
     "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-21",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746",
+    "fecha_consulta": "2026-11-28"
   },
   "art-59-dl-830-codigo-tributario": {
     "id_documento": "dl-830-codigo-tributario",
@@ -86,7 +110,10 @@
       "reclamaciones-tta"
     ],
     "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-59",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746",
+    "fecha_consulta": "2026-11-28"
   },
   "art-63-dl-830-codigo-tributario": {
     "id_documento": "dl-830-codigo-tributario",
@@ -103,7 +130,10 @@
       "reclamaciones-tta"
     ],
     "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-63",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746",
+    "fecha_consulta": "2026-11-28"
   },
   "art-64-dl-830-codigo-tributario": {
     "id_documento": "dl-830-codigo-tributario",
@@ -120,7 +150,10 @@
       "reclamaciones-tta"
     ],
     "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-64",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746",
+    "fecha_consulta": "2026-11-28"
   },
   "art-97-dl-830-codigo-tributario": {
     "id_documento": "dl-830-codigo-tributario",
@@ -137,7 +170,10 @@
       "reclamaciones-tta"
     ],
     "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-97",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746",
+    "fecha_consulta": "2026-11-28"
   },
   "art-115-dl-830-codigo-tributario": {
     "id_documento": "dl-830-codigo-tributario",
@@ -154,7 +190,10 @@
       "reclamaciones-tta"
     ],
     "path": "normativa/cumplimiento/leyes/dl-830-codigo-tributario/vigente.md#articulo-115",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+    "snapshot_hash": "5c92842e205ab3847428f69741e46ab6e62dc62908f515d97d020e9803bf5746",
+    "fecha_consulta": "2026-11-28"
   },
   "art-1-ley-18046-sociedades-anonimas": {
     "id_documento": "ley-18046-sociedades-anonimas",
@@ -171,7 +210,10 @@
       "responsabilidad-directores"
     ],
     "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-1",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "snapshot_hash": "81f13b194d80dca694d4d168fb9d4f04c6be6bb3d5e236531505c87df332f91a",
+    "fecha_consulta": "2026-11-28"
   },
   "art-2-ley-18046-sociedades-anonimas": {
     "id_documento": "ley-18046-sociedades-anonimas",
@@ -188,7 +230,10 @@
       "responsabilidad-directores"
     ],
     "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-2",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "snapshot_hash": "81f13b194d80dca694d4d168fb9d4f04c6be6bb3d5e236531505c87df332f91a",
+    "fecha_consulta": "2026-11-28"
   },
   "art-41-ley-18046-sociedades-anonimas": {
     "id_documento": "ley-18046-sociedades-anonimas",
@@ -205,7 +250,10 @@
       "responsabilidad-directores"
     ],
     "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-41",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "snapshot_hash": "81f13b194d80dca694d4d168fb9d4f04c6be6bb3d5e236531505c87df332f91a",
+    "fecha_consulta": "2026-11-28"
   },
   "art-44-ley-18046-sociedades-anonimas": {
     "id_documento": "ley-18046-sociedades-anonimas",
@@ -222,7 +270,10 @@
       "responsabilidad-directores"
     ],
     "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-44",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "snapshot_hash": "81f13b194d80dca694d4d168fb9d4f04c6be6bb3d5e236531505c87df332f91a",
+    "fecha_consulta": "2026-11-28"
   },
   "art-51-ley-18046-sociedades-anonimas": {
     "id_documento": "ley-18046-sociedades-anonimas",
@@ -239,7 +290,10 @@
       "responsabilidad-directores"
     ],
     "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-51",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "snapshot_hash": "81f13b194d80dca694d4d168fb9d4f04c6be6bb3d5e236531505c87df332f91a",
+    "fecha_consulta": "2026-11-28"
   },
   "art-79-ley-18046-sociedades-anonimas": {
     "id_documento": "ley-18046-sociedades-anonimas",
@@ -256,9 +310,19 @@
       "responsabilidad-directores"
     ],
     "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-79",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460",
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "snapshot_hash": "81f13b194d80dca694d4d168fb9d4f04c6be6bb3d5e236531505c87df332f91a",
+    "fecha_consulta": "2026-11-28",
     "relacionado_con": [
       "art-14-dl-824-ley-impuesto-renta"
+    ],
+    "relaciones_detalladas": [
+      {
+        "relacionado_con": "art-14-dl-824-ley-impuesto-renta",
+        "tipo": "COMPLEMENTA",
+        "respaldo": "Art. 79 Ley 18.046 / Art. 14 LIR"
+      }
     ]
   },
   "art-146-ley-18046-sociedades-anonimas": {
@@ -276,7 +340,10 @@
       "responsabilidad-directores"
     ],
     "path": "normativa/cumplimiento/leyes/ley-18046-sociedades-anonimas/vigente.md#articulo-146",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29460"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+    "snapshot_hash": "81f13b194d80dca694d4d168fb9d4f04c6be6bb3d5e236531505c87df332f91a",
+    "fecha_consulta": "2026-11-28"
   },
   "art-1-dl-824-ley-impuesto-renta": {
     "id_documento": "dl-824-ley-impuesto-renta",
@@ -293,7 +360,10 @@
       "impuesto-segunda-categoria"
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-1",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28"
   },
   "art-2-dl-824-ley-impuesto-renta": {
     "id_documento": "dl-824-ley-impuesto-renta",
@@ -310,7 +380,10 @@
       "impuesto-segunda-categoria"
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-2",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28"
   },
   "art-3-dl-824-ley-impuesto-renta": {
     "id_documento": "dl-824-ley-impuesto-renta",
@@ -327,7 +400,10 @@
       "impuesto-segunda-categoria"
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-3",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28"
   },
   "art-14-dl-824-ley-impuesto-renta": {
     "id_documento": "dl-824-ley-impuesto-renta",
@@ -345,9 +421,24 @@
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-14",
     "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28",
     "relacionado_con": [
       "art-20-dl-824-ley-impuesto-renta",
       "art-79-ley-18046-sociedades-anonimas"
+    ],
+    "relaciones_detalladas": [
+      {
+        "relacionado_con": "art-20-dl-824-ley-impuesto-renta",
+        "tipo": "COMPLEMENTA",
+        "respaldo": "Art. 14 y Art. 20 LIR (DL 824)"
+      },
+      {
+        "relacionado_con": "art-79-ley-18046-sociedades-anonimas",
+        "tipo": "REMITE_A",
+        "respaldo": "Art. 14 LIR / Art. 79 Ley 18.046"
+      }
     ]
   },
   "art-17-dl-824-ley-impuesto-renta": {
@@ -365,7 +456,10 @@
       "impuesto-segunda-categoria"
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-17",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28"
   },
   "art-20-dl-824-ley-impuesto-renta": {
     "id_documento": "dl-824-ley-impuesto-renta",
@@ -382,7 +476,10 @@
       "impuesto-segunda-categoria"
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-20",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28"
   },
   "art-21-dl-824-ley-impuesto-renta": {
     "id_documento": "dl-824-ley-impuesto-renta",
@@ -400,9 +497,24 @@
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-21",
     "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28",
     "relacionado_con": [
       "art-31-dl-824-ley-impuesto-renta",
       "art-64-dl-830-codigo-tributario"
+    ],
+    "relaciones_detalladas": [
+      {
+        "relacionado_con": "art-31-dl-824-ley-impuesto-renta",
+        "tipo": "COMPLEMENTA",
+        "respaldo": "Art. 21 y Art. 31 LIR (DL 824)"
+      },
+      {
+        "relacionado_con": "art-64-dl-830-codigo-tributario",
+        "tipo": "REMITE_A",
+        "respaldo": "Art. 21 LIR / Art. 64 Código Tributario (DL 830)"
+      }
     ]
   },
   "art-31-dl-824-ley-impuesto-renta": {
@@ -421,9 +533,24 @@
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-31",
     "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28",
     "relacionado_con": [
       "art-21-dl-824-ley-impuesto-renta",
       "art-23-dl-825-ley-impuesto-ventas-servicios"
+    ],
+    "relaciones_detalladas": [
+      {
+        "relacionado_con": "art-21-dl-824-ley-impuesto-renta",
+        "tipo": "COMPLEMENTA",
+        "respaldo": "Art. 31 y Art. 21 LIR (DL 824)"
+      },
+      {
+        "relacionado_con": "art-23-dl-825-ley-impuesto-ventas-servicios",
+        "tipo": "INTERPRETA",
+        "respaldo": "Art. 31 LIR / Art. 23 DL 825"
+      }
     ]
   },
   "art-42-dl-824-ley-impuesto-renta": {
@@ -441,7 +568,10 @@
       "impuesto-segunda-categoria"
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-42",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28"
   },
   "art-84-dl-824-ley-impuesto-renta": {
     "id_documento": "dl-824-ley-impuesto-renta",
@@ -459,9 +589,24 @@
     ],
     "path": "normativa/impuesto-renta/leyes/dl-824-ley-impuesto-renta/vigente.md#articulo-84",
     "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+    "snapshot_hash": "4a7b7e6c382f643e2e8e9185a9bc0bf821e25e9754f9a56247ce11e3b563f691",
+    "fecha_consulta": "2026-11-28",
     "relacionado_con": [
       "art-1-dl-825-ley-impuesto-ventas-servicios",
       "art-97-dl-830-codigo-tributario"
+    ],
+    "relaciones_detalladas": [
+      {
+        "relacionado_con": "art-1-dl-825-ley-impuesto-ventas-servicios",
+        "tipo": "COMPLEMENTA",
+        "respaldo": "Art. 84 LIR / Art. 1 DL 825"
+      },
+      {
+        "relacionado_con": "art-97-dl-830-codigo-tributario",
+        "tipo": "REMITE_A",
+        "respaldo": "Art. 84 LIR / Art. 97 Código Tributario (DL 830)"
+      }
     ]
   },
   "art-1-dl-825-ley-impuesto-ventas-servicios": {
@@ -479,7 +624,10 @@
       "servicios-digitales"
     ],
     "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-1",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "snapshot_hash": "6b2f1c841e2d93e878345cbb67104e1bcad388714f36a88b5025a1d7f642be42",
+    "fecha_consulta": "2026-11-28"
   },
   "art-2-dl-825-ley-impuesto-ventas-servicios": {
     "id_documento": "dl-825-ley-impuesto-ventas-servicios",
@@ -496,7 +644,10 @@
       "servicios-digitales"
     ],
     "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-2",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "snapshot_hash": "6b2f1c841e2d93e878345cbb67104e1bcad388714f36a88b5025a1d7f642be42",
+    "fecha_consulta": "2026-11-28"
   },
   "art-8-dl-825-ley-impuesto-ventas-servicios": {
     "id_documento": "dl-825-ley-impuesto-ventas-servicios",
@@ -513,7 +664,10 @@
       "servicios-digitales"
     ],
     "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-8",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "snapshot_hash": "6b2f1c841e2d93e878345cbb67104e1bcad388714f36a88b5025a1d7f642be42",
+    "fecha_consulta": "2026-11-28"
   },
   "art-12-dl-825-ley-impuesto-ventas-servicios": {
     "id_documento": "dl-825-ley-impuesto-ventas-servicios",
@@ -530,7 +684,10 @@
       "servicios-digitales"
     ],
     "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-12",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "snapshot_hash": "6b2f1c841e2d93e878345cbb67104e1bcad388714f36a88b5025a1d7f642be42",
+    "fecha_consulta": "2026-11-28"
   },
   "art-14-dl-825-ley-impuesto-ventas-servicios": {
     "id_documento": "dl-825-ley-impuesto-ventas-servicios",
@@ -547,7 +704,10 @@
       "servicios-digitales"
     ],
     "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-14",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "snapshot_hash": "6b2f1c841e2d93e878345cbb67104e1bcad388714f36a88b5025a1d7f642be42",
+    "fecha_consulta": "2026-11-28"
   },
   "art-23-dl-825-ley-impuesto-ventas-servicios": {
     "id_documento": "dl-825-ley-impuesto-ventas-servicios",
@@ -565,9 +725,24 @@
     ],
     "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-23",
     "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "snapshot_hash": "6b2f1c841e2d93e878345cbb67104e1bcad388714f36a88b5025a1d7f642be42",
+    "fecha_consulta": "2026-11-28",
     "relacionado_con": [
       "art-31-dl-824-ley-impuesto-renta",
       "art-97-dl-830-codigo-tributario"
+    ],
+    "relaciones_detalladas": [
+      {
+        "relacionado_con": "art-31-dl-824-ley-impuesto-renta",
+        "tipo": "COMPLEMENTA",
+        "respaldo": "Art. 23 DL 825 / Art. 31 LIR"
+      },
+      {
+        "relacionado_con": "art-97-dl-830-codigo-tributario",
+        "tipo": "REMITE_A",
+        "respaldo": "Art. 23 DL 825 / Art. 97 Código Tributario (DL 830)"
+      }
     ]
   },
   "art-27bis-dl-825-ley-impuesto-ventas-servicios": {
@@ -585,7 +760,10 @@
       "servicios-digitales"
     ],
     "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-27bis",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "snapshot_hash": "6b2f1c841e2d93e878345cbb67104e1bcad388714f36a88b5025a1d7f642be42",
+    "fecha_consulta": "2026-11-28"
   },
   "art-35A-dl-825-ley-impuesto-ventas-servicios": {
     "id_documento": "dl-825-ley-impuesto-ventas-servicios",
@@ -602,6 +780,9 @@
       "servicios-digitales"
     ],
     "path": "normativa/iva/leyes/dl-825-ley-impuesto-ventas-servicios/vigente.md#articulo-35A",
-    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369"
+    "url_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+    "snapshot_hash": "6b2f1c841e2d93e878345cbb67104e1bcad388714f36a88b5025a1d7f642be42",
+    "fecha_consulta": "2026-11-28"
   }
 }

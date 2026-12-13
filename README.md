@@ -68,6 +68,19 @@ tributaria-Chile/
 
 ---
 
-## ⚖️ Licencia
+## 👥 Gobernanza y Comunidad
 
-Distribuido bajo licencia **MIT**. Consulte el archivo [LICENSE](file:///D:/tributaria-chile/tributaria-Chile/LICENSE) para los términos completos.
+- **[Guía de Contribución](CONTRIBUTING.md):** Convenciones de commits, estilo de Markdown, anclas `#articulo-X` y validación de schemas.
+- **[Política de Seguridad](SECURITY.md):** Reporte responsable de vulnerabilidades y SLA de respuesta en 48 horas.
+- **[Registro de Cambios](CHANGELOG.md):** Historial de versiones y modificaciones bajo estándar Keep a Changelog.
+- **[Asignación de Responsabilidades](CODEOWNERS):** Revisores designados por módulo.
+
+---
+
+## ⚖️ Licencia y Atribución
+
+Este proyecto opera bajo un modelo de **doble licenciamiento**:
+
+1. **Software y Herramientas de Automatización:** Distribuido bajo la [Licencia MIT](LICENSE) (cubre `scripts/`, `.github/workflows/` y utilitarios).
+2. **Textos Normativos Estructurados, Metadatos y Documentación:** Distribuido bajo la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE-CONTENT).
+3. **Actos Oficiales y Descargo de Responsabilidad:** Los textos de las leyes pertenecen al dominio público oficial conforme al Art. 8° de la Ley N° 17.336. Consulte el archivo [NOTICE](NOTICE) para ver las fuentes oficiales (BCN, SII, Diario Oficial) y el descargo legal expreso.

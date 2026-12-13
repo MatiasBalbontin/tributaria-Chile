@@ -1,0 +1,58 @@
+# AVISO DE ATRIBUCIÓN, FUENTES Y DESCARGO DE RESPONSABILIDAD LEGAL (NOTICE)
+
+**Proyecto:** `tributaria-Chile`  
+**Fecha de Emisión:** Noviembre 2026  
+**Versión de Corpus:** 1.0.0  
+
+---
+
+## 1. Atribución de Fuentes Oficiales
+
+Los textos legales, decretos supremos, resoluciones y circulares incorporados en este repositorio han sido recopilados a partir de las fuentes canónicas oficiales de la República de Chile:
+
+1. **Biblioteca del Congreso Nacional de Chile (BCN - Ley Chile):**  
+   - Portal Oficial: [https://www.bcn.cl/leychile](https://www.bcn.cl/leychile)  
+   - Proveedor canónico de los textos refundidos, concordados y sistematizados de las leyes de la República de Chile.
+2. **Diario Oficial de la República de Chile:**  
+   - Portal Oficial: [https://www.diariooficial.interior.gob.cl](https://www.diariooficial.interior.gob.cl)  
+   - Publicación oficial de promulgación de leyes y decretos con fuerza de ley.
+3. **Servicio de Impuestos Internos (SII):**  
+   - Portal Oficial: [https://www.sii.cl](https://www.sii.cl)  
+   - Fuente administrativa oficial de circulares, resoluciones, oficios y suplementos tributarios.
+4. **Tesorería General de la República (TGR) y Tribunales Tributarios y Aduaneros (TTA):**  
+   - Información de recaudación, procedimientos de cobro y jurisprudencia tributaria especializada referencial.
+
+---
+
+## 2. Estatuto de Propiedad Intelectual sobre Actos Oficiales (Ley N° 17.336)
+
+De conformidad con el **Artículo 8° de la Ley N° 17.336 sobre Propiedad Intelectual de la República de Chile**:
+> *"Los textos de las leyes, decretos, reglamentos oficiales, tratados y demás actos oficiales emanados de los poderes públicos del Estado de Chile, no gozan de protección privativa de derecho de autor y pueden ser reproducidos libremente."*
+
+Por consiguiente, los textos literales de las leyes y normas chilenas compilados en `normativa/` pertenecen al dominio público oficial.
+
+### Elementos Protegidos y Licenciados del Proyecto
+El trabajo de valor agregado realizado en este repositorio —consistente en:
+- Esquematización de metadatos (`meta.json` y `schemas/meta.schema.json`).
+- Estructuración en Markdown semántico con anclas navegables (`#articulo-X`).
+- Generación de índices cruzados, mapeos por tributo y tablas relacionales (`index/`).
+- Documentación técnica, guías de integración para modelos de inteligencia artificial y reportes de vigencia (`monitoring/`, `docs/`).
+
+se distribuye públicamente bajo la licencia **Creative Commons Atribución 4.0 Internacional (CC BY 4.0)**, cuyos términos íntegros se encuentran en [LICENSE-CONTENT](LICENSE-CONTENT). Cualquier uso o redistribución de esta compilación estructurada debe atribuir la autoría al proyecto `tributaria-Chile`.
+
+---
+
+## 3. Descargo Expreso de Responsabilidad Legal y Tributaria (Legal Disclaimer)
+
+> [!WARNING]
+> ### EXCLUSIÓN DE ASESORÍA LEGAL Y RESPONSABILIDAD
+> 1. **Carácter Estrictamente Informativo y Referencial:**  
+>    Este repositorio, su contenido estructurado, sus scripts de automatización y los índices generados son provistos con fines exclusivamente analíticos, de investigación técnica, educativos y de soporte a modelos de procesamiento de lenguaje natural (NLP / LLM).
+> 2. **No Constituye Asesoría Legal ni Tributaria:**  
+>    Ninguna información contenida en este repositorio constituye —ni debe interpretarse como— asesoría legal, tributaria, contable, financiera o de planificación fiscal vinculante. La aplicación de la normativa tributaria a casos concretos requiere el examen profesional calificado de antecedentes y hechos específicos por parte de un abogado o consultor tributario habilitado.
+> 3. **Ausencia de Vínculo Oficial:**  
+>    El proyecto `tributaria-Chile` es una iniciativa de código abierto independiente y no cuenta con afiliación, patrocinio, certificación ni respaldo formal del Servicio de Impuestos Internos (SII), de la Biblioteca del Congreso Nacional (BCN), del Ministerio de Hacienda ni de ningún otro organismo gubernamental de la República de Chile.
+> 4. **Verificación de Textos Vigentes:**  
+>    Si bien este repositorio implementa pipelines automatizados de detección de cambios normativos (`scripts/monitor-normativa.py`), pueden existir lapsos entre la publicación en el Diario Oficial o BCN y la actualización del repositorio, o divergencias de interpretación administrativa. Ante cualquier discrepancia formal o trámite legal/administrativo, el usuario debe consultar indefectiblemente el texto oficial publicado en [BCN Ley Chile](https://www.bcn.cl/leychile) y los pronunciamientos vigentes del [SII](https://www.sii.cl).
+> 5. **Limitación de Responsabilidad:**  
+>    En la máxima medida permitida por la ley aplicable, ni los autores, ni los mantenedores ni los colaboradores serán responsables por daños directos, indirectos, incidentales, punitivos o consecuenciales derivados de decisiones tomadas, declaraciones juradas presentadas o liquidaciones tributarias basadas en la información contenida en este repositorio.

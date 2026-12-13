@@ -1,0 +1,28 @@
+# CODEOWNERS
+# Configuración formal de responsables de revisión y gobernanza del repositorio tributaria-Chile.
+# Sintaxis compatible con GitHub CODEOWNERS: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Responsabilidad global por defecto sobre el repositorio
+* @MatiasBalbontin
+
+# Normativa legal, textos refundidos y metadatos jurídicos
+/normativa/ @MatiasBalbontin
+
+# Esquemas formales de validación JSON Schema
+/schemas/ @MatiasBalbontin
+
+# Scripts de automatización, parsing, validación y monitoreo normativo
+/scripts/ @MatiasBalbontin
+
+# Workflows de CI/CD, monitoreo periódico y automatización de GitHub Actions
+/.github/workflows/ @MatiasBalbontin
+/.github/ @MatiasBalbontin
+
+# Índices compilados, catálogos generados y hashes de integridad
+/index/ @MatiasBalbontin
+
+# Monitoreo de vigencias futuras y análisis de transición
+/monitoring/ @MatiasBalbontin
+
+# Documentación técnica de arquitectura y guías de uso
+/docs/ @MatiasBalbontin

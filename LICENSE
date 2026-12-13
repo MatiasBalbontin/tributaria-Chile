@@ -1,6 +1,23 @@
-MIT License
+# Dual Licensing Framework
 
-Copyright (c) 2026 MatiasBalbontin
+This repository employs a dual-licensing model to distinguish between executable software components and structured legal/normative content:
+
+1. **Software, Scripts, Utilities, and Automation Workflows:**  
+   Licensed under the **MIT License** reproduced below. This covers all code in `scripts/`, `.github/workflows/`, parser utilities, indexing programs, and test suites.
+
+2. **Normative Texts, Structured Metadata, Schemas, Indexes, and Documentation:**  
+   Licensed under the **Creative Commons Attribution 4.0 International Public License (CC BY 4.0)**.  
+   Refer to [LICENSE-CONTENT](LICENSE-CONTENT) for the full license terms.
+
+3. **Official Public Domain Texts & Attribution:**  
+   Statutory laws, decree-laws, official regulations, and administrative instructions from organs of the Republic of Chile (BCN Ley Chile, SII, Diario Oficial) remain in the public domain or under official publication prerogatives pursuant to Chilean Law No. 17.336 (Article 8).  
+   Refer to [NOTICE](NOTICE) for attributions, source notices, and legal disclaimers.
+
+---
+
+## MIT License (Software and Tools)
+
+Copyright (c) 2026 MatiasBalbontin and tributaria-Chile contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

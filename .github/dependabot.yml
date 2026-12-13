@@ -1,0 +1,29 @@
+# Configuración de Dependabot para tributaria-Chile
+# Monitoreo y actualización periódica de dependencias de seguridad y CI/CD
+version: 2
+updates:
+  # Actualizaciones de GitHub Actions (actions/checkout, setup-python, etc.)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "America/Santiago"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "ci"
+
+  # Actualizaciones de dependencias Python (pip / pyproject.toml)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "America/Santiago"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "python"
