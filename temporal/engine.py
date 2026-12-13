@@ -1,0 +1,148 @@
+"""Motor temporal para resolución de vigencias normativas y tasas tributarias."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+from typing import Any, Optional, Union
+
+_REGIMEN_ALIASES = {
+    "14A": "14A",
+    "14-A": "14A",
+    "14 A": "14A",
+    "14D3": "14D3",
+    "14-D-3": "14D3",
+    "14 D 3": "14D3",
+    "14D8": "14D8",
+    "14-D-8": "14D8",
+    "14 D 8": "14D8",
+    "IVA": "IVA",
+    "IA": "IA",
+    "PPM": "PPM",
+}
+
+
+class TemporalEngine:
+    """Resuelve vigencias históricas de normas y tasas IDPC por año comercial."""
+
+    def __init__(self, base_dir: Optional[Union[str, Path]] = None) -> None:
+        self.base_dir = (
+            Path(base_dir)
+            if base_dir is not None
+            else Path(__file__).resolve().parent.parent
+        )
+        self.vigencias_path = (
+            self.base_dir / "temporal" / "vigencias" / "registro-vigencias.json"
+        )
+        self.tasas_path = (
+            self.base_dir / "data" / "tasas" / "tasas-idpc-pro-pyme.json"
+        )
+
+    @staticmethod
+    def _load_json(path: Path) -> dict[str, Any]:
+        with path.open("r", encoding="utf-8") as fh:
+            return json.load(fh)
+
+    @staticmethod
+    def _normalize_regimen(regimen: str) -> str:
+        key = " ".join(regimen.strip().upper().split())
+        return _REGIMEN_ALIASES.get(key, key)
+
+    def consultar_vigencia(self, norma_id: str, fecha_aplicacion: str) -> dict[str, Any]:
+        """Resuelve la versión vigente de `norma_id` en la fecha ISO `fecha_aplicacion`."""
+        fecha_dt = date.fromisoformat(fecha_aplicacion)
+        registro = self._load_json(self.vigencias_path)
+        normas = registro.get("normas", {})
+        norma = normas.get(norma_id)
+
+        if norma is None:
+            return {
+                "norma_id": norma_id,
+                "titulo": None,
+                "fecha_aplicacion": fecha_aplicacion,
+                "encontrado": False,
+                "vigente": False,
+                "es_version_actual": False,
+                "version_id": None,
+                "version": None,
+                "vigencia_desde": None,
+                "vigencia_hasta": None,
+                "norma_modificatoria": None,
+                "disposiciones_transitorias": None,
+            }
+
+        for version in norma.get("versiones", []):
+            desde = date.fromisoformat(version["vigencia_desde"])
+            hasta_raw = version.get("vigencia_hasta")
+            hasta = date.fromisoformat(hasta_raw) if hasta_raw is not None else None
+
+            if desde <= fecha_dt and (hasta is None or fecha_dt <= hasta):
+                return {
+                    "norma_id": norma_id,
+                    "titulo": norma.get("titulo"),
+                    "fecha_aplicacion": fecha_aplicacion,
+                    "encontrado": True,
+                    "vigente": True,
+                    "es_version_actual": hasta is None,
+                    "version_id": version.get("version_id"),
+                    "version": version,
+                    "vigencia_desde": version.get("vigencia_desde"),
+                    "vigencia_hasta": hasta_raw,
+                    "norma_modificatoria": version.get("norma_modificatoria"),
+                    "disposiciones_transitorias": version.get(
+                        "disposiciones_transitorias"
+                    ),
+                }
+
+        return {
+            "norma_id": norma_id,
+            "titulo": norma.get("titulo"),
+            "fecha_aplicacion": fecha_aplicacion,
+            "encontrado": True,
+            "vigente": False,
+            "es_version_actual": False,
+            "version_id": None,
+            "version": None,
+            "vigencia_desde": None,
+            "vigencia_hasta": None,
+            "norma_modificatoria": None,
+            "disposiciones_transitorias": None,
+        }
+
+    def obtener_tasa_idpc(self, regimen: str, anio_comercial: int) -> dict[str, Any]:
+        """Obtiene la tasa, base legal y condiciones transitorias para un régimen y año comercial."""
+        if not isinstance(anio_comercial, int) or isinstance(anio_comercial, bool):
+            raise TypeError("anio_comercial debe ser un entero.")
+
+        codigo = self._normalize_regimen(regimen)
+        data = self._load_json(self.tasas_path)
+        regimenes = data.get("regimenes", {})
+        reg_data = regimenes.get(codigo)
+
+        if reg_data is None:
+            raise ValueError(f"Régimen tributario no parametrizado: {regimen}")
+
+        for periodo in reg_data.get("periodos", []):
+            desde = periodo["anio_comercial_desde"]
+            hasta = periodo.get("anio_comercial_hasta")
+            if desde <= anio_comercial and (hasta is None or anio_comercial <= hasta):
+                tasa = float(periodo["tasa"])
+                return {
+                    "regimen": codigo,
+                    "nombre": reg_data.get("nombre"),
+                    "impuesto": reg_data.get("impuesto"),
+                    "anio_comercial": anio_comercial,
+                    "anio_tributario": anio_comercial + 1,
+                    "tasa": tasa,
+                    "tasa_porcentaje": f"{round(tasa * 100, 4):g}%",
+                    "es_transitoria": bool(periodo["es_transitoria"]),
+                    "base_legal": periodo["base_legal"],
+                    "condiciones_transitorias": periodo["condiciones_transitorias"],
+                    "vigencia_desde_anio": desde,
+                    "vigencia_hasta_anio": hasta,
+                }
+
+        raise ValueError(
+            f"No existe tasa parametrizada para el régimen '{codigo}' en el año comercial {anio_comercial}."
+        )

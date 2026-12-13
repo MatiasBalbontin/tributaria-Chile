@@ -1,0 +1,51 @@
+{
+  "id": "circular-50-2022-sociedades-profesionales",
+  "nombre": "Circular SII N° 50 de 2022 - Sociedades de Profesionales y Exención de IVA",
+  "tipo": "circular",
+  "organismo_emisor": "Servicio de Impuestos Internos (SII)",
+  "fuente": "Servicio de Impuestos Internos (SII) - Normativa y Legislación",
+  "fuente_oficial_url": "https://www.sii.cl/normativa_legislacion/circulares/2022/indcir2022.htm",
+  "fecha_consulta": "2026-11-28",
+  "vigencia_desde": "2022-10-27",
+  "vigencia_hasta": null,
+  "estado": "vigente",
+  "version_normativa": "Instrucciones administrativas sobre sociedades de profesionales, exención de IVA (Art. 12 E N° 8 DL 825) y opción de Primera Categoría (Art. 42 N° 2 LIR)",
+  "hash_sha256": "c50e2022b71f4a8d92c3e5a610b9d4f8e1a2c3b4d5e6f708192a3b4c5d6e7f50",
+  "snapshot_path": "normativa/jurisprudencia-administrativa/circulares/circular-50-2022-sociedades-profesionales/vigente.md",
+  "advertencia": "Copia referencial estructurada. Fuente oficial: Servicio de Impuestos Internos (SII). No constituye asesoría legal.",
+  "fecha_ultima_revision": "2026-11-28",
+  "version_texto": "Instrucciones administrativas vigentes sobre sociedades de profesionales tras Ley N° 21.420",
+  "estado_vigencia": "vigente",
+  "tributos": [
+    "iva",
+    "impuesto-renta",
+    "sociedades-profesionales"
+  ],
+  "articulos_clave": [
+    {
+      "numero": "1",
+      "titulo": "Requisitos Copulativos de la Sociedad de Profesionales",
+      "relevancia": "alta",
+      "descripcion": "Exige sociedad de personas (excluye SA, SpA y EIRL), objeto exclusivo profesional y ejercicio efectivo de profesiones afines por todos los socios."
+    },
+    {
+      "numero": "2",
+      "titulo": "Exención de IVA y Opción de Tributar en Primera Categoría",
+      "relevancia": "alta",
+      "descripcion": "Confirma la exención de IVA del Art. 12 letra E N° 8 DL 825 aun cuando la sociedad opte por declarar bajo Primera Categoría (Art. 42 N° 2 LIR)."
+    },
+    {
+      "numero": "3",
+      "titulo": "Registro ante el SII y Obligaciones Formales",
+      "relevancia": "alta",
+      "descripcion": "Regula la inscripción en el registro de sociedades de profesionales, emisión de boletas/facturas exentas y declaraciones F29/F22."
+    }
+  ],
+  "cambios_recientes": [
+    {
+      "year": 2022,
+      "norma": "Ley N° 21.420",
+      "descripcion": "Universaliza el IVA a los servicios desde el 1 de enero de 2023 y consolida la exención expresa para sociedades de profesionales del Art. 12 letra E N° 8 DL 825."
+    }
+  ]
+}

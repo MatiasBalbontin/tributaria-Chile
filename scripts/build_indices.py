@@ -144,13 +144,28 @@ def recolectar_documentos():
         with open(vigente_path, "r", encoding="utf-8") as vf:
             vigente_content = vf.read()
 
+        texto_oficial_path = doc_dir / "texto-oficial.md"
+        analisis_path = doc_dir / "analisis.md"
+
         rel_path = str(vigente_path.relative_to(REPO_ROOT)).replace("\\", "/")
         rel_dir = str(doc_dir.relative_to(REPO_ROOT)).replace("\\", "/")
+        rel_texto_oficial = (
+            str(texto_oficial_path.relative_to(REPO_ROOT)).replace("\\", "/")
+            if texto_oficial_path.exists()
+            else None
+        )
+        rel_analisis = (
+            str(analisis_path.relative_to(REPO_ROOT)).replace("\\", "/")
+            if analisis_path.exists()
+            else None
+        )
 
         documentos.append({
             "meta": meta,
             "dir_path": rel_dir,
             "vigente_path": rel_path,
+            "texto_oficial_path": rel_texto_oficial,
+            "analisis_path": rel_analisis,
             "contenido": vigente_content,
             "meta_path": str(meta_path.relative_to(REPO_ROOT)).replace("\\", "/")
         })
@@ -307,6 +322,8 @@ def generar_metadata_completo(documentos):
             "hash_sha256": meta.get("hash_sha256", ""),
             "path": doc["dir_path"],
             "vigente_md": doc["vigente_path"],
+            "texto_oficial_md": doc.get("texto_oficial_path"),
+            "analisis_md": doc.get("analisis_path"),
             "snapshot_path": meta.get("snapshot_path", doc["vigente_path"]),
             "fuente_oficial_url": source_url,
             "url_canonica_bcn": source_url,

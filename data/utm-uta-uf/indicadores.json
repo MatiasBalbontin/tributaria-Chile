@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "esquema_version": "1.0.0",
+    "descripcion": "Valores de referencia de indicadores tributarios y reajustabilidad (UTM, UTA, UF)",
+    "moneda": "CLP",
+    "fuente": "SII / Banco Central de Chile (valores referenciales y cierre anual)",
+    "ultima_actualizacion": "2026-12-13"
+  },
+  "indicadores": {
+    "UTM": {
+      "nombre": "Unidad Tributaria Mensual",
+      "periodicidad": "mensual",
+      "valores": {
+        "2025-01": 67429,
+        "2025-06": 68785,
+        "2025-12": 69542,
+        "2026-01": 69751,
+        "2026-03": 70100,
+        "2026-04": 70380,
+        "2026-06": 70803,
+        "2026-12": 72100
+      }
+    },
+    "UTA": {
+      "nombre": "Unidad Tributaria Anual (12 x UTM de diciembre)",
+      "periodicidad": "anual",
+      "valores": {
+        "2024": 807504,
+        "2025": 834504,
+        "2026": 865200
+      }
+    },
+    "UF": {
+      "nombre": "Unidad de Fomento",
+      "periodicidad": "diaria/referencia_cierre_mes",
+      "valores": {
+        "2024-12-31": 38416.69,
+        "2025-06-30": 39240.15,
+        "2025-12-31": 39643.59,
+        "2026-03-31": 39920.40,
+        "2026-06-30": 40250.80,
+        "2026-12-13": 40890.15
+      }
+    }
+  }
+}

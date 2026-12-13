@@ -50,13 +50,16 @@ def test_meta_official_urls_are_valid_uris(meta_documents):
 
 
 def test_bcn_urls_canonical_format(hashes_data):
-    """Verifica que las URLs de BCN sigan la estructura estándar de BCN Ley Chile con idNorma"""
+    """Verifica que las URLs oficiales sigan la estructura canónica de BCN Ley Chile o SII"""
     for doc_id, data in hashes_data.items():
         url = data.get("url")
         assert is_valid_url(url), f"URL inválida en hashes.json para {doc_id}: {url}"
         parsed = urlparse(url)
-        assert "bcn.cl" in parsed.netloc, f"La URL debe ser de bcn.cl para {doc_id}: {url}"
-        assert "idNorma=" in url, f"URL de BCN debe contener parámetro idNorma: {url}"
+        assert "bcn.cl" in parsed.netloc or "sii.cl" in parsed.netloc, (
+            f"La URL debe ser de bcn.cl o sii.cl para {doc_id}: {url}"
+        )
+        if "bcn.cl" in parsed.netloc:
+            assert "idNorma=" in url, f"URL de BCN debe contener parámetro idNorma: {url}"
 
 
 def test_all_normas_have_hash_records(meta_documents, hashes_data):

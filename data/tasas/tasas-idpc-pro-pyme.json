@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "esquema_version": "1.0.0",
+    "descripcion": "Tasas tributarias parametrizadas por régimen e impuesto en Chile (IDPC, IVA, IA, PPM)",
+    "fuente_legal": "DL 824 (LIR), DL 825 (LIVS), Ley 21.210, Ley 21.578, Ley 21.713, Circular SII N° 53 de 2025",
+    "ultima_actualizacion": "2026-12-13"
+  },
+  "regimenes": {
+    "14A": {
+      "codigo": "14A",
+      "nombre": "Régimen General Semi Integrado (Art. 14 letra A LIR)",
+      "impuesto": "IDPC",
+      "tasa_permanente": 0.27,
+      "periodos": [
+        {
+          "anio_comercial_desde": 2020,
+          "anio_comercial_hasta": null,
+          "tasa": 0.27,
+          "es_transitoria": false,
+          "base_legal": "Art. 14 letra A y Art. 20 DL 824 (LIR); Ley N° 21.210",
+          "condiciones_transitorias": "Sin tasa transitoria; crédito parcial del 65% por IDPC contra impuestos finales (100% con países con convenio vigente)."
+        }
+      ]
+    },
+    "14D3": {
+      "codigo": "14D3",
+      "nombre": "Régimen Pro Pyme General (Art. 14 letra D N° 3 LIR)",
+      "impuesto": "IDPC",
+      "tasa_permanente": 0.25,
+      "periodos": [
+        {
+          "anio_comercial_desde": 2020,
+          "anio_comercial_hasta": 2022,
+          "tasa": 0.1,
+          "es_transitoria": true,
+          "base_legal": "Ley N° 21.256 Art. 1°; Art. 14 letra D N° 3 DL 824",
+          "condiciones_transitorias": "Rebaja transitoria de tasa IDPC a 10% para años comerciales 2020, 2021 y 2022 con derecho a crédito 100% contra impuestos finales."
+        },
+        {
+          "anio_comercial_desde": 2023,
+          "anio_comercial_hasta": 2027,
+          "tasa": 0.125,
+          "es_transitoria": true,
+          "base_legal": "Ley N° 21.578 Art. 1° transitorio, Ley N° 21.713 y Circular SII N° 53 de 2025",
+          "condiciones_transitorias": "Tasa transitoria de 12,5% aplicable en años comerciales 2023 a 2027 para contribuyentes acogidos al régimen Pro Pyme General."
+        },
+        {
+          "anio_comercial_desde": 2028,
+          "anio_comercial_hasta": 2028,
+          "tasa": 0.15,
+          "es_transitoria": true,
+          "base_legal": "Art. 14 letra D N° 3 DL 824; Ley N° 21.713 y Circular SII N° 53 de 2025",
+          "condiciones_transitorias": "Tasa transitoria gradual de 15% para el año comercial 2028 previa al retorno a la tasa permanente."
+        },
+        {
+          "anio_comercial_desde": 2029,
+          "anio_comercial_hasta": null,
+          "tasa": 0.25,
+          "es_transitoria": false,
+          "base_legal": "Art. 14 letra D N° 3 y Art. 20 DL 824 (LIR)",
+          "condiciones_transitorias": "Tasa permanente de 25% vigente a contar del año comercial 2029 (AT 2030), con crédito total de 100% para propietarios."
+        }
+      ]
+    },
+    "14D8": {
+      "codigo": "14D8",
+      "nombre": "Régimen Pro Pyme Transparente (Art. 14 letra D N° 8 LIR)",
+      "impuesto": "IDPC",
+      "tasa_permanente": 0.0,
+      "periodos": [
+        {
+          "anio_comercial_desde": 2020,
+          "anio_comercial_hasta": null,
+          "tasa": 0.0,
+          "es_transitoria": false,
+          "base_legal": "Art. 14 letra D N° 8 DL 824 (LIR); Ley N° 21.210",
+          "condiciones_transitorias": "Empresa liberada de IDPC (tasa 0%). Tributación exclusiva en cabeza de los propietarios contribuyentes de impuestos finales."
+        }
+      ]
+    },
+    "IVA": {
+      "codigo": "IVA",
+      "nombre": "Impuesto al Valor Agregado (DL 825)",
+      "impuesto": "IVA",
+      "tasa_permanente": 0.19,
+      "periodos": [
+        {
+          "anio_comercial_desde": 2003,
+          "anio_comercial_hasta": null,
+          "tasa": 0.19,
+          "es_transitoria": false,
+          "base_legal": "Art. 14 DL 825 (LIVS)",
+          "condiciones_transitorias": "Tasa general uniforme de 19% sobre ventas y servicios gravados (incluye servicios generales desde 2023 por Ley N° 21.420)."
+        }
+      ]
+    },
+    "IA": {
+      "codigo": "IA",
+      "nombre": "Impuesto Adicional a no residentes (Arts. 58, 59 y 60 LIR)",
+      "impuesto": "IA",
+      "tasa_permanente": 0.35,
+      "periodos": [
+        {
+          "anio_comercial_desde": 2020,
+          "anio_comercial_hasta": null,
+          "tasa": 0.35,
+          "es_transitoria": false,
+          "base_legal": "Arts. 58, 59, 60 y 63 DL 824 (LIR)",
+          "condiciones_transitorias": "Tasa general de 35% sobre dividendos, retiros y rentas de fuente chilena remesadas al exterior; aplican tasas reducidas por Art. 59 (15%, 20%, 30%) o convenios para evitar doble tributación."
+        }
+      ]
+    },
+    "PPM": {
+      "codigo": "PPM",
+      "nombre": "Pagos Provisionales Mensuales Obligatorios (Art. 84 LIR)",
+      "impuesto": "PPM",
+      "tasa_permanente": 0.005,
+      "periodos": [
+        {
+          "anio_comercial_desde": 2020,
+          "anio_comercial_hasta": 2022,
+          "tasa": 0.00125,
+          "es_transitoria": true,
+          "base_legal": "Art. 84 letra a) y Art. 14 D N° 3 DL 824; Ley N° 21.256",
+          "condiciones_transitorias": "Tasa transitoria de PPM Pro Pyme de 0,125% (rebajada a la mitad del 0,25% base para ingresos <= 50.000 UF)."
+        },
+        {
+          "anio_comercial_desde": 2023,
+          "anio_comercial_hasta": 2027,
+          "tasa": 0.0025,
+          "es_transitoria": true,
+          "base_legal": "Art. 84 letra a) DL 824; Ley N° 21.578 y Circular SII N° 53 de 2025",
+          "condiciones_transitorias": "Tasa base de PPM Pro Pyme General (0,25% para ingresos anuales <= 50.000 UF; 0,5% si superan 50.000 UF). En 14A aplica tasa variable según relación IDPC/ingresos brutos (mínimo 1%)."
+        },
+        {
+          "anio_comercial_desde": 2028,
+          "anio_comercial_hasta": null,
+          "tasa": 0.005,
+          "es_transitoria": false,
+          "base_legal": "Art. 84 letra a) DL 824 (LIR)",
+          "condiciones_transitorias": "Tasa referencial de PPM Pro Pyme 0,25%-0,5% según tramo de ingresos en UF; para 14D8 aplica 0,2% hasta 50.000 UF y 0,5% sobre dicho umbral."
+        }
+      ]
+    }
+  }
+}

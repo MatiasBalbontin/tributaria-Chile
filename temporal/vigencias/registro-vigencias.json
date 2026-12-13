@@ -1,0 +1,215 @@
+{
+  "metadata": {
+    "esquema_version": "1.0.0",
+    "descripcion": "Registro estructurado de vigencias normativas y transiciones legales tributarias de Chile",
+    "ultima_actualizacion": "2026-12-13",
+    "zona_horaria_referencia": "America/Santiago"
+  },
+  "normas": {
+    "dl-824-ley-impuesto-renta": {
+      "norma_id": "dl-824-ley-impuesto-renta",
+      "titulo": "Decreto Ley N° 824 - Ley sobre Impuesto a la Renta (LIR)",
+      "tipo_norma": "Decreto Ley",
+      "fuente_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6368",
+      "versiones": [
+        {
+          "version_id": "dl-824-v2020.01",
+          "fecha_publicacion": "2020-02-24",
+          "vigencia_desde": "2020-01-01",
+          "vigencia_hasta": "2023-12-31",
+          "periodo_tributario_aplicacion": "AT 2021 - AT 2024",
+          "anio_comercial": "2020-2023",
+          "anio_tributario": "2021-2024",
+          "disposiciones_transitorias": "Ley N° 21.210 Art. Transitorios y Ley N° 21.256: tasa transitoria IDPC 10% para régimen Pro Pyme (Art. 14 D N° 3) en AC 2020, 2021 y 2022; Ley N° 21.578 fija 12,5% para AC 2023.",
+          "norma_modificatoria": "Ley N° 21.210 (Modernización Tributaria) y Ley N° 21.578",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": null,
+          "version_posterior": "dl-824-v2024.01"
+        },
+        {
+          "version_id": "dl-824-v2024.01",
+          "fecha_publicacion": "2023-05-30",
+          "vigencia_desde": "2024-01-01",
+          "vigencia_hasta": "2024-10-31",
+          "periodo_tributario_aplicacion": "AT 2025 (parcial previo a Ley 21.713)",
+          "anio_comercial": 2024,
+          "anio_tributario": 2025,
+          "disposiciones_transitorias": "Ley N° 21.578 Art. 1 transitorio: mantiene tasa IDPC de 12,5% para contribuyentes acogidos al régimen Pro Pyme General (Art. 14 D N° 3) durante el año comercial 2024.",
+          "norma_modificatoria": "Ley N° 21.578",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": "dl-824-v2020.01",
+          "version_posterior": "dl-824-v2024.11"
+        },
+        {
+          "version_id": "dl-824-v2024.11",
+          "fecha_publicacion": "2024-10-24",
+          "vigencia_desde": "2024-11-01",
+          "vigencia_hasta": "2025-12-31",
+          "periodo_tributario_aplicacion": "AT 2025 - AT 2026",
+          "anio_comercial": "2024-2025",
+          "anio_tributario": "2025-2026",
+          "disposiciones_transitorias": "Ley N° 21.713 sobre Cumplimiento de Obligaciones Tributarias: modificaciones a Art. 10, 14, 21, 41 G y 59 LIR; mantenimiento de tasa Pro Pyme 12,5% para AC 2025.",
+          "norma_modificatoria": "Ley N° 21.713",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": "dl-824-v2024.01",
+          "version_posterior": "dl-824-v2026.01"
+        },
+        {
+          "version_id": "dl-824-v2026.01",
+          "fecha_publicacion": "2024-10-24",
+          "vigencia_desde": "2026-01-01",
+          "vigencia_hasta": null,
+          "periodo_tributario_aplicacion": "AT 2027 y siguientes",
+          "anio_comercial": 2026,
+          "anio_tributario": 2027,
+          "disposiciones_transitorias": "Aplicación plena de modificaciones de Ley N° 21.713 en renta pasiva extranjera, precios de transferencia (Art. 41 E) y transición gradual tasa Pro Pyme Art. 14 D N° 3 (12,5% AC 2026-2027, 15% AC 2028, 25% desde AC 2029).",
+          "norma_modificatoria": "Ley N° 21.713",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": "dl-824-v2024.11",
+          "version_posterior": null
+        }
+      ]
+    },
+    "dl-825-ley-impuesto-ventas-servicios": {
+      "norma_id": "dl-825-ley-impuesto-ventas-servicios",
+      "titulo": "Decreto Ley N° 825 - Ley sobre Impuesto a las Ventas y Servicios (LIVS)",
+      "tipo_norma": "Decreto Ley",
+      "fuente_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+      "versiones": [
+        {
+          "version_id": "dl-825-v2023.01",
+          "fecha_publicacion": "2022-02-04",
+          "vigencia_desde": "2023-01-01",
+          "vigencia_hasta": "2024-10-31",
+          "periodo_tributario_aplicacion": "Periodos mensuales 2023-01 a 2024-10",
+          "anio_comercial": "2023-2024",
+          "anio_tributario": "2024-2025",
+          "disposiciones_transitorias": "Ley N° 21.420 Art. Octavo Transitorio: extensión del hecho gravado de IVA a todos los servicios remunerados desde el 01-01-2023, con exención para sociedades de profesionales.",
+          "norma_modificatoria": "Ley N° 21.420",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": null,
+          "version_posterior": "dl-825-v2024.11"
+        },
+        {
+          "version_id": "dl-825-v2024.11",
+          "fecha_publicacion": "2024-10-24",
+          "vigencia_desde": "2024-11-01",
+          "vigencia_hasta": null,
+          "periodo_tributario_aplicacion": "Periodos mensuales 2024-11 y siguientes",
+          "anio_comercial": "2024-2026",
+          "anio_tributario": "2025-2027",
+          "disposiciones_transitorias": "Ley N° 21.713: nuevas reglas de territorialidad para plataformas digitales de intermediación de bienes muebles situados en el extranjero (vigencia diferida a 12 meses desde publicación para importaciones de bajo valor) y control de crédito fiscal.",
+          "norma_modificatoria": "Ley N° 21.713",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": "dl-825-v2023.01",
+          "version_posterior": null
+        }
+      ]
+    },
+    "dl-830-codigo-tributario": {
+      "norma_id": "dl-830-codigo-tributario",
+      "titulo": "Decreto Ley N° 830 - Código Tributario",
+      "tipo_norma": "Decreto Ley",
+      "fuente_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=6374",
+      "versiones": [
+        {
+          "version_id": "dl-830-v2020.02",
+          "fecha_publicacion": "2020-02-24",
+          "vigencia_desde": "2020-02-24",
+          "vigencia_hasta": "2024-10-31",
+          "periodo_tributario_aplicacion": "Actuaciones y fiscalizaciones 2020-02 a 2024-10",
+          "anio_comercial": "2020-2024",
+          "anio_tributario": "2021-2025",
+          "disposiciones_transitorias": "Ley N° 21.210: incorporación del Art. 8 bis (catálogo de derechos del contribuyente), notificación electrónica y ajustes a la Norma General Antielusiva (Arts. 4 bis-4 quinquies).",
+          "norma_modificatoria": "Ley N° 21.210",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": null,
+          "version_posterior": "dl-830-v2024.11"
+        },
+        {
+          "version_id": "dl-830-v2024.11",
+          "fecha_publicacion": "2024-10-24",
+          "vigencia_desde": "2024-11-01",
+          "vigencia_hasta": null,
+          "periodo_tributario_aplicacion": "Actuaciones y fiscalizaciones desde 2024-11",
+          "anio_comercial": "2024-2026",
+          "anio_tributario": "2025-2027",
+          "disposiciones_transitorias": "Ley N° 21.713: reforma integral a la NGA (Art. 4 bis-quinquies y Comité Ejecutivo), procedimiento de levantamiento del secreto bancario (Art. 62 y 62 bis), denunciante anónimo (Art. 100 bis) y fiscalización de grupos empresariales.",
+          "norma_modificatoria": "Ley N° 21.713",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": "dl-830-v2020.02",
+          "version_posterior": null
+        }
+      ]
+    },
+    "ley-18046-sociedades-anonimas": {
+      "norma_id": "ley-18046-sociedades-anonimas",
+      "titulo": "Ley N° 18.046 sobre Sociedades Anónimas",
+      "tipo_norma": "Ley",
+      "fuente_oficial": "https://www.bcn.cl/leychile/navegar?idNorma=29473",
+      "versiones": [
+        {
+          "version_id": "ley-18046-v2021.04",
+          "fecha_publicacion": "2021-04-13",
+          "vigencia_desde": "2021-04-13",
+          "vigencia_hasta": "2024-12-31",
+          "periodo_tributario_aplicacion": "Ejercicios comerciales 2021-2024",
+          "anio_comercial": "2021-2024",
+          "anio_tributario": "2022-2025",
+          "disposiciones_transitorias": "Ley N° 21.314: exigencias de transparencia, responsabilidad de directores y deberes de información en reparto de dividendos (Art. 79) y operaciones con partes relacionadas (Art. 146).",
+          "norma_modificatoria": "Ley N° 21.314",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": null,
+          "version_posterior": "ley-18046-v2025.01"
+        },
+        {
+          "version_id": "ley-18046-v2025.01",
+          "fecha_publicacion": "2024-12-20",
+          "vigencia_desde": "2025-01-01",
+          "vigencia_hasta": null,
+          "periodo_tributario_aplicacion": "Ejercicios comerciales 2025 y siguientes",
+          "anio_comercial": "2025-2026",
+          "anio_tributario": "2026-2027",
+          "disposiciones_transitorias": "Reglas vigentes sobre gobierno corporativo, juntas telemáticas, distribución de dividendos mínimos obligatorios (Art. 79) y coordinación con registros empresariales del Art. 14 LIR.",
+          "norma_modificatoria": "Ley N° 21.521 / Normativa CMF vigente",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": "ley-18046-v2021.04",
+          "version_posterior": null
+        }
+      ]
+    },
+    "circular-53-2025-pro-pyme": {
+      "norma_id": "circular-53-2025-pro-pyme",
+      "titulo": "Circular SII N° 53 de 2025 - Instrucciones sobre Régimen Pro Pyme y tasas transitorias IDPC",
+      "tipo_norma": "Circular SII",
+      "fuente_oficial": "https://www.sii.cl/normativa_legislacion/circulares/2025/",
+      "versiones": [
+        {
+          "version_id": "circular-53-2025-v2025.01",
+          "fecha_publicacion": "2025-10-15",
+          "vigencia_desde": "2025-01-01",
+          "vigencia_hasta": null,
+          "periodo_tributario_aplicacion": "AT 2026 y siguientes",
+          "anio_comercial": "2025-2029+",
+          "anio_tributario": "2026-2030+",
+          "disposiciones_transitorias": "Imparte instrucciones sobre la aplicación de la tasa transitoria de IDPC de 12,5% para el régimen Pro Pyme General (Art. 14 D N° 3 LIR) en los años comerciales 2025-2027, 15% en AC 2028 y retorno a tasa permanente de 25% desde AC 2029, además del ajuste de PPM.",
+          "norma_modificatoria": "Circular SII N° 53 de 2025 (interpreta Ley N° 21.713 y Art. 14 D LIR)",
+          "fecha_captura_fuente": "2026-12-13",
+          "fecha_verificacion_juridica": "2026-12-13",
+          "version_anterior": null,
+          "version_posterior": null
+        }
+      ]
+    }
+  }
+}
