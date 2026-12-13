@@ -6,6 +6,25 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ---
 
+## [3.0.0] - 2026-12-13
+
+### Added
+- **Fase 1 — Corrección Normativa y Motor Temporal:**
+  - Incorporación de `temporal/engine.py` (`TemporalEngine`) para resolución histórica de vigencias normativas (`consultar_vigencia`) y tasas IDPC por año comercial (`obtener_tasa_idpc`) sobre `temporal/vigencias/registro-vigencias.json` y `data/tasas/tasas-idpc-pro-pyme.json`.
+  - Corrección y saneamiento del corpus normativo vigente y de sus referencias temporales.
+- **Fase 2 — Pipelines de Ingesta y Extracción:**
+  - Módulos en `pipelines/` para ingesta estructurada, validación y normalización de fuentes oficiales (BCN - Ley Chile y SII).
+- **Fase 3 — Conocimiento Estructurado, GraphRAG y Agentes:**
+  - Grafo de conocimiento tributario (`knowledge/grafo/tax_graph.py` — `TaxKnowledgeGraph`) y recuperación híbrida (`knowledge/retrieval/hybrid_search.py` — `HybridTaxRetriever`).
+  - Arquitectura multiagente en `agents/` con `TaxCoordinatorAgent` (`agents/coordinador/coordinator.py`) y `TaxVerifierAgent` (`agents/verificador/verifier.py`) con verificación de citas y descargo legal obligatorio (`MANDATORY_DISCLAIMER`).
+- **Fase 4 — Calculadoras Deterministas, Benchmark e Integraciones:**
+  - Motor de cálculo determinista en `rules/` (`rules.iva`, `rules.renta`, `rules.cumplimiento`) para IVA, Art. 27 bis, IDPC, gastos rechazados, PPM, comparación de regímenes (14 A, 14 D N° 3, 14 D N° 8), prescripción y reajustes/intereses del Código Tributario.
+  - Suite de evaluación `benchmarks/taxbench-cl/` (`runner.py`) para validar precisión normativa y matemática.
+  - Servidor MCP JSON-RPC 2.0 en `integrations/mcp-server/server.py` (`TaxMCPServer`) con 11 herramientas tributarias chilenas y SDK en `integrations/sdk/`.
+- **Fase 5 — Documentación Raíz y Empaquetado:**
+  - Guía operacional para agentes de IA en `AGENTS.md` e índice estándar en `llms.txt`.
+  - Actualización de `pyproject.toml` a versión `3.0.0` con empaquetado completo de módulos y actualización de `README.md`.
+
 ## [1.0.0] - 2026-11-28
 
 ### Added

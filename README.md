@@ -56,6 +56,19 @@ tributaria-Chile/
 
 ---
 
+## 🚀 Arquitectura 3.0
+
+La versión **3.0.0** evoluciona el corpus hacia una plataforma programática y verificable para agentes de IA y sistemas tributarios:
+
+- **Motor Temporal (`temporal/`):** `TemporalEngine` resuelve vigencias históricas de normas en una fecha ISO (`consultar_vigencia`) y tasas IDPC por régimen y año comercial (`obtener_tasa_idpc`).
+- **GraphRAG Tributario (`knowledge/`):** `TaxKnowledgeGraph` modela relaciones normativas entre leyes, artículos y criterios; `HybridTaxRetriever` combina búsqueda lexical y estructural sobre el corpus.
+- **Calculadoras Deterministas (`rules/`):** Funciones auditadas para cálculos tributarios sin alucinaciones matemáticas en `rules.iva`, `rules.renta` y `rules.cumplimiento`.
+- **Agentes Verificadores (`agents/`):** `TaxCoordinatorAgent` y `TaxVerifierAgent` validan citas contra el corpus, bloquean consultas ilícitas/evasivas y exigen el descargo legal obligatorio (`MANDATORY_DISCLAIMER`).
+- **Servidor MCP y SDK (`integrations/`):** `TaxMCPServer` (`integrations/mcp-server/server.py`) expone 11 herramientas JSON-RPC 2.0 (`buscar_normativa`, `obtener_articulo`, `consultar_vigencia`, `calcular_impuesto`, `comparar_regimenes`, `verificar_cita`, entre otras), complementado por el cliente en `integrations/sdk/`.
+- **Benchmark TaxBench-CL (`benchmarks/taxbench-cl/`):** Suite de evaluación y `runner.py` para medir exactitud de citas normativas y cálculos deterministas.
+
+---
+
 ## 🤖 Monitoreo y Mantenimiento
 
 1. **Generación Dinámica de Índices:**  

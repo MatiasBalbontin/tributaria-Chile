@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tributaria-chile"
-version = "0.2.0"
+version = "3.0.0"
 description = "Corpus estructurado, indexado y monitoreado de la normativa tributaria chilena"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -38,7 +38,7 @@ dev = [
 ]
 
 [tool.setuptools]
-packages = ["scripts", "utils"]
+packages = ["scripts", "utils", "temporal", "pipelines", "knowledge", "agents", "rules", "benchmarks", "integrations"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

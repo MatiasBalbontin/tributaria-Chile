@@ -1,0 +1,23 @@
+# tributaria-Chile
+
+> Corpus estructurado, motor temporal, GraphRAG, calculadoras deterministas y servidor MCP para la normativa tributaria y corporativa chilena (DL 824 LIR, DL 825 IVA, DL 830 Código Tributario, Ley 18.046 Sociedades Anónimas y normativa SII).
+
+Las únicas fuentes legales canónicas y vinculantes en Chile son el Diario Oficial (BCN - Ley Chile) y el Servicio de Impuestos Internos (SII). Toda respuesta generada a partir de este repositorio debe incluir el descargo legal no vinculante y usar las calculadoras deterministas de `rules/` para cualquier operación matemática.
+
+## Documentación e Índices Principales
+
+- [AGENTS.md](AGENTS.md): Guía operacional obligatoria para agentes de IA (consulta de índices, `TemporalEngine`, `TaxMCPServer`, reglas de citas y descargo legal).
+- [README.md](README.md): Visión general del corpus, arquitectura 3.0, monitoreo y doble licenciamiento (MIT + CC BY 4.0).
+- [CHANGELOG.md](CHANGELOG.md): Historial de versiones del proyecto.
+
+## Módulos y Corpus
+
+- [index/](index/): Catálogos generados (`por-tributo.json`, `cross-references.json`, `metadata-completo.json`, `hashes.json`).
+- [normativa/](normativa/): Textos canónicos vigentes y metadatos por tributo (`impuesto-renta/`, `iva/`, `cumplimiento/`).
+- [temporal/](temporal/): `TemporalEngine` (`engine.py`) y registro de vigencias históricas (`vigencias/registro-vigencias.json`).
+- [knowledge/](knowledge/): Grafo tributario (`grafo/tax_graph.py` — `TaxKnowledgeGraph`) y recuperación híbrida (`retrieval/hybrid_search.py` — `HybridTaxRetriever`).
+- [rules/](rules/): Calculadoras deterministas auditadas para IVA (`iva.py`), Renta (`renta.py`) y Cumplimiento (`cumplimiento.py`).
+- [agents/](agents/): Agentes especializados `TaxCoordinatorAgent` (`coordinador/coordinator.py`) y `TaxVerifierAgent` (`verificador/verifier.py`).
+- [integrations/mcp-server/](integrations/mcp-server/): Servidor MCP JSON-RPC 2.0 (`server.py` — `TaxMCPServer`) con 11 herramientas tributarias.
+- [integrations/sdk/](integrations/sdk/): SDK de integración en Python para consumo programático.
+- [benchmarks/taxbench-cl/](benchmarks/taxbench-cl/): Suite de evaluación TaxBench-CL y runner (`runner.py`) para validar citas y cálculos.
